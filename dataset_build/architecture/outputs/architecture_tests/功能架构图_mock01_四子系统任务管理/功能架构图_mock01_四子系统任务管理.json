@@ -1,0 +1,135 @@
+{
+  "title": "功能架构图 mock01 四子系统任务管理",
+  "diagram_type": "功能架构图",
+  "orientation": "vertical_layers",
+  "layout": {
+    "layer_order": [
+      "任务筹划子系统",
+      "任务执行子系统",
+      "任务评估子系统",
+      "系统管理子系统"
+    ],
+    "show_right_banner": false,
+    "right_banner_text": "",
+    "side_labels": [],
+    "cross_layer_labels": []
+  },
+  "layers": [
+    {
+      "name": "任务筹划子系统",
+      "description": "负责计划准备",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "任务定义",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "任务模板",
+            "任务目标",
+            "任务约束",
+            "任务版本"
+          ]
+        },
+        {
+          "title": "资源匹配",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "人员匹配",
+            "装备匹配",
+            "时间窗口匹配",
+            "场地匹配"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "任务执行子系统",
+      "description": "负责过程运行",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "执行控制",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "任务启动",
+            "进度上报",
+            "异常暂停",
+            "任务恢复"
+          ]
+        },
+        {
+          "title": "过程记录",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "操作日志",
+            "状态快照",
+            "事件记录",
+            "附件归档"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "任务评估子系统",
+      "description": "负责效果评估",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "指标计算",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "完成率计算",
+            "耗时计算",
+            "质量评分",
+            "风险评分"
+          ]
+        },
+        {
+          "title": "评估报告",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "报告生成",
+            "报告审核",
+            "报告发布",
+            "报告归档"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "系统管理子系统",
+      "description": "负责支撑配置",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "用户管理",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "用户维护",
+            "角色维护",
+            "权限分配",
+            "组织同步"
+          ]
+        },
+        {
+          "title": "配置管理",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "字典配置",
+            "流程配置",
+            "参数配置",
+            "消息模板"
+          ]
+        }
+      ]
+    }
+  ]
+}

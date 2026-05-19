@@ -1,0 +1,225 @@
+{
+  "title": "功能架构图 mock02 七子系统训练评估",
+  "diagram_type": "功能架构图",
+  "orientation": "vertical_layers",
+  "layout": {
+    "layer_order": [
+      "训练计划子系统",
+      "训练导调子系统",
+      "仿真支撑子系统",
+      "数据采集子系统",
+      "指标评估子系统",
+      "报告展示子系统",
+      "运维管理子系统"
+    ],
+    "show_right_banner": false,
+    "right_banner_text": "",
+    "side_labels": [],
+    "cross_layer_labels": []
+  },
+  "layers": [
+    {
+      "name": "训练计划子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "计划管理",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "年度计划",
+            "阶段计划",
+            "课目计划",
+            "参训单位计划"
+          ]
+        },
+        {
+          "title": "计划审批",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "提交审批",
+            "会签处理",
+            "退回修改",
+            "审批记录"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "训练导调子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "导调控制",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "导调脚本",
+            "导调指令",
+            "过程干预",
+            "异常处置"
+          ]
+        },
+        {
+          "title": "导调监控",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "进度监控",
+            "事件监控",
+            "资源监控",
+            "态势监控"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "仿真支撑子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "仿真配置",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "场景配置",
+            "模型配置",
+            "参数配置",
+            "仿真时钟配置"
+          ]
+        },
+        {
+          "title": "仿真运行",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "仿真启动",
+            "仿真暂停",
+            "仿真加速",
+            "仿真回放"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "数据采集子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "采集任务",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "采集规则",
+            "采集通道",
+            "采集频率",
+            "采集状态"
+          ]
+        },
+        {
+          "title": "数据入库",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "格式校验",
+            "数据清洗",
+            "批量入库",
+            "失败重试"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "指标评估子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "指标管理",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "指标目录",
+            "指标权重",
+            "指标公式",
+            "指标版本"
+          ]
+        },
+        {
+          "title": "评估计算",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "单项评分",
+            "综合评分",
+            "趋势分析",
+            "对比分析"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "报告展示子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "报告管理",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "报告模板",
+            "报告生成",
+            "报告审核",
+            "报告导出"
+          ]
+        },
+        {
+          "title": "可视化展示",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "态势图",
+            "趋势图",
+            "雷达图",
+            "排名图"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "运维管理子系统",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "运行监控",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "服务监控",
+            "接口监控",
+            "队列监控",
+            "资源监控"
+          ]
+        },
+        {
+          "title": "安全管理",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "身份认证",
+            "权限控制",
+            "审计日志",
+            "敏感数据脱敏"
+          ]
+        }
+      ]
+    }
+  ]
+}

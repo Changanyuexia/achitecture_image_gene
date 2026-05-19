@@ -1,0 +1,16 @@
+{
+  "model": "qwen/qwen3.6-27b",
+  "markdown_path": "/Users/mengqianru/Downloads/design-doc-generator/dataset_build/architecture/outputs/architecture_tests/总体架构图_mock01_六层指挥训练平台/input.md",
+  "diagram_type": "总体架构图",
+  "revalidated_from_existing_qwen_output": true,
+  "parse_errors": [],
+  "schema_errors": [],
+  "structure_errors": [],
+  "semantic_errors": [],
+  "grounding_errors": [],
+  "extraction_gaps": [],
+  "xml_errors": [],
+  "layout_errors": [],
+  "content_errors": [],
+  "passed": true
+}

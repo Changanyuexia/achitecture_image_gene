@@ -1,0 +1,10 @@
+{
+  "run_dir": "dataset_build/flowchart/outputs/examples/系统功能逻辑流程示意图",
+  "final_ir": "dataset_build/flowchart/outputs/examples/系统功能逻辑流程示意图/final/typed_graph_ir.json",
+  "final_validation": "dataset_build/flowchart/outputs/examples/系统功能逻辑流程示意图/final/validation.json",
+  "png": "dataset_build/flowchart/outputs/examples/系统功能逻辑流程示意图/final/diagram.png",
+  "rounds": 2,
+  "passed": true,
+  "error_count": 0,
+  "warning_count": 0
+}

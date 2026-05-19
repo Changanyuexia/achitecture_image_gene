@@ -1,0 +1,26 @@
+{
+  "model": "qwen/qwen3.6-27b",
+  "markdown_path": "dataset_build/architecture/data/树型组成结构图/树型组成结构图_test.md",
+  "diagram_type": "系统/模块/功能组成结构图",
+  "parse_errors": [],
+  "schema_errors": [],
+  "structure_errors": [],
+  "semantic_errors": [],
+  "grounding_errors": [],
+  "extraction_gaps": [],
+  "repair_history": [
+    {
+      "round": 1,
+      "blocking_errors": {
+        "structure_errors": [
+          "missing_layers"
+        ]
+      },
+      "remaining_errors": {}
+    }
+  ],
+  "xml_errors": [],
+  "layout_errors": [],
+  "content_errors": [],
+  "passed": true
+}

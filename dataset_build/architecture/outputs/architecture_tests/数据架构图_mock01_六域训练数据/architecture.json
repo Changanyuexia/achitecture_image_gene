@@ -1,0 +1,185 @@
+{
+  "title": "数据架构图 mock01 六域训练数据",
+  "diagram_type": "数据架构图",
+  "orientation": "vertical_layers",
+  "layout": {
+    "layer_order": [
+      "态势数据域",
+      "任务数据域",
+      "方案数据域",
+      "评估数据域",
+      "公共支撑数据域",
+      "数据存储层"
+    ],
+    "show_right_banner": false,
+    "right_banner_text": "",
+    "side_labels": [],
+    "cross_layer_labels": []
+  },
+  "layers": [
+    {
+      "name": "态势数据域",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "基础态势",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "作战单元数据",
+            "空间位置数据",
+            "态势标绘数据",
+            "态势时间线数据"
+          ]
+        },
+        {
+          "title": "动态态势",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "目标轨迹数据",
+            "事件变化数据",
+            "态势快照数据",
+            "态势回放数据"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "任务数据域",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "任务要素",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "任务目标数据",
+            "任务约束数据",
+            "任务分解数据",
+            "任务状态数据"
+          ]
+        },
+        {
+          "title": "任务过程",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "派发记录",
+            "执行记录",
+            "反馈记录",
+            "变更记录"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "方案数据域",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "方案对象",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "方案版本数据",
+            "行动序列数据",
+            "资源分配数据",
+            "方案约束数据"
+          ]
+        },
+        {
+          "title": "推演结果",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "推演过程数据",
+            "推演指标数据",
+            "方案对比数据",
+            "风险点数据"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "评估数据域",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "指标数据",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "指标目录",
+            "指标权重",
+            "指标公式",
+            "指标阈值"
+          ]
+        },
+        {
+          "title": "评估结果",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "单项评分",
+            "综合评分",
+            "偏差分析",
+            "结论数据"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "公共支撑数据域",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "公共数据",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "用户组织数据",
+            "字典数据",
+            "配置数据",
+            "权限数据"
+          ]
+        },
+        {
+          "title": "日志数据",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "操作日志",
+            "接口日志",
+            "任务日志",
+            "审计日志"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "数据存储层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "存储组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "PostgreSQL",
+            "Redis",
+            "MinIO",
+            "Elasticsearch",
+            "数据备份库"
+          ]
+        }
+      ]
+    }
+  ]
+}

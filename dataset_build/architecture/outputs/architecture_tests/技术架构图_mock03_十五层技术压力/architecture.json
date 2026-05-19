@@ -1,0 +1,300 @@
+{
+  "title": "技术架构图 mock03 十五层技术压力",
+  "diagram_type": "技术架构图",
+  "orientation": "vertical_layers",
+  "layout": {
+    "layer_order": [
+      "终端接入层",
+      "展示组件层",
+      "API网关层",
+      "认证授权层",
+      "业务服务层",
+      "流程编排层",
+      "智能体层",
+      "模型推理层",
+      "算法引擎层",
+      "知识服务层",
+      "数据治理层",
+      "消息集成层",
+      "存储缓存层",
+      "观测运维层",
+      "基础资源层"
+    ],
+    "show_right_banner": false,
+    "right_banner_text": "",
+    "side_labels": [],
+    "cross_layer_labels": []
+  },
+  "layers": [
+    {
+      "name": "终端接入层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "接入组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "Web终端",
+            "移动终端",
+            "桌面终端",
+            "第三方终端"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "展示组件层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "展示组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "地图组件",
+            "表格组件",
+            "图表组件",
+            "表单组件"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "API网关层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "网关组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "API路由",
+            "限流控制",
+            "协议转换",
+            "灰度发布"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "认证授权层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "认证组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "单点登录",
+            "令牌签发",
+            "权限校验",
+            "会话管理"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "业务服务层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "业务组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "任务服务",
+            "方案服务",
+            "评估服务",
+            "报告服务"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "流程编排层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "编排组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "工作流引擎",
+            "规则引擎",
+            "任务调度",
+            "补偿机制"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "智能体层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "智能体组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "计划智能体",
+            "检索智能体",
+            "校验智能体",
+            "报告智能体"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "模型推理层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "推理组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "LLM服务",
+            "Embedding服务",
+            "视觉模型服务",
+            "重排序服务"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "算法引擎层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "算法组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "路径优化",
+            "资源分配",
+            "冲突检测",
+            "风险评估"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "知识服务层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "知识组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "知识图谱",
+            "规则库",
+            "术语库",
+            "案例库"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "数据治理层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "治理组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "数据清洗",
+            "字段映射",
+            "质量检查",
+            "血缘追踪"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "消息集成层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "集成组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "Kafka",
+            "RabbitMQ",
+            "事件总线",
+            "文件交换"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "存储缓存层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "存储组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "PostgreSQL",
+            "Redis",
+            "MinIO",
+            "Elasticsearch"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "观测运维层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "运维组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "Prometheus",
+            "Grafana",
+            "日志采集",
+            "链路追踪"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "基础资源层",
+      "description": "",
+      "layer_type": "generic",
+      "sections": [
+        {
+          "title": "资源组件",
+          "description": "",
+          "section_type": "module",
+          "items": [
+            "Kubernetes",
+            "Docker",
+            "GPU节点",
+            "网络设备"
+          ]
+        }
+      ]
+    }
+  ]
+}

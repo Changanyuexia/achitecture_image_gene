@@ -1,0 +1,242 @@
+{
+  "template_name": "数据架构图_template",
+  "diagram_type": "数据架构图",
+  "source_sample": "数据架构图1",
+  "annotation_method": "manual_from_template_md_png_xml",
+  "schema_version": "containment_ir_v1",
+  "ir": {
+    "title": "数据架构图1",
+    "diagram_type": "数据架构图",
+    "containers": [
+      {
+        "label": "态势数据",
+        "role": "data_domain",
+        "children": [
+          {
+            "label": "基本态势",
+            "role": "data_section",
+            "items": [
+              "基本设定",
+              "作战文书",
+              "战场态势图"
+            ]
+          },
+          {
+            "label": "敌情态势",
+            "role": "data_section",
+            "items": [
+              "作战企图",
+              "体系部署",
+              "作战特点",
+              "作战能力"
+            ]
+          },
+          {
+            "label": "我情态势",
+            "role": "data_section",
+            "items": [
+              "作战体系",
+              "作战兵力",
+              "作战资源"
+            ]
+          },
+          {
+            "label": "环境态势",
+            "role": "data_section",
+            "items": [
+              "自然环境",
+              "社会环境",
+              "信息环境",
+              "兵力配系"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "任务数据",
+        "role": "data_domain",
+        "children": [
+          {
+            "label": "企图、任务解析",
+            "role": "data_section",
+            "items": [
+              "上级企图解析（3方面17要点）",
+              "执行单位、时限要求、任务体系等关联要素"
+            ]
+          },
+          {
+            "label": "任务行动解析",
+            "role": "data_section",
+            "items": [
+              "本级任务解析（10方面）",
+              "作战时间指标（精确到分钟）",
+              "空间位置指标",
+              "任务清单管理"
+            ]
+          },
+          {
+            "label": "风险评估",
+            "role": "data_section",
+            "items": [
+              "作战风险评估"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "方案数据",
+        "role": "data_domain",
+        "children": [
+          {
+            "label": "战法优选",
+            "role": "data_section",
+            "items": [
+              "基本战法优选（3类）",
+              "战法区配推荐"
+            ]
+          },
+          {
+            "label": "方向阶段",
+            "role": "data_section",
+            "items": [
+              "作战方向优选（2-3个）",
+              "作战阶段匹配（2-3条）"
+            ]
+          },
+          {
+            "label": "任务分解",
+            "role": "data_section",
+            "items": [
+              "作战任务分解",
+              "作战行动分解（任务、2300类）"
+            ]
+          },
+          {
+            "label": "兵力部署",
+            "role": "data_section",
+            "items": [
+              "部署样式推荐（23种）",
+              "兵力部署分析"
+            ]
+          },
+          {
+            "label": "方案生成",
+            "role": "data_section",
+            "items": [
+              "作战方案生成（3类）",
+              "方案版本化管理",
+              "方案对比分析"
+            ]
+          },
+          {
+            "label": "战斗决心",
+            "role": "data_section",
+            "items": [
+              "战斗决心确定"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "指令数据",
+        "role": "data_domain",
+        "children": [
+          {
+            "label": "总体计划",
+            "role": "data_section",
+            "items": [
+              "战斗行动总体计划（9项内容）"
+            ]
+          },
+          {
+            "label": "协同计划",
+            "role": "data_section",
+            "items": [
+              "作战协同计划（6项内容）"
+            ]
+          },
+          {
+            "label": "计划指令代码",
+            "role": "data_section",
+            "items": [
+              "计划指令代码生成（≥200条，≤5分钟）"
+            ]
+          },
+          {
+            "label": "指令状态演练",
+            "role": "data_section",
+            "items": [
+              "指令生成状态跟踪",
+              "指令代码执行反馈"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "公共支持数据",
+        "role": "data_domain",
+        "children": [
+          {
+            "label": "配置数据",
+            "role": "data_section",
+            "items": [
+              "系统参数配置",
+              "军事知识库",
+              "战法规则知识",
+              "算法模型配置",
+              "战术符号库（国军标）"
+            ]
+          },
+          {
+            "label": "日志数据",
+            "role": "data_section",
+            "items": [
+              "操作行为日志",
+              "标准答案对比分析",
+              "系统安全日志",
+              "教学审计日志",
+              "性能运行日志",
+              "海量日志存储（1TB+）"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "数据存储层",
+        "role": "data_domain",
+        "children": [
+          {
+            "label": "数据库组件",
+            "role": "data_section",
+            "items": [
+              "PostgreSQL + PostGIS",
+              "MongoDB",
+              "InfluxDB",
+              "Elasticsearch",
+              "Redis",
+              "RabbitMQ",
+              "Nacos",
+              "Sentinel"
+            ]
+          }
+        ]
+      }
+    ],
+    "layout_hints": {
+      "layout_type": "data_domains_and_storage_layers",
+      "required_label_levels": [
+        "data_domain",
+        "section",
+        "item"
+      ],
+      "cross_layer_labels": [
+        "数据治理（数据采集、标准化、分层）",
+        "数据支撑服务体系",
+        "模型推理与训练平台",
+        "系统迭代闭环（态势理解、任务分析、方案生成、指令编成）",
+        "方案解算"
+      ],
+      "side_labels": []
+    }
+  }
+}

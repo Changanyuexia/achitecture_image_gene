@@ -1,0 +1,239 @@
+{
+  "total": 12,
+  "failed": 0,
+  "warning_count": 2,
+  "results": [
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/功能架构图_mock01_四子系统任务管理/功能架构图_mock01_四子系统任务管理.xml",
+      "page": {
+        "width": 1580,
+        "height": 738
+      },
+      "bbox": {
+        "width": 1526,
+        "height": 678
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.887,
+        "label_density": 0.617,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 2.251
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/功能架构图_mock02_七子系统训练评估/功能架构图_mock02_七子系统训练评估.xml",
+      "page": {
+        "width": 1580,
+        "height": 1254
+      },
+      "bbox": {
+        "width": 1526,
+        "height": 1194
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.92,
+        "label_density": 0.613,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 1.278
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/功能架构图_mock03_十子系统边界压力/功能架构图_mock03_十子系统边界压力.xml",
+      "page": {
+        "width": 1580,
+        "height": 1770
+      },
+      "bbox": {
+        "width": 1526,
+        "height": 1710
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.933,
+        "label_density": 0.624,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 0.892
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/总体架构图_mock01_六层指挥训练平台/总体架构图_mock01_六层指挥训练平台.xml",
+      "page": {
+        "width": 1080,
+        "height": 1196
+      },
+      "bbox": {
+        "width": 1026,
+        "height": 1138
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.904,
+        "label_density": 0.674,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 0.902
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/总体架构图_mock02_八层智能保障系统/总体架构图_mock02_八层智能保障系统.xml",
+      "page": {
+        "width": 1080,
+        "height": 1378
+      },
+      "bbox": {
+        "width": 1026,
+        "height": 1345
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.927,
+        "label_density": 0.611,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 0.763
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/总体架构图_mock03_十二层联合任务系统/总体架构图_mock03_十二层联合任务系统.xml",
+      "page": {
+        "width": 1080,
+        "height": 2066
+      },
+      "bbox": {
+        "width": 1026,
+        "height": 2033
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.935,
+        "label_density": 0.625,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 0.505
+      },
+      "errors": [],
+      "warnings": [
+        "unusual_aspect_ratio:0.50"
+      ]
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/技术架构图_mock01_六层模型服务平台/技术架构图_mock01_六层模型服务平台.xml",
+      "page": {
+        "width": 1800,
+        "height": 1212
+      },
+      "bbox": {
+        "width": 1764,
+        "height": 1164
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.941,
+        "label_density": 0.541,
+        "max_vertical_gap": 12,
+        "aspect_ratio": 1.515
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/技术架构图_mock02_九层多智能体系统/技术架构图_mock02_九层多智能体系统.xml",
+      "page": {
+        "width": 1800,
+        "height": 1752
+      },
+      "bbox": {
+        "width": 1764,
+        "height": 1718
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.961,
+        "label_density": 0.551,
+        "max_vertical_gap": 12,
+        "aspect_ratio": 1.027
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/技术架构图_mock03_十五层技术压力/技术架构图_mock03_十五层技术压力.xml",
+      "page": {
+        "width": 1800,
+        "height": 2976
+      },
+      "bbox": {
+        "width": 1764,
+        "height": 2928
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.964,
+        "label_density": 0.554,
+        "max_vertical_gap": 12,
+        "aspect_ratio": 0.602
+      },
+      "errors": [],
+      "warnings": [
+        "unusual_aspect_ratio:0.60"
+      ]
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/数据架构图_mock01_六域训练数据/数据架构图_mock01_六域训练数据.xml",
+      "page": {
+        "width": 1580,
+        "height": 1082
+      },
+      "bbox": {
+        "width": 1526,
+        "height": 1022
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.912,
+        "label_density": 0.603,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 1.493
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/数据架构图_mock02_九域保障数据/数据架构图_mock02_九域保障数据.xml",
+      "page": {
+        "width": 1580,
+        "height": 1598
+      },
+      "bbox": {
+        "width": 1526,
+        "height": 1538
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.93,
+        "label_density": 0.623,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 0.992
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/architecture/outputs/architecture_tests/数据架构图_mock03_十二域数据压力/数据架构图_mock03_十二域数据压力.xml",
+      "page": {
+        "width": 1580,
+        "height": 2114
+      },
+      "bbox": {
+        "width": 1526,
+        "height": 2054
+      },
+      "metrics": {
+        "bbox_fill_ratio": 0.938,
+        "label_density": 0.622,
+        "max_vertical_gap": 10,
+        "aspect_ratio": 0.743
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "template_name": "技术架构图_template",
+  "diagram_type": "技术架构图",
+  "source_sample": "技术架构图1",
+  "annotation_method": "manual_from_template_md_png_xml",
+  "schema_version": "containment_ir_v1",
+  "ir": {
+    "title": "技术架构图1",
+    "diagram_type": "技术架构图",
+    "containers": [
+      {
+        "label": "应用层",
+        "role": "group",
+        "children": [
+          {
+            "label": "应用入口",
+            "role": "section",
+            "items": [
+              "态势场景Web应用",
+              "任务设计Web应用",
+              "方案规划Web应用",
+              "指令生成Web应用",
+              "可扩展应用"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "API网关与应用配置层",
+        "role": "group",
+        "children": [
+          {
+            "label": "网关与治理组件",
+            "role": "section",
+            "items": [
+              "Kong API网关",
+              "Nginx",
+              "Nacos",
+              "Sentinel",
+              "统一鉴权 / 监控 / 流量治理 / 负载均衡"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "微服务层",
+        "role": "group",
+        "children": [
+          {
+            "label": "态势服务群",
+            "role": "section",
+            "items": [
+              "多维态势服务",
+              "环境分析服务",
+              "敌情分析服务",
+              "我情分析服务"
+            ]
+          },
+          {
+            "label": "任务服务群",
+            "role": "section",
+            "items": [
+              "企图分析服务",
+              "任务解析服务",
+              "风险评估服务"
+            ]
+          },
+          {
+            "label": "方案服务群",
+            "role": "section",
+            "items": [
+              "战法优选服务",
+              "行动规划服务",
+              "方向阶段优选服务",
+              "方案生成服务",
+              "兵力部署服务",
+              "决心确定服务"
+            ]
+          },
+          {
+            "label": "指令服务群",
+            "role": "section",
+            "items": [
+              "总体计划服务",
+              "协同计划服务",
+              "指令生成服务"
+            ]
+          },
+          {
+            "label": "公共服务群",
+            "role": "section",
+            "items": [
+              "大模型多智能体服务",
+              "逻辑优化推理服务",
+              "地理信息服务",
+              "仿真推演调测服务",
+              "知识校核 / 溯源 / 验证"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "算法引擎层",
+        "role": "group",
+        "children": [
+          {
+            "label": "人工智能引擎",
+            "role": "section",
+            "items": [
+              "PyTorch",
+              "Scikit-learn",
+              "Reinforcement Learning"
+            ]
+          },
+          {
+            "label": "逻辑优化引擎",
+            "role": "section",
+            "items": [
+              "OR-Tools",
+              "NetworkX"
+            ]
+          },
+          {
+            "label": "地理信息引擎",
+            "role": "section",
+            "items": [
+              "GDAL",
+              "GeoPy"
+            ]
+          },
+          {
+            "label": "仿真推演驱动引擎",
+            "role": "section",
+            "items": [
+              "指令驱动仿真",
+              "OAI / ++",
+              "gRPC / 算法调度框架"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "数据与存储层",
+        "role": "group",
+        "children": [
+          {
+            "label": "业务数据",
+            "role": "section",
+            "items": [
+              "态势数据",
+              "任务数据",
+              "方案数据",
+              "指令数据",
+              "配置数据",
+              "日志数据"
+            ]
+          },
+          {
+            "label": "存储组件",
+            "role": "section",
+            "items": [
+              "PostgreSQL + PostGIS",
+              "MongoDB",
+              "InfluxDB",
+              "ELK技术栈",
+              "Redis",
+              "RabbitMQ"
+            ]
+          }
+        ]
+      }
+    ],
+    "layout_hints": {
+      "layout_type": "technology_stack_layers",
+      "required_label_levels": [
+        "layer",
+        "section",
+        "item"
+      ],
+      "cross_layer_labels": [],
+      "side_labels": [
+        "中间件平台",
+        "中间件服务",
+        "中间件监控",
+        "算法技术栈",
+        "协议与接口规范"
+      ]
+    }
+  }
+}

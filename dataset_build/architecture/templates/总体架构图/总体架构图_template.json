@@ -1,0 +1,271 @@
+{
+  "template_name": "总体架构图_template",
+  "diagram_type": "总体架构图",
+  "source_sample": "总体架构图1",
+  "annotation_method": "manual_from_template_md_png_xml",
+  "schema_version": "containment_ir_v1",
+  "ir": {
+    "title": "总体架构图1",
+    "diagram_type": "总体架构图",
+    "containers": [
+      {
+        "label": "能力生成层",
+        "role": "top_business_capability_layer",
+        "children": [
+          {
+            "label": "作战想定态势构设分析分系统",
+            "role": "section",
+            "items": [
+              "多域态势引接与构设",
+              "敌作战企图分析",
+              "敌作战体系分析",
+              "敌作战特点分析",
+              "我作战体系分析",
+              "我作战能力分析",
+              "我作战资源分析",
+              "自然环境影响分析",
+              "社会环境影响分析",
+              "信息环境影响分析"
+            ]
+          },
+          {
+            "label": "作战任务设计分析分系统",
+            "role": "section",
+            "items": [
+              "作战企图分析",
+              "作战任务解析",
+              "作战风险评估"
+            ]
+          },
+          {
+            "label": "作战方案推导规划分系统",
+            "role": "section",
+            "items": [
+              "基本战法优选",
+              "作战方向优选",
+              "作战阶段优选",
+              "作战任务分解",
+              "兵力部署分析",
+              "作战行动分解",
+              "作战行动规划",
+              "作战方案生成",
+              "战斗决心确定"
+            ]
+          },
+          {
+            "label": "指令生成与调整分系统",
+            "role": "section",
+            "items": [
+              "总体计划规划",
+              "协同计划规划",
+              "计划指令代码生成"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "服务供给层",
+        "role": "service_layer",
+        "children": [
+          {
+            "label": "态势服务群",
+            "role": "section",
+            "items": [
+              "想定解析服务",
+              "文书解析服务",
+              "态势融合服务",
+              "敌情分析服务",
+              "我情分析服务",
+              "环境分析服务",
+              "态势可视化服务",
+              "态势数据管理",
+              "军标标绘服务"
+            ]
+          },
+          {
+            "label": "任务服务群",
+            "role": "section",
+            "items": [
+              "企图解析服务",
+              "任务提取服务",
+              "任务分解服务",
+              "优先级排序服务",
+              "战术指标生成",
+              "风险评估服务",
+              "任务清单管理",
+              "思维导图生成"
+            ]
+          },
+          {
+            "label": "方案服务群",
+            "role": "section",
+            "items": [
+              "战法优选服务",
+              "方向优选服务",
+              "阶段优选服务",
+              "任务分解服务",
+              "兵力部署服务",
+              "行动分解服务",
+              "行动规划服务",
+              "方案生成服务",
+              "决心确定服务"
+            ]
+          },
+          {
+            "label": "指令服务群",
+            "role": "section",
+            "items": [
+              "总体计划服务",
+              "协同计划服务",
+              "冲突消减服务",
+              "弹目匹配服务",
+              "火力分配服务",
+              "代码生成服务",
+              "计划文档生成",
+              "验证结果接收"
+            ]
+          },
+          {
+            "label": "公共服务群",
+            "role": "section",
+            "items": [
+              "认证授权服务",
+              "日志服务",
+              "配置管理服务",
+              "任务调度服务",
+              "文件管理服务",
+              "报告导出服务",
+              "工作流引擎",
+              "缓存服务",
+              "消息通知服务"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "网络互联层",
+        "role": "communication_and_integration_layer",
+        "children": [
+          {
+            "label": "内部通信",
+            "role": "section",
+            "items": [
+              "RESTful API",
+              "WebSocket",
+              "gRPC",
+              "RabbitMQ消息队列"
+            ]
+          },
+          {
+            "label": "服务治理",
+            "role": "section",
+            "items": [
+              "Nacos服务注册发现",
+              "智能负载均衡",
+              "Sentinel熔断降级限流"
+            ]
+          },
+          {
+            "label": "外部接口",
+            "role": "section",
+            "items": [
+              "实验支撑平台分系统接口",
+              "智能博弈推演平台对接"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "资源要素层",
+        "role": "model_and_data_resource_layer",
+        "children": [
+          {
+            "label": "业务模型",
+            "role": "section",
+            "items": []
+          },
+          {
+            "label": "分析模型",
+            "role": "section",
+            "items": [
+              "敌作战企图分析模型",
+              "敌作战体系分析模型",
+              "敌作战特点分析模型",
+              "我作战能力评估模型",
+              "环境影响分析模型",
+              "SWOT风险分析模型"
+            ]
+          },
+          {
+            "label": "评估模型",
+            "role": "section",
+            "items": [
+              "战法匹配度评估模型",
+              "攻击方向评估模型",
+              "兵力部署合理性评估",
+              "作战方案可行性评估",
+              "风险等级评估模型",
+              "冲突消解效果评估"
+            ]
+          },
+          {
+            "label": "规划模型",
+            "role": "section",
+            "items": [
+              "基本战法推荐模型",
+              "作战阶段划分模型",
+              "任务分解规划模型",
+              "兵力编组优化模型",
+              "行动序列规划模型",
+              "约束满足求解模型",
+              "指令代码生成模型",
+              "弹目匹配优化模型"
+            ]
+          },
+          {
+            "label": "数据资源",
+            "role": "section",
+            "items": [
+              "态势数据",
+              "任务数据",
+              "方案数据",
+              "指令数据",
+              "配置数据",
+              "日志数据"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "基础支撑层",
+        "role": "infrastructure_layer",
+        "children": [
+          {
+            "label": "基础支撑资源",
+            "role": "section",
+            "items": [
+              "国产化服务器",
+              "国产化操作系统",
+              "国产化数据库",
+              "国产化中间件",
+              "存储资源",
+              "网络资源",
+              "Kubernetes容器编排",
+              "GPU算力资源"
+            ]
+          }
+        ]
+      }
+    ],
+    "layout_hints": {
+      "layout_type": "vertical_layered_blocks",
+      "required_label_levels": [
+        "layer",
+        "section",
+        "item"
+      ],
+      "cross_layer_labels": [],
+      "side_labels": []
+    }
+  }
+}
