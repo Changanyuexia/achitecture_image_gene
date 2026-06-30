@@ -1,0 +1,93 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "页面流转交互图",
+  "title": "Mock flow_05_page_flow",
+  "nodes": [
+    {
+      "id": "home",
+      "label": "首页",
+      "kind": "start",
+      "evidence": "首页"
+    },
+    {
+      "id": "list",
+      "label": "任务列表",
+      "kind": "process",
+      "evidence": "任务列表"
+    },
+    {
+      "id": "detail",
+      "label": "任务详情",
+      "kind": "process",
+      "evidence": "任务详情"
+    },
+    {
+      "id": "edit",
+      "label": "编辑页面",
+      "kind": "process",
+      "evidence": "编辑页面"
+    },
+    {
+      "id": "confirm",
+      "label": "提交确认",
+      "kind": "decision",
+      "evidence": "提交确认"
+    },
+    {
+      "id": "success",
+      "label": "结果页",
+      "kind": "end",
+      "evidence": "结果页"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "home",
+      "target": "list",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "list",
+      "target": "detail",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e2"
+    },
+    {
+      "id": "e3",
+      "source": "detail",
+      "target": "edit",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e3"
+    },
+    {
+      "id": "e4",
+      "source": "edit",
+      "target": "confirm",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e4"
+    },
+    {
+      "id": "e5",
+      "source": "confirm",
+      "target": "success",
+      "kind": "branch",
+      "label": "确认",
+      "evidence": "确认"
+    },
+    {
+      "id": "e6",
+      "source": "confirm",
+      "target": "edit",
+      "kind": "feedback",
+      "label": "返回修改",
+      "evidence": "返回修改"
+    }
+  ]
+}

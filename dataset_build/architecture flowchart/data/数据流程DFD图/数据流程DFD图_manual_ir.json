@@ -1,0 +1,305 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图 / 数据流程 DFD 图",
+  "title": "图22 数据流程（DFD）示意图",
+  "layout_profile": "docx_dfd",
+  "layout": {
+    "size": [1500, 860],
+    "headers": [
+      {"label": "模型及智能体数据流", "box": [8, 58, 500, 74], "fill": "#E6EEE6", "stroke": "#9AA99A"},
+      {"label": "实验控制数据流", "box": [570, 58, 386, 74], "fill": "#DCEBFF", "stroke": "#6A8DC6"},
+      {"label": "实验分析评估数据流", "box": [1010, 58, 482, 74], "fill": "#F1E5E1", "stroke": "#BDA7A0"}
+    ]
+  },
+  "containers": [
+    {
+      "id": "intelligent_planning_exp_sys",
+      "label": "智能化作战任务规划实验系统",
+      "kind": "swimlane",
+      "color": "green",
+      "layout": {"role": "vertical_external", "box": [8, 154, 122, 548]}
+    },
+    {
+      "id": "planning_model_sys",
+      "label": "合成旅（营）规划模型库系统",
+      "kind": "swimlane",
+      "color": "green",
+      "layout": {"role": "module", "box": [188, 154, 320, 548]}
+    },
+    {
+      "id": "experiment_control_sys",
+      "label": "实验控制管理系统",
+      "kind": "swimlane",
+      "color": "blue",
+      "layout": {"role": "module", "box": [570, 154, 388, 548]}
+    },
+    {
+      "id": "analysis_eval_sys",
+      "label": "实验分析评估系统",
+      "kind": "swimlane",
+      "color": "orange",
+      "layout": {"role": "module", "box": [1010, 154, 482, 548]}
+    },
+    {
+      "id": "gis_data_resource",
+      "label": "地理信息系统与数据资源",
+      "kind": "external_group",
+      "color": "dark",
+      "layout": {"role": "bottom_resource", "box": [8, 762, 1484, 72], "subtitle": "（提供地理信息基础框架与数据资源）"}
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intelligent_planning_exp",
+      "label": "智能化作战任务规划实验系统",
+      "kind": "external",
+      "container": "intelligent_planning_exp_sys",
+      "layout": {"box": [20, 154, 98, 548], "hide_node": true},
+      "evidence": "智能化作战任务规划实验系统位于图左侧，是竖向外部系统。"
+    },
+    {
+      "id": "planning_model_lib",
+      "label": "规划模型库",
+      "kind": "data_store",
+      "container": "planning_model_sys",
+      "layout": {"box": [256, 225, 208, 72]},
+      "evidence": "合成旅（营）规划模型库系统包含四个内部节点：规划模型库、模型训练、智能体构建、AI 实验助手。"
+    },
+    {
+      "id": "model_training",
+      "label": "模型训练",
+      "kind": "process",
+      "container": "planning_model_sys",
+      "layout": {"box": [256, 330, 208, 72]},
+      "evidence": "合成旅（营）规划模型库系统包含四个内部节点：规划模型库、模型训练、智能体构建、AI 实验助手。"
+    },
+    {
+      "id": "agent_build",
+      "label": "智能体构建",
+      "kind": "process",
+      "container": "planning_model_sys",
+      "layout": {"box": [256, 474, 208, 72]},
+      "evidence": "合成旅（营）规划模型库系统包含四个内部节点：规划模型库、模型训练、智能体构建、AI 实验助手。"
+    },
+    {
+      "id": "ai_exp_assistant",
+      "label": "AI 实验助手",
+      "kind": "component",
+      "container": "planning_model_sys",
+      "layout": {"box": [256, 620, 208, 64]},
+      "evidence": "合成旅（营）规划模型库系统包含四个内部节点：规划模型库、模型训练、智能体构建、AI 实验助手。"
+    },
+    {
+      "id": "container_mgmt",
+      "label": "容器管理",
+      "kind": "component",
+      "container": "experiment_control_sys",
+      "layout": {"box": [606, 225, 122, 72]},
+      "evidence": "实验控制管理系统包含四个内部节点：容器管理、实验运行规划、实验控制台、实验资源监控。"
+    },
+    {
+      "id": "experiment_run_plan",
+      "label": "实验运行规划",
+      "kind": "process",
+      "container": "experiment_control_sys",
+      "layout": {"box": [786, 225, 146, 72]},
+      "evidence": "实验控制管理系统包含四个内部节点：容器管理、实验运行规划、实验控制台、实验资源监控。"
+    },
+    {
+      "id": "experiment_console",
+      "label": "实验控制台",
+      "kind": "control",
+      "container": "experiment_control_sys",
+      "layout": {"box": [606, 380, 326, 90]},
+      "evidence": "实验控制台是中心控制节点，节点说明为“支持手工调整态势、任务、规则”。"
+    },
+    {
+      "id": "experiment_resource_monitor",
+      "label": "实验资源监控",
+      "kind": "component",
+      "container": "experiment_control_sys",
+      "layout": {"box": [606, 602, 326, 66]},
+      "evidence": "实验控制管理系统包含四个内部节点：容器管理、实验运行规划、实验控制台、实验资源监控。"
+    },
+    {
+      "id": "experiment_data_collect",
+      "label": "实验数据采集",
+      "kind": "process",
+      "container": "analysis_eval_sys",
+      "layout": {"box": [1044, 232, 104, 96]},
+      "evidence": "实验分析评估系统包含五个内部节点：实验数据采集、报告模板库、指标体系库、实验分析评估、实验报告生成与可视化展示。"
+    },
+    {
+      "id": "report_template_lib",
+      "label": "报告模板库",
+      "kind": "data_store",
+      "container": "analysis_eval_sys",
+      "layout": {"box": [1288, 225, 130, 86]},
+      "evidence": "实验分析评估系统包含五个内部节点：实验数据采集、报告模板库、指标体系库、实验分析评估、实验报告生成与可视化展示。"
+    },
+    {
+      "id": "indicator_system_lib",
+      "label": "指标体系库",
+      "kind": "data_store",
+      "container": "analysis_eval_sys",
+      "layout": {"box": [1220, 410, 130, 86]},
+      "evidence": "实验分析评估系统包含五个内部节点：实验数据采集、报告模板库、指标体系库、实验分析评估、实验报告生成与可视化展示。"
+    },
+    {
+      "id": "experiment_analysis_eval",
+      "label": "实验分析评估",
+      "kind": "process",
+      "container": "analysis_eval_sys",
+      "layout": {"box": [1044, 540, 346, 82]},
+      "evidence": "实验分析评估系统包含五个内部节点：实验数据采集、报告模板库、指标体系库、实验分析评估、实验报告生成与可视化展示。"
+    },
+    {
+      "id": "report_generation_visualization",
+      "label": "实验报告生成与可视化展示",
+      "kind": "output",
+      "container": "analysis_eval_sys",
+      "layout": {"box": [1044, 650, 348, 52]},
+      "evidence": "实验分析评估系统包含五个内部节点：实验数据采集、报告模板库、指标体系库、实验分析评估、实验报告生成与可视化展示。"
+    },
+    {
+      "id": "gis_data_resource_node",
+      "label": "地理信息系统与数据资源",
+      "kind": "external",
+      "container": "gis_data_resource",
+      "layout": {"box": [8, 786, 1484, 28], "hide_node": true},
+      "evidence": "地理信息系统与数据资源位于图底部，是横向外部数据源，说明文字为“提供地理信息基础框架与数据资源”。"
+    }
+  ],
+  "edges": [
+    {
+      "source": "intelligent_planning_exp",
+      "target": "planning_model_lib",
+      "kind": "cross_container",
+      "label": "模型计算数据",
+      "evidence": "智能化作战任务规划实验系统向规划模型库输入模型计算数据。"
+    },
+    {
+      "source": "planning_model_lib",
+      "target": "model_training",
+      "kind": "data",
+      "label": "模型数据",
+      "evidence": "规划模型库向模型训练提供模型数据。"
+    },
+    {
+      "source": "model_training",
+      "target": "agent_build",
+      "kind": "data",
+      "label": "模型数据",
+      "evidence": "模型训练向智能体构建提供模型数据。"
+    },
+    {
+      "source": "agent_build",
+      "target": "ai_exp_assistant",
+      "kind": "data",
+      "label": "模型数据",
+      "evidence": "智能体构建向 AI 实验助手提供模型数据和智能体能力支撑。"
+    },
+    {
+      "source": "ai_exp_assistant",
+      "target": "intelligent_planning_exp",
+      "kind": "cross_container",
+      "label": "AI辅助决策数据",
+      "evidence": "AI 实验助手向智能化作战任务规划实验系统输出 AI 辅助决策数据。"
+    },
+    {
+      "source": "ai_exp_assistant",
+      "target": "experiment_console",
+      "kind": "cross_container",
+      "label": "模型及智能体数据",
+      "evidence": "合成旅（营）规划模型库系统的 AI 实验助手向实验控制台输入模型及智能体数据。"
+    },
+    {
+      "source": "container_mgmt",
+      "target": "experiment_console",
+      "kind": "data",
+      "label": "运行环境参数",
+      "evidence": "容器管理向实验控制台提供运行环境参数。"
+    },
+    {
+      "source": "experiment_run_plan",
+      "target": "experiment_console",
+      "kind": "data",
+      "label": "坐席数据",
+      "evidence": "实验运行规划向实验控制台提供坐席数据。"
+    },
+    {
+      "source": "experiment_resource_monitor",
+      "target": "experiment_console",
+      "kind": "data",
+      "label": "环境监控数据",
+      "evidence": "实验资源监控向实验控制台提供环境监控数据。"
+    },
+    {
+      "source": "experiment_console",
+      "target": "experiment_data_collect",
+      "kind": "cross_container",
+      "label": "生成实验数据",
+      "evidence": "实验控制台向实验分析评估系统的实验数据采集节点输出生成实验数据。"
+    },
+    {
+      "source": "report_template_lib",
+      "target": "experiment_data_collect",
+      "kind": "data",
+      "label": "报告模板数据",
+      "route": {"hide_label": true},
+      "evidence": "报告模板库向实验数据采集提供报告模板数据。"
+    },
+    {
+      "source": "experiment_data_collect",
+      "target": "experiment_analysis_eval",
+      "kind": "data",
+      "label": "实验采集数据",
+      "route": {"type": "fan_in", "group": "analysis_inputs"},
+      "evidence": "实验数据采集向实验分析评估提供实验采集数据。"
+    },
+    {
+      "source": "indicator_system_lib",
+      "target": "experiment_analysis_eval",
+      "kind": "data",
+      "label": "指标体系数据",
+      "route": {"type": "fan_in", "group": "analysis_inputs"},
+      "evidence": "指标体系库向实验分析评估提供指标体系数据。"
+    },
+    {
+      "source": "experiment_analysis_eval",
+      "target": "report_generation_visualization",
+      "kind": "data",
+      "label": "实验数据及结果",
+      "evidence": "实验分析评估向实验报告生成与可视化展示输出实验数据及结果。"
+    },
+    {
+      "source": "report_template_lib",
+      "target": "report_generation_visualization",
+      "kind": "data",
+      "label": "报告模板数据",
+      "route": {"type": "side_detour", "side": "right"},
+      "evidence": "报告模板库向实验报告生成与可视化展示提供报告模板数据。"
+    },
+    {
+      "source": "gis_data_resource_node",
+      "target": "intelligent_planning_exp",
+      "kind": "cross_container",
+      "label": "地理信息数据",
+      "evidence": "地理信息系统与数据资源向智能化作战任务规划实验系统提供地理信息数据。"
+    },
+    {
+      "source": "gis_data_resource_node",
+      "target": "planning_model_lib",
+      "kind": "cross_container",
+      "label": "地理信息数据",
+      "evidence": "地理信息系统与数据资源向合成旅（营）规划模型库系统输入地理信息数据。"
+    },
+    {
+      "source": "gis_data_resource_node",
+      "target": "experiment_console",
+      "kind": "cross_container",
+      "label": "地理信息数据",
+      "evidence": "地理信息系统与数据资源向实验控制台输入地理信息数据。"
+    }
+  ]
+}

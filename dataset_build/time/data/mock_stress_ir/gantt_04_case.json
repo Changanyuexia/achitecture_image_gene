@@ -1,0 +1,115 @@
+{
+  "schema_version": "time_ir/v1",
+  "diagram_type": "甘特图",
+  "title": "Mock 甘特图 04",
+  "date_range": {
+    "start": "2026-06-01",
+    "end": "2026-10-09"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "label": "阶段1任务",
+      "owner": "责任组1",
+      "start": "2026-06-01",
+      "end": "2026-06-17",
+      "status": "done"
+    },
+    {
+      "id": "t2",
+      "label": "阶段2任务",
+      "owner": "责任组2",
+      "start": "2026-06-13",
+      "end": "2026-07-04",
+      "status": "active"
+    },
+    {
+      "id": "t3",
+      "label": "阶段3任务",
+      "owner": "责任组3",
+      "start": "2026-06-25",
+      "end": "2026-07-21",
+      "status": "planned"
+    },
+    {
+      "id": "t4",
+      "label": "阶段4任务",
+      "owner": "责任组4",
+      "start": "2026-07-07",
+      "end": "2026-08-07",
+      "status": "planned"
+    },
+    {
+      "id": "t5",
+      "label": "阶段5任务",
+      "owner": "责任组1",
+      "start": "2026-07-19",
+      "end": "2026-08-04",
+      "status": "risk"
+    },
+    {
+      "id": "t6",
+      "label": "阶段6任务",
+      "owner": "责任组2",
+      "start": "2026-07-31",
+      "end": "2026-08-21",
+      "status": "done"
+    },
+    {
+      "id": "t7",
+      "label": "阶段7任务",
+      "owner": "责任组3",
+      "start": "2026-08-12",
+      "end": "2026-09-07",
+      "status": "active"
+    },
+    {
+      "id": "t8",
+      "label": "阶段8任务长名称压力测试",
+      "owner": "责任组4",
+      "start": "2026-08-24",
+      "end": "2026-09-24",
+      "status": "planned"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "t1",
+      "target": "t2"
+    },
+    {
+      "source": "t2",
+      "target": "t3"
+    },
+    {
+      "source": "t3",
+      "target": "t4"
+    },
+    {
+      "source": "t4",
+      "target": "t5"
+    },
+    {
+      "source": "t5",
+      "target": "t6"
+    },
+    {
+      "source": "t6",
+      "target": "t7"
+    },
+    {
+      "source": "t7",
+      "target": "t8"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026-06-26",
+      "label": "评审"
+    },
+    {
+      "date": "2026-10-03",
+      "label": "交付"
+    }
+  ]
+}

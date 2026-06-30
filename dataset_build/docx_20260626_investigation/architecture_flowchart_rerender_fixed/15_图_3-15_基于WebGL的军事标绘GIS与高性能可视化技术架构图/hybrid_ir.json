@@ -1,0 +1,165 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "基于WebGL的军事标绘GIS与高性能可视化技术架构图",
+  "containers": [
+    {
+      "id": "gis_data_source_layer",
+      "label": "GIS数据源层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "lod_scheduling_layer",
+      "label": "LOD调度层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "military_symbol_library_layer",
+      "label": "军事标绘符号库层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "gpu_rendering_pipeline",
+      "label": "GPU渲染管线",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "web_worker_thread_pool",
+      "label": "Web Worker线程池",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "interaction_control_layer",
+      "label": "交互控制层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "event_bus",
+      "label": "事件总线",
+      "kind": "bus",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "terrain_image_data",
+      "label": "地形影像数据",
+      "kind": "data_store",
+      "container": "gis_data_source_layer",
+      "evidence": "GIS数据源层将地形影像数据...推送至LOD调度层"
+    },
+    {
+      "id": "battlefield_situation_data",
+      "label": "战场态势数据",
+      "kind": "data_store",
+      "container": "gis_data_source_layer",
+      "evidence": "GIS数据源层将...战场态势数据分别通过3D Tiles与GeoJSON协议推送至LOD调度层"
+    },
+    {
+      "id": "lod_scheduler",
+      "label": "LOD调度器",
+      "kind": "process",
+      "container": "lod_scheduling_layer",
+      "evidence": "GIS数据源层将...数据分别通过3D Tiles与GeoJSON协议推送至LOD调度层"
+    },
+    {
+      "id": "sdf_texture_atlas",
+      "label": "SDF纹理图集",
+      "kind": "data_store",
+      "container": "military_symbol_library_layer",
+      "evidence": "军事标绘符号库层以预编译SDF纹理图集形式驻留GPU显存"
+    },
+    {
+      "id": "gpu_shader_program",
+      "label": "GPU Shader程序",
+      "kind": "component",
+      "container": "gpu_rendering_pipeline",
+      "evidence": "将军事标号渲染计算完整迁移至GPU端Shader程序完成"
+    },
+    {
+      "id": "symbol_shading_process",
+      "label": "符号着色处理",
+      "kind": "process",
+      "container": "gpu_rendering_pipeline",
+      "evidence": "在渲染管线中与顶点数据合并执行符号着色"
+    },
+    {
+      "id": "spatial_index_query",
+      "label": "空间索引查询",
+      "kind": "process",
+      "container": "web_worker_thread_pool",
+      "evidence": "Web Worker线程池...专责空间索引查询等数据预处理任务"
+    },
+    {
+      "id": "interaction_controller",
+      "label": "交互控制器",
+      "kind": "component",
+      "container": "interaction_control_layer",
+      "evidence": "交互控制层通过事件总线与渲染管线双向通信"
+    },
+    {
+      "id": "event_bus_node",
+      "label": "事件总线",
+      "kind": "bus",
+      "container": "event_bus",
+      "evidence": "交互控制层通过事件总线与渲染管线双向通信"
+    }
+  ],
+  "edges": [
+    {
+      "source": "terrain_image_data",
+      "target": "lod_scheduler",
+      "kind": "data",
+      "label": "3D Tiles协议推送",
+      "evidence": "GIS数据源层将地形影像数据...分别通过3D Tiles与GeoJSON协议推送至LOD调度层"
+    },
+    {
+      "source": "battlefield_situation_data",
+      "target": "lod_scheduler",
+      "kind": "data",
+      "label": "GeoJSON协议推送",
+      "evidence": "GIS数据源层将...战场态势数据分别通过3D Tiles与GeoJSON协议推送至LOD调度层"
+    },
+    {
+      "source": "sdf_texture_atlas",
+      "target": "symbol_shading_process",
+      "kind": "data",
+      "label": "驻留GPU显存/合并执行",
+      "evidence": "军事标绘符号库层以预编译SDF纹理图集形式驻留GPU显存，在渲染管线中与顶点数据合并执行符号着色"
+    },
+    {
+      "source": "gpu_shader_program",
+      "target": "symbol_shading_process",
+      "kind": "control",
+      "label": "执行渲染计算",
+      "evidence": "将军事标号渲染计算完整迁移至GPU端Shader程序完成"
+    },
+    {
+      "source": "interaction_controller",
+      "target": "event_bus_node",
+      "kind": "cross_container",
+      "label": "通信",
+      "evidence": "交互控制层通过事件总线与渲染管线双向通信"
+    },
+    {
+      "source": "event_bus_node",
+      "target": "gpu_shader_program",
+      "kind": "cross_container",
+      "label": "通信",
+      "evidence": "交互控制层通过事件总线与渲染管线双向通信"
+    },
+    {
+      "source": "spatial_index_query",
+      "target": "lod_scheduler",
+      "kind": "data",
+      "label": "数据预处理支持",
+      "evidence": "Web Worker线程池...专责空间索引查询等数据预处理任务"
+    }
+  ]
+}

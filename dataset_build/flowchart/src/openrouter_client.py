@@ -52,6 +52,10 @@ def chat_completion(
         body["models"] = fallback_models
     if response_format:
         body["response_format"] = response_format
+    if os.environ.get("OPENROUTER_DISABLE_REASONING", "1").strip().lower() not in {"0", "false", "no"}:
+        body["reasoning"] = {"effort": "none", "exclude": True}
+        body["reasoning_effort"] = "none"
+    timeout = float(os.environ.get("OPENROUTER_TIMEOUT_SECONDS", "300"))
 
     request = urllib.request.Request(
         url=f"{settings['base_url'].rstrip('/')}/chat/completions",
@@ -59,7 +63,7 @@ def chat_completion(
         headers=headers,
         method="POST",
     )
-    with urllib.request.urlopen(request) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.loads(response.read().decode("utf-8"))
 
 

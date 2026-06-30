@@ -1,0 +1,826 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "图11 跨职能泳道流程示意图",
+  "layout_profile": "compound_swimlane",
+  "layout": {
+    "groups": [
+      {
+        "id": "group_agent_orchestration",
+        "label": "智能体编排与OODA闭环",
+        "container": "lane_model_library",
+        "box": [
+          42,
+          286,
+          380,
+          144
+        ],
+        "nodes": [
+          "agent_main",
+          "agent_sub",
+          "ooda",
+          "ai_assistant"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      },
+      {
+        "id": "group_simulation_loop",
+        "label": "实验推演循环",
+        "container": "lane_experiment_control",
+        "box": [
+          34,
+          206,
+          396,
+          164
+        ],
+        "nodes": [
+          "situation_update",
+          "simulation_engine",
+          "data_capture",
+          "pause_continue",
+          "speed_jump",
+          "human_intervention"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      },
+      {
+        "id": "group_visual_analysis",
+        "label": "可视化分析",
+        "container": "lane_analysis",
+        "box": [
+          34,
+          286,
+          396,
+          104
+        ],
+        "nodes": [
+          "chart_analysis",
+          "visual_replay"
+        ],
+        "color": "#F08A00",
+        "fill": "#FFF7E8",
+        "dashed": true
+      }
+    ],
+    "nodes": {
+      "model_import": [
+        30,
+        72,
+        116,
+        38
+      ],
+      "format_check": [
+        174,
+        72,
+        112,
+        38
+      ],
+      "metadata_register": [
+        318,
+        72,
+        112,
+        38
+      ],
+      "model_search": [
+        30,
+        148,
+        116,
+        38
+      ],
+      "version_manage": [
+        174,
+        148,
+        112,
+        38
+      ],
+      "permission_control": [
+        318,
+        148,
+        112,
+        38
+      ],
+      "model_config": [
+        30,
+        224,
+        116,
+        38
+      ],
+      "publish_deploy": [
+        174,
+        224,
+        250,
+        38
+      ],
+      "agent_main": [
+        64,
+        308,
+        124,
+        34
+      ],
+      "agent_sub": [
+        226,
+        308,
+        124,
+        34
+      ],
+      "ooda": [
+        64,
+        354,
+        144,
+        34
+      ],
+      "ai_assistant": [
+        244,
+        354,
+        144,
+        34
+      ],
+      "model_container_output": [
+        50,
+        454,
+        150,
+        38
+      ],
+      "inference_output": [
+        250,
+        454,
+        150,
+        38
+      ],
+      "create_experiment": [
+        30,
+        72,
+        112,
+        38
+      ],
+      "configure_resource": [
+        156,
+        72,
+        150,
+        38
+      ],
+      "resource_pool": [
+        334,
+        64,
+        86,
+        54
+      ],
+      "start_experiment": [
+        30,
+        148,
+        112,
+        38
+      ],
+      "self_check": [
+        156,
+        148,
+        250,
+        38
+      ],
+      "situation_update": [
+        54,
+        238,
+        112,
+        34
+      ],
+      "simulation_engine": [
+        182,
+        238,
+        138,
+        40
+      ],
+      "data_capture": [
+        338,
+        238,
+        96,
+        34
+      ],
+      "pause_continue": [
+        54,
+        316,
+        100,
+        34
+      ],
+      "speed_jump": [
+        182,
+        316,
+        100,
+        34
+      ],
+      "human_intervention": [
+        310,
+        316,
+        100,
+        34
+      ],
+      "archive": [
+        30,
+        404,
+        112,
+        38
+      ],
+      "release_log": [
+        186,
+        404,
+        230,
+        38
+      ],
+      "runtime_data": [
+        54,
+        458,
+        360,
+        38
+      ],
+      "eval_task": [
+        30,
+        72,
+        112,
+        38
+      ],
+      "metric_mapping": [
+        154,
+        72,
+        260,
+        38
+      ],
+      "metric_calculation": [
+        30,
+        148,
+        112,
+        38
+      ],
+      "score_grade": [
+        154,
+        148,
+        260,
+        38
+      ],
+      "report_generation": [
+        30,
+        224,
+        112,
+        38
+      ],
+      "template_publish": [
+        154,
+        224,
+        260,
+        38
+      ],
+      "chart_analysis": [
+        50,
+        318,
+        134,
+        38
+      ],
+      "visual_replay": [
+        206,
+        318,
+        218,
+        38
+      ],
+      "report_output": [
+        54,
+        432,
+        150,
+        38
+      ],
+      "optimization_feedback": [
+        254,
+        432,
+        160,
+        38
+      ]
+    },
+    "hidden_edges": [
+      {
+        "source": "model_container_output",
+        "target": "create_experiment"
+      },
+      {
+        "source": "data_capture",
+        "target": "situation_update"
+      }
+    ]
+  },
+  "containers": [
+    {
+      "id": "lane_model_library",
+      "label": "规划模型库系统",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "lane_experiment_control",
+      "label": "实验控制管理系统",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "lane_analysis",
+      "label": "实验分析评估系统",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "bus_kafka",
+      "label": "Kafka 分布式消息总线（数据交换枢纽）",
+      "kind": "bus",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model_import",
+      "label": "模型导入/新建",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "从模型导入或新建开始"
+    },
+    {
+      "id": "format_check",
+      "label": "格式校验",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "经过格式校验和元数据注册"
+    },
+    {
+      "id": "metadata_register",
+      "label": "元数据注册",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "经过格式校验和元数据注册"
+    },
+    {
+      "id": "model_search",
+      "label": "模型检索匹配",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "完成检索匹配、版本管理和权限控制"
+    },
+    {
+      "id": "version_manage",
+      "label": "版本管理",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "完成检索匹配、版本管理和权限控制"
+    },
+    {
+      "id": "permission_control",
+      "label": "权限控制",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "完成检索匹配、版本管理和权限控制"
+    },
+    {
+      "id": "model_config",
+      "label": "模型配置",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "通过模型配置和发布部署"
+    },
+    {
+      "id": "publish_deploy",
+      "label": "发布部署",
+      "kind": "process",
+      "container": "lane_model_library",
+      "evidence": "通过模型配置和发布部署"
+    },
+    {
+      "id": "agent_main",
+      "label": "主智能体（规划）",
+      "kind": "component",
+      "container": "lane_model_library",
+      "evidence": "主智能体负责规划协调"
+    },
+    {
+      "id": "agent_sub",
+      "label": "从智能体（协同）",
+      "kind": "component",
+      "container": "lane_model_library",
+      "evidence": "从智能体分别承担风险、态势、火力、后勤、通信等专业任务"
+    },
+    {
+      "id": "ooda",
+      "label": "侦察 -> 研判 -> 决心 -> 监控",
+      "kind": "loop",
+      "container": "lane_model_library",
+      "evidence": "依次执行侦察、研判、决心、监控四个环节"
+    },
+    {
+      "id": "ai_assistant",
+      "label": "AI 助手（对话/意图）",
+      "kind": "component",
+      "container": "lane_model_library",
+      "evidence": "AI 实验助手为人机交互提供自然语言入口"
+    },
+    {
+      "id": "model_container_output",
+      "label": "模型容器输出",
+      "kind": "output",
+      "container": "lane_model_library",
+      "evidence": "输出模型容器和推理结果"
+    },
+    {
+      "id": "inference_output",
+      "label": "推理结果输出",
+      "kind": "output",
+      "container": "lane_model_library",
+      "evidence": "输出模型容器和推理结果"
+    },
+    {
+      "id": "create_experiment",
+      "label": "创建实验",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "系统从创建实验开始"
+    },
+    {
+      "id": "configure_resource",
+      "label": "配置席位/资源",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "关联资源库配置席位和资源"
+    },
+    {
+      "id": "resource_pool",
+      "label": "资源库",
+      "kind": "data_store",
+      "container": "lane_experiment_control",
+      "evidence": "关联资源库配置席位和资源"
+    },
+    {
+      "id": "start_experiment",
+      "label": "实验启动",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "完成实验启动前的准备工作"
+    },
+    {
+      "id": "self_check",
+      "label": "自检/权限/加载",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "依次执行自检、权限检查和数据加载"
+    },
+    {
+      "id": "situation_update",
+      "label": "态势更新",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "态势更新接收外界或智能体指令更新战场环境"
+    },
+    {
+      "id": "simulation_engine",
+      "label": "推演引擎核心",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "推演引擎核心进行逻辑演算"
+    },
+    {
+      "id": "data_capture",
+      "label": "数据采集",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "数据采集实时抓取运行数据"
+    },
+    {
+      "id": "pause_continue",
+      "label": "暂停/继续",
+      "kind": "control",
+      "container": "lane_experiment_control",
+      "evidence": "支持暂停或继续"
+    },
+    {
+      "id": "speed_jump",
+      "label": "倍速/跳转",
+      "kind": "control",
+      "container": "lane_experiment_control",
+      "evidence": "支持倍速或跳转"
+    },
+    {
+      "id": "human_intervention",
+      "label": "人工干预",
+      "kind": "control",
+      "container": "lane_experiment_control",
+      "evidence": "支持人工干预"
+    },
+    {
+      "id": "archive",
+      "label": "终止与归档",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "实验终止后执行资源释放和日志保存"
+    },
+    {
+      "id": "release_log",
+      "label": "资源释放/日志保存",
+      "kind": "process",
+      "container": "lane_experiment_control",
+      "evidence": "执行资源释放和日志保存"
+    },
+    {
+      "id": "runtime_data",
+      "label": "运行态势数据流",
+      "kind": "output",
+      "container": "lane_experiment_control",
+      "evidence": "输出运行态势数据流至消息总线"
+    },
+    {
+      "id": "eval_task",
+      "label": "评估任务",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "系统首先确立评估任务"
+    },
+    {
+      "id": "metric_mapping",
+      "label": "指标体系/数据映射",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "建立指标体系与数据映射关系"
+    },
+    {
+      "id": "metric_calculation",
+      "label": "指标计算",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "通过指标计算得出综合评分与等级判定结果"
+    },
+    {
+      "id": "score_grade",
+      "label": "综合评分/等级判定",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "得出综合评分与等级判定结果"
+    },
+    {
+      "id": "report_generation",
+      "label": "报告生成",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "报告生成与可视化是系统的输出环节"
+    },
+    {
+      "id": "template_publish",
+      "label": "模板管理/自动填报/发布",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "通过模板管理实现报告的自动填报与发布"
+    },
+    {
+      "id": "chart_analysis",
+      "label": "多维图表分析",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "系统提供多维图表分析能力"
+    },
+    {
+      "id": "visual_replay",
+      "label": "雷达图/热力图/态势回放",
+      "kind": "process",
+      "container": "lane_analysis",
+      "evidence": "支持雷达图、热力图、态势回放等多种可视化形式"
+    },
+    {
+      "id": "report_output",
+      "label": "评估报告产出",
+      "kind": "output",
+      "container": "lane_analysis",
+      "evidence": "快速生成标准化评估报告"
+    },
+    {
+      "id": "optimization_feedback",
+      "label": "优化建议反馈",
+      "kind": "output",
+      "container": "lane_analysis",
+      "evidence": "将评估结果生成优化建议，反馈至模型库系统进行模型迭代优化"
+    },
+    {
+      "id": "kafka_bus_node",
+      "label": "Kafka 分布式消息总线",
+      "kind": "bus",
+      "container": "bus_kafka",
+      "evidence": "系统通过 Kafka 消息总线实现各席位的同步协调"
+    },
+    {
+      "id": "external_task_planning",
+      "label": "外部：智能化任务规划系统",
+      "kind": "external",
+      "container": "bus_kafka",
+      "evidence": "与智能化任务规划系统进行数据交互"
+    },
+    {
+      "id": "external_simulation",
+      "label": "外部：作战仿真推演分系统",
+      "kind": "external",
+      "container": "bus_kafka",
+      "evidence": "与作战仿真推演分系统进行数据交互"
+    }
+  ],
+  "edges": [
+    {
+      "source": "model_import",
+      "target": "format_check",
+      "kind": "flow"
+    },
+    {
+      "source": "format_check",
+      "target": "metadata_register",
+      "kind": "flow"
+    },
+    {
+      "source": "model_search",
+      "target": "version_manage",
+      "kind": "flow"
+    },
+    {
+      "source": "version_manage",
+      "target": "permission_control",
+      "kind": "flow"
+    },
+    {
+      "source": "model_config",
+      "target": "publish_deploy",
+      "kind": "flow"
+    },
+    {
+      "source": "publish_deploy",
+      "target": "agent_main",
+      "kind": "flow",
+      "route": {
+        "target_boundary": true,
+        "boundary_reason": "edge enters compound capability domain rather than a concrete process node"
+      }
+    },
+    {
+      "source": "agent_main",
+      "target": "agent_sub",
+      "kind": "flow"
+    },
+    {
+      "source": "agent_sub",
+      "target": "ooda",
+      "kind": "flow"
+    },
+    {
+      "source": "ai_assistant",
+      "target": "ooda",
+      "kind": "feedback",
+      "label": "对话/意图"
+    },
+    {
+      "source": "publish_deploy",
+      "target": "model_container_output",
+      "kind": "flow"
+    },
+    {
+      "source": "ooda",
+      "target": "inference_output",
+      "kind": "flow"
+    },
+    {
+      "source": "create_experiment",
+      "target": "configure_resource",
+      "kind": "flow"
+    },
+    {
+      "source": "configure_resource",
+      "target": "resource_pool",
+      "kind": "flow"
+    },
+    {
+      "source": "start_experiment",
+      "target": "self_check",
+      "kind": "flow"
+    },
+    {
+      "source": "self_check",
+      "target": "situation_update",
+      "kind": "flow"
+    },
+    {
+      "source": "situation_update",
+      "target": "simulation_engine",
+      "kind": "loop"
+    },
+    {
+      "source": "simulation_engine",
+      "target": "data_capture",
+      "kind": "loop"
+    },
+    {
+      "source": "data_capture",
+      "target": "situation_update",
+      "kind": "loop"
+    },
+    {
+      "source": "pause_continue",
+      "target": "simulation_engine",
+      "kind": "control"
+    },
+    {
+      "source": "speed_jump",
+      "target": "simulation_engine",
+      "kind": "control"
+    },
+    {
+      "source": "human_intervention",
+      "target": "simulation_engine",
+      "kind": "control"
+    },
+    {
+      "source": "simulation_engine",
+      "target": "archive",
+      "kind": "flow"
+    },
+    {
+      "source": "archive",
+      "target": "release_log",
+      "kind": "flow"
+    },
+    {
+      "source": "release_log",
+      "target": "runtime_data",
+      "kind": "flow"
+    },
+    {
+      "source": "eval_task",
+      "target": "metric_mapping",
+      "kind": "flow"
+    },
+    {
+      "source": "metric_calculation",
+      "target": "score_grade",
+      "kind": "flow"
+    },
+    {
+      "source": "report_generation",
+      "target": "template_publish",
+      "kind": "flow"
+    },
+    {
+      "source": "report_generation",
+      "target": "chart_analysis",
+      "kind": "flow"
+    },
+    {
+      "source": "chart_analysis",
+      "target": "visual_replay",
+      "kind": "flow"
+    },
+    {
+      "source": "template_publish",
+      "target": "report_output",
+      "kind": "flow"
+    },
+    {
+      "source": "visual_replay",
+      "target": "optimization_feedback",
+      "kind": "flow"
+    },
+    {
+      "source": "model_container_output",
+      "target": "create_experiment",
+      "kind": "cross_container",
+      "label": "模型应用"
+    },
+    {
+      "source": "inference_output",
+      "target": "create_experiment",
+      "kind": "cross_container",
+      "label": "模型应用"
+    },
+    {
+      "source": "runtime_data",
+      "target": "kafka_bus_node",
+      "kind": "data"
+    },
+    {
+      "source": "runtime_data",
+      "target": "eval_task",
+      "kind": "cross_container",
+      "label": "实验分析"
+    },
+    {
+      "source": "optimization_feedback",
+      "target": "ai_assistant",
+      "kind": "feedback",
+      "label": "闭环优化反馈"
+    },
+    {
+      "source": "external_task_planning",
+      "target": "kafka_bus_node",
+      "kind": "data"
+    },
+    {
+      "source": "external_simulation",
+      "target": "kafka_bus_node",
+      "kind": "data"
+    }
+  ]
+}

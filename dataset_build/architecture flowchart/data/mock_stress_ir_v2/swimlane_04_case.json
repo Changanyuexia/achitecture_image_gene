@@ -1,0 +1,353 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock Swimlane 4",
+  "containers": [
+    {
+      "id": "s4_l0",
+      "label": "泳道1模块",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "s4_l1",
+      "label": "泳道2模块",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "s4_l2",
+      "label": "泳道3模块",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "s4_l3",
+      "label": "泳道4模块",
+      "kind": "swimlane",
+      "color": "purple"
+    },
+    {
+      "id": "s4_bus",
+      "label": "事件总线",
+      "kind": "bus",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s4_0_0",
+      "label": "L1-1",
+      "kind": "process",
+      "container": "s4_l0"
+    },
+    {
+      "id": "s4_0_1",
+      "label": "L1-2",
+      "kind": "process",
+      "container": "s4_l0"
+    },
+    {
+      "id": "s4_0_2",
+      "label": "L1-3",
+      "kind": "process",
+      "container": "s4_l0"
+    },
+    {
+      "id": "s4_0_3",
+      "label": "L1-4",
+      "kind": "process",
+      "container": "s4_l0"
+    },
+    {
+      "id": "s4_1_0",
+      "label": "L2-1",
+      "kind": "process",
+      "container": "s4_l1"
+    },
+    {
+      "id": "s4_1_1",
+      "label": "L2-2",
+      "kind": "process",
+      "container": "s4_l1"
+    },
+    {
+      "id": "s4_1_2",
+      "label": "L2-3",
+      "kind": "process",
+      "container": "s4_l1"
+    },
+    {
+      "id": "s4_1_3",
+      "label": "L2-4",
+      "kind": "process",
+      "container": "s4_l1"
+    },
+    {
+      "id": "s4_1_4",
+      "label": "L2-5",
+      "kind": "process",
+      "container": "s4_l1"
+    },
+    {
+      "id": "s4_2_0",
+      "label": "L3-1",
+      "kind": "process",
+      "container": "s4_l2"
+    },
+    {
+      "id": "s4_2_1",
+      "label": "L3-2",
+      "kind": "data_store",
+      "container": "s4_l2"
+    },
+    {
+      "id": "s4_2_2",
+      "label": "L3-3",
+      "kind": "process",
+      "container": "s4_l2"
+    },
+    {
+      "id": "s4_2_3",
+      "label": "L3-4",
+      "kind": "process",
+      "container": "s4_l2"
+    },
+    {
+      "id": "s4_2_4",
+      "label": "L3-5",
+      "kind": "process",
+      "container": "s4_l2"
+    },
+    {
+      "id": "s4_2_5",
+      "label": "L3-6",
+      "kind": "process",
+      "container": "s4_l2"
+    },
+    {
+      "id": "s4_3_0",
+      "label": "L4-1",
+      "kind": "process",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_3_1",
+      "label": "L4-2",
+      "kind": "process",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_3_2",
+      "label": "L4-3",
+      "kind": "process",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_3_3",
+      "label": "L4-4",
+      "kind": "process",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_3_4",
+      "label": "L4-5",
+      "kind": "process",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_3_5",
+      "label": "L4-6",
+      "kind": "process",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_3_6",
+      "label": "L4-7",
+      "kind": "output",
+      "container": "s4_l3"
+    },
+    {
+      "id": "s4_bus_node",
+      "label": "事件总线",
+      "kind": "bus",
+      "container": "s4_bus"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s4_0_0",
+      "target": "s4_0_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_0_1",
+      "target": "s4_0_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_0_2",
+      "target": "s4_0_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_1_0",
+      "target": "s4_1_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_1_1",
+      "target": "s4_1_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_1_2",
+      "target": "s4_1_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_1_3",
+      "target": "s4_1_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_1_3",
+      "target": "s4_1_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s4_2_0",
+      "target": "s4_2_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_2_1",
+      "target": "s4_2_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_2_2",
+      "target": "s4_2_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_2_3",
+      "target": "s4_2_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_2_4",
+      "target": "s4_2_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_2_3",
+      "target": "s4_2_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s4_3_0",
+      "target": "s4_3_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_3_1",
+      "target": "s4_3_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_3_2",
+      "target": "s4_3_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_3_3",
+      "target": "s4_3_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_3_4",
+      "target": "s4_3_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_3_5",
+      "target": "s4_3_6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s4_3_3",
+      "target": "s4_3_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s4_0_1",
+      "target": "s4_1_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s4_0_2",
+      "target": "s4_1_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s4_1_1",
+      "target": "s4_2_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s4_1_2",
+      "target": "s4_2_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s4_2_1",
+      "target": "s4_3_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s4_2_2",
+      "target": "s4_3_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s4_3_3",
+      "target": "s4_0_0",
+      "kind": "feedback",
+      "label": ""
+    },
+    {
+      "source": "s4_1_2",
+      "target": "s4_bus_node",
+      "kind": "cross_container",
+      "label": ""
+    }
+  ]
+}

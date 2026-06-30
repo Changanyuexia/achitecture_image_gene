@@ -1,0 +1,173 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "分系统总体架构与集成关系图",
+  "containers": [
+    {
+      "id": "planning_model_library",
+      "label": "规划模型库",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "experiment_management_control",
+      "label": "实验管理控制",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "analysis_evaluation",
+      "label": "分析评估",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "environment_support",
+      "label": "环境支撑",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "secure_message_bus",
+      "label": "安全消息总线",
+      "kind": "bus",
+      "color": "green"
+    },
+    {
+      "id": "military_gis_engine",
+      "label": "军事GIS引擎",
+      "kind": "external_group",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "planning_model_service",
+      "label": "规划模型服务",
+      "kind": "component",
+      "container": "planning_model_library",
+      "evidence": "规划模型库通过标准化模型服务接口向实验管理控制提供模型资源"
+    },
+    {
+      "id": "experiment_scheduling",
+      "label": "实验调度控制",
+      "kind": "process",
+      "container": "experiment_management_control",
+      "evidence": "实验管理控制将模型容器化部署至环境支撑的计算集群"
+    },
+    {
+      "id": "analysis_evaluation_process",
+      "label": "分析评估处理",
+      "kind": "process",
+      "container": "analysis_evaluation",
+      "evidence": "分析评估从实验管理控制订阅运行数据并回写评估结论"
+    },
+    {
+      "id": "compute_cluster",
+      "label": "计算集群",
+      "kind": "component",
+      "container": "environment_support",
+      "evidence": "实验管理控制将模型容器化部署至环境支撑的计算集群"
+    },
+    {
+      "id": "spatial_temporal_service",
+      "label": "时空基准服务",
+      "kind": "component",
+      "container": "environment_support",
+      "evidence": "环境支撑通过军事GIS引擎为规划模型库和分析评估分系统提供统一时空基准服务"
+    },
+    {
+      "id": "secure_message_bus_node",
+      "label": "安全消息总线",
+      "kind": "bus",
+      "container": "secure_message_bus",
+      "evidence": "四个分系统间的数据交互均通过安全消息总线进行异步解耦"
+    },
+    {
+      "id": "military_gis_engine_node",
+      "label": "军事GIS引擎",
+      "kind": "external",
+      "container": "military_gis_engine",
+      "evidence": "环境支撑通过军事GIS引擎为规划模型库和分析评估分系统提供统一时空基准服务"
+    }
+  ],
+  "edges": [
+    {
+      "source": "planning_model_service",
+      "target": "experiment_scheduling",
+      "kind": "data",
+      "label": "提供模型资源",
+      "evidence": "规划模型库通过标准化模型服务接口向实验管理控制提供模型资源"
+    },
+    {
+      "source": "experiment_scheduling",
+      "target": "compute_cluster",
+      "kind": "control",
+      "label": "容器化部署",
+      "evidence": "实验管理控制将模型容器化部署至环境支撑的计算集群"
+    },
+    {
+      "source": "experiment_scheduling",
+      "target": "analysis_evaluation_process",
+      "kind": "data",
+      "label": "订阅运行数据",
+      "evidence": "分析评估从实验管理控制订阅运行数据"
+    },
+    {
+      "source": "analysis_evaluation_process",
+      "target": "experiment_scheduling",
+      "kind": "feedback",
+      "label": "回写评估结论",
+      "evidence": "分析评估从实验管理控制订阅运行数据并回写评估结论"
+    },
+    {
+      "source": "military_gis_engine_node",
+      "target": "spatial_temporal_service",
+      "kind": "data",
+      "label": "提供时空基准",
+      "evidence": "环境支撑通过军事GIS引擎为规划模型库和分析评估分系统提供统一时空基准服务"
+    },
+    {
+      "source": "spatial_temporal_service",
+      "target": "planning_model_service",
+      "kind": "data",
+      "label": "提供时空基准",
+      "evidence": "环境支撑通过军事GIS引擎为规划模型库和分析评估分系统提供统一时空基准服务"
+    },
+    {
+      "source": "spatial_temporal_service",
+      "target": "analysis_evaluation_process",
+      "kind": "data",
+      "label": "提供时空基准",
+      "evidence": "环境支撑通过军事GIS引擎为规划模型库和分析评估分系统提供统一时空基准服务"
+    },
+    {
+      "source": "planning_model_service",
+      "target": "secure_message_bus_node",
+      "kind": "data",
+      "label": "异步交互",
+      "evidence": "四个分系统间的数据交互均通过安全消息总线进行异步解耦"
+    },
+    {
+      "source": "experiment_scheduling",
+      "target": "secure_message_bus_node",
+      "kind": "data",
+      "label": "异步交互",
+      "evidence": "四个分系统间的数据交互均通过安全消息总线进行异步解耦"
+    },
+    {
+      "source": "analysis_evaluation_process",
+      "target": "secure_message_bus_node",
+      "kind": "data",
+      "label": "异步交互",
+      "evidence": "四个分系统间的数据交互均通过安全消息总线进行异步解耦"
+    },
+    {
+      "source": "compute_cluster",
+      "target": "secure_message_bus_node",
+      "kind": "data",
+      "label": "异步交互",
+      "evidence": "四个分系统间的数据交互均通过安全消息总线进行异步解耦"
+    }
+  ]
+}

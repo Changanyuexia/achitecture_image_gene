@@ -1,0 +1,15 @@
+{
+  "profile": "dfd",
+  "raw_edge_count": 18,
+  "deduped_edge_count": 18,
+  "cross_module_merged_edge_count": 10,
+  "node_pair_merged_edge_count": 10,
+  "hidden_edge_count": 0,
+  "bidirectional_edge_count": 3,
+  "normalization_rules": [
+    "exact_duplicate_edges_removed",
+    "reverse_node_pair_edges_rendered_as_bidirectional",
+    "cross_module_edges_consolidated_by_module_pair",
+    "control_edges_rendered_with_flow_line_style"
+  ]
+}

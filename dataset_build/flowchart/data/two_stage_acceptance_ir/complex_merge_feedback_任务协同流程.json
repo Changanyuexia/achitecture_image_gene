@@ -1,0 +1,284 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "复杂流程：任务协同与反馈闭环流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从“启动协同任务”开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_create_task",
+      "kind": "process",
+      "label": "指挥端创建协同任务并下发任务包",
+      "evidence": "指挥端创建协同任务，并下发任务包。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_distribute",
+      "kind": "process",
+      "label": "任务包分发至三组",
+      "evidence": "系统将任务包分发到侦察组、通信组和保障组三个处理分支。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_recon",
+      "kind": "process",
+      "label": "侦察组目标核查与结果提交",
+      "evidence": "侦察组执行目标核查，并提交侦察结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_comm",
+      "kind": "process",
+      "label": "通信组链路检测与状态提交",
+      "evidence": "通信组执行链路检测，并提交通信状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_support",
+      "kind": "process",
+      "label": "保障组资源确认与清单提交",
+      "evidence": "保障组执行资源确认，并提交保障清单。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_merge_situation",
+      "kind": "process",
+      "label": "汇总形成协同态势",
+      "evidence": "系统汇总侦察结果、通信状态和保障清单，形成协同态势。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_decision",
+      "kind": "decision",
+      "label": "判断协同态势是否满足执行条件",
+      "evidence": "系统判断协同态势是否满足执行条件。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_gen_cmd",
+      "kind": "process",
+      "label": "生成执行指令",
+      "evidence": "如果满足执行条件，系统生成执行指令。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_gen_adjust",
+      "kind": "process",
+      "label": "生成调整意见并反馈",
+      "evidence": "如果不满足执行条件，系统生成调整意见，并反馈到指挥端重新修订任务包。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_revise_task",
+      "kind": "process",
+      "label": "指挥端修订并再次下发任务包",
+      "evidence": "指挥端根据调整意见重新修订任务包后，再次下发任务包。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_save_record",
+      "kind": "process",
+      "label": "执行指令写入任务记录库",
+      "evidence": "系统将执行指令写入任务记录库。",
+      "data_objects": [
+        "任务记录库"
+      ],
+      "visual_hint": "database",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_output_sheet",
+      "kind": "output",
+      "label": "输出协同任务执行单",
+      "evidence": "系统输出协同任务执行单。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程在“协同任务闭环完成”结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_create_task",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从“启动协同任务”开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_create_task",
+      "target": "n_distribute",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "指挥端创建协同任务，并下发任务包。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_distribute",
+      "target": "n_recon",
+      "kind": "branch",
+      "label": "分发至侦察组",
+      "evidence": "系统将任务包分发到侦察组、通信组和保障组三个处理分支。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "n_distribute",
+      "target": "n_comm",
+      "kind": "branch",
+      "label": "分发至通信组",
+      "evidence": "系统将任务包分发到侦察组、通信组和保障组三个处理分支。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_distribute",
+      "target": "n_support",
+      "kind": "branch",
+      "label": "分发至保障组",
+      "evidence": "系统将任务包分发到侦察组、通信组和保障组三个处理分支。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e6",
+      "source": "n_recon",
+      "target": "n_merge_situation",
+      "kind": "merge",
+      "label": "提交侦察结果",
+      "evidence": "系统汇总侦察结果、通信状态和保障清单，形成协同态势。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e7",
+      "source": "n_comm",
+      "target": "n_merge_situation",
+      "kind": "merge",
+      "label": "提交通信状态",
+      "evidence": "系统汇总侦察结果、通信状态和保障清单，形成协同态势。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e8",
+      "source": "n_support",
+      "target": "n_merge_situation",
+      "kind": "merge",
+      "label": "提交保障清单",
+      "evidence": "系统汇总侦察结果、通信状态和保障清单，形成协同态势。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e9",
+      "source": "n_merge_situation",
+      "target": "n_decision",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统判断协同态势是否满足执行条件。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e10",
+      "source": "n_decision",
+      "target": "n_gen_cmd",
+      "kind": "branch",
+      "label": "满足执行条件",
+      "evidence": "如果满足执行条件，系统生成执行指令。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e11",
+      "source": "n_decision",
+      "target": "n_gen_adjust",
+      "kind": "branch",
+      "label": "不满足执行条件",
+      "evidence": "如果不满足执行条件，系统生成调整意见，并反馈到指挥端重新修订任务包。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e12",
+      "source": "n_gen_adjust",
+      "target": "n_revise_task",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "指挥端根据调整意见重新修订任务包后，再次下发任务包。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e13",
+      "source": "n_revise_task",
+      "target": "n_distribute",
+      "kind": "feedback",
+      "label": "再次下发任务包",
+      "evidence": "指挥端根据调整意见重新修订任务包后，再次下发任务包。",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e14",
+      "source": "n_gen_cmd",
+      "target": "n_save_record",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统将执行指令写入任务记录库。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e15",
+      "source": "n_save_record",
+      "target": "n_output_sheet",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统输出协同任务执行单。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e16",
+      "source": "n_output_sheet",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程在“协同任务闭环完成”结束。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

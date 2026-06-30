@@ -1,0 +1,140 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 07 底部资源星型数据流",
+  "containers": [
+    {
+      "id": "model",
+      "label": "模型层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "control",
+      "label": "控制层",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "analysis",
+      "label": "分析层",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "resource",
+      "label": "外部系统与数据资源",
+      "kind": "external_group",
+      "color": "purple",
+      "layout": {
+        "role": "bottom_resource"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m1",
+      "label": "模型库",
+      "kind": "data_store",
+      "container": "model"
+    },
+    {
+      "id": "m2",
+      "label": "模型训练",
+      "kind": "process",
+      "container": "model"
+    },
+    {
+      "id": "c1",
+      "label": "实验控制台",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c2",
+      "label": "资源监控",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "a1",
+      "label": "数据采集",
+      "kind": "process",
+      "container": "analysis"
+    },
+    {
+      "id": "a2",
+      "label": "分析评估",
+      "kind": "process",
+      "container": "analysis"
+    },
+    {
+      "id": "res",
+      "label": "基础数据资源",
+      "kind": "data_store",
+      "container": "resource"
+    }
+  ],
+  "edges": [
+    {
+      "source": "m1",
+      "target": "m2",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "m2",
+      "target": "c1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "c1",
+      "target": "c2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c2",
+      "target": "a1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "a1",
+      "target": "a2",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "res",
+      "target": "m1",
+      "kind": "data",
+      "label": "基础数据"
+    },
+    {
+      "source": "res",
+      "target": "c1",
+      "kind": "data",
+      "label": "基础数据"
+    },
+    {
+      "source": "res",
+      "target": "a2",
+      "kind": "data",
+      "label": "基础数据"
+    },
+    {
+      "source": "res",
+      "target": "a1",
+      "kind": "data",
+      "label": "基础数据"
+    },
+    {
+      "source": "a2",
+      "target": "c2",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

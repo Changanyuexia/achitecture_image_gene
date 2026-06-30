@@ -1,0 +1,101 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "状态转移图",
+  "title": "Mock flow_04_state_transition",
+  "nodes": [
+    {
+      "id": "idle",
+      "label": "空闲",
+      "kind": "start",
+      "evidence": "空闲"
+    },
+    {
+      "id": "ready",
+      "label": "就绪",
+      "kind": "process",
+      "evidence": "就绪"
+    },
+    {
+      "id": "running",
+      "label": "运行中",
+      "kind": "process",
+      "evidence": "运行中"
+    },
+    {
+      "id": "paused",
+      "label": "暂停",
+      "kind": "process",
+      "evidence": "暂停"
+    },
+    {
+      "id": "failed",
+      "label": "故障",
+      "kind": "process",
+      "evidence": "故障"
+    },
+    {
+      "id": "done",
+      "label": "完成",
+      "kind": "end",
+      "evidence": "完成"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "idle",
+      "target": "ready",
+      "kind": "control_flow",
+      "label": "初始化",
+      "evidence": "初始化"
+    },
+    {
+      "id": "e2",
+      "source": "ready",
+      "target": "running",
+      "kind": "control_flow",
+      "label": "启动",
+      "evidence": "启动"
+    },
+    {
+      "id": "e3",
+      "source": "running",
+      "target": "paused",
+      "kind": "control_flow",
+      "label": "暂停",
+      "evidence": "暂停"
+    },
+    {
+      "id": "e4",
+      "source": "paused",
+      "target": "running",
+      "kind": "feedback",
+      "label": "继续",
+      "evidence": "继续"
+    },
+    {
+      "id": "e5",
+      "source": "running",
+      "target": "failed",
+      "kind": "control_flow",
+      "label": "异常",
+      "evidence": "异常"
+    },
+    {
+      "id": "e6",
+      "source": "failed",
+      "target": "ready",
+      "kind": "feedback",
+      "label": "恢复",
+      "evidence": "恢复"
+    },
+    {
+      "id": "e7",
+      "source": "running",
+      "target": "done",
+      "kind": "control_flow",
+      "label": "完成",
+      "evidence": "完成"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 流程图 Graph IR 与 Graphviz 说明
 
-流程图不让 Qwen 直接画图。Qwen 只把 MD 抽取成 typed graph IR，本地 validator 负责检查结构，Graphviz 负责自动布局。
+流程图不让 Qwen 直接画图。Qwen 只把 MD 抽取成 typed graph IR，本地 validator 负责检查结构，Graphviz 只负责初始布局；SVG postprocessor 负责端口、折线、标签和节点避障；几何校验负责拦截边线穿过非端点节点框。
 
 ## 不泄漏原则
 
@@ -45,13 +45,16 @@
 ## renderer 与 Graphviz 分工
 
 - renderer：把 typed graph IR 翻译成 DOT，决定节点形状、颜色、边样式、标签和 rank 约束。
-- Graphviz：读取 DOT，根据约束自动计算节点坐标、层级、箭头路径、分支展开、汇聚收敛和线条避让。
+- Graphviz：读取 DOT，根据约束自动计算节点坐标、层级、箭头路径、分支展开和汇聚收敛。
+- SVG postprocessor：把初始路径规整为正交折线，按节点障碍物重选端口和外侧通道，避免边线穿过文本框/节点框。
+- geometry validator：解析 SVG 节点框和边线段，任何边线穿过非端点节点框都判失败。
 
 完整链路：
 
 ```text
 MD -> Qwen typed_graph_ir.json -> deterministic validator
-   -> Qwen JSON repair loop -> renderer DOT -> Graphviz SVG/PNG
+   -> Qwen JSON repair loop -> renderer DOT -> Graphviz SVG
+   -> SVG postprocess -> geometry validation -> PNG
 ```
 
 ## validator checklist

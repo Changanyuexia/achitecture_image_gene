@@ -1,0 +1,97 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "简单线性流程：文档归档流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从“开始接收归档任务”启动。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n2",
+      "kind": "process",
+      "label": "业务人员接收待归档文档",
+      "evidence": "业务人员接收待归档文档。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n3",
+      "kind": "process",
+      "label": "系统登记文档编号、标题和提交人信息",
+      "evidence": "系统登记文档编号、标题和提交人信息。",
+      "data_objects": [
+        "文档编号",
+        "标题",
+        "提交人信息"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n4",
+      "kind": "process",
+      "label": "系统生成归档结果通知",
+      "evidence": "系统生成归档结果通知。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n5",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程在“归档完成”结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从“开始接收归档任务”启动。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "业务人员接收待归档文档。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统登记文档编号、标题和提交人信息。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n5",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统生成归档结果通知。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

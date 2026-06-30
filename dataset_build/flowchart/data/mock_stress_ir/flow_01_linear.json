@@ -1,0 +1,113 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统功能逻辑流程图",
+  "title": "Mock flow_01_linear",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "n1",
+      "label": "处理步骤1",
+      "kind": "process",
+      "evidence": "处理步骤1"
+    },
+    {
+      "id": "n2",
+      "label": "处理步骤2",
+      "kind": "process",
+      "evidence": "处理步骤2"
+    },
+    {
+      "id": "n3",
+      "label": "处理步骤3",
+      "kind": "process",
+      "evidence": "处理步骤3"
+    },
+    {
+      "id": "n4",
+      "label": "处理步骤4",
+      "kind": "process",
+      "evidence": "处理步骤4"
+    },
+    {
+      "id": "n5",
+      "label": "处理步骤5",
+      "kind": "process",
+      "evidence": "处理步骤5"
+    },
+    {
+      "id": "n6",
+      "label": "处理步骤6",
+      "kind": "process",
+      "evidence": "处理步骤6"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "start",
+      "target": "n1",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e0"
+    },
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e2"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e3"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n5",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e4"
+    },
+    {
+      "id": "e5",
+      "source": "n5",
+      "target": "n6",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e5"
+    },
+    {
+      "id": "e6",
+      "source": "n6",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e6"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "项目提报数据汇总功能部件处理流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "系统在启动后，访问项目提报数据汇总管理界面，实现对各类型提报数据的汇总展示与管理；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n2",
+      "kind": "decision",
+      "label": "检查提报数据字段是否存在",
+      "evidence": "查看是否存在提报数据字段，若不存在则可以创建新的数据字段，若已存在则选择所需的数据字段；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n3",
+      "kind": "process",
+      "label": "创建新的数据字段",
+      "evidence": "若不存在则可以创建新的数据字段",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n4",
+      "kind": "process",
+      "label": "选择所需的数据字段",
+      "evidence": "若已存在则选择所需的数据字段",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n5",
+      "kind": "process",
+      "label": "配置并保存数据字段",
+      "evidence": "配置数据字段内容，保存数据字段后，系统会自动读取数据库中的已有提报数据，并按照季度、年度时间节点和选定字段发起汇总统计；",
+      "data_objects": [
+        "提报数据字段"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n6",
+      "kind": "process",
+      "label": "读取数据库数据并发起汇总统计",
+      "evidence": "系统会自动读取数据库中的已有提报数据，并按照季度、年度时间节点和选定字段发起汇总统计；",
+      "data_objects": [
+        "数据库中的已有提报数据"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n7",
+      "kind": "process",
+      "label": "后台解析命令并执行统计计算",
+      "evidence": "当进行汇总统计时，向后台发送汇总统计请求，由后台解析汇总统计命令，完成字段映射、数据格式化、分类聚合和统计计算；",
+      "data_objects": [
+        "字段映射",
+        "数据格式化",
+        "分类聚合",
+        "统计计算"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n8",
+      "kind": "decision",
+      "label": "判断汇总是否成功",
+      "evidence": "根据系统汇总处理结果，判断是否汇总成功，若汇总成功则继续封装和返回统计结果，若未成功则提示汇总失败并结束本次处理；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n9",
+      "kind": "process",
+      "label": "提示汇总失败",
+      "evidence": "若未成功则提示汇总失败并结束本次处理；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n10",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若未成功则提示汇总失败并结束本次处理；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    },
+    {
+      "id": "n11",
+      "kind": "process",
+      "label": "封装结果并写回数据库",
+      "evidence": "系统得到汇总统计结果后，封装统计结果，必要时将统计结果或处理状态写回数据库，再将封装后的提报数据汇总统计结果返回到前端页面；",
+      "data_objects": [
+        "统计结果",
+        "处理状态"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n12",
+      "kind": "process",
+      "label": "返回结果至前端页面",
+      "evidence": "再将封装后的提报数据汇总统计结果返回到前端页面；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n13",
+      "kind": "output",
+      "label": "前端解析并可视化展示",
+      "evidence": "前端页面接收到汇总结果后，在页面上解析数据内容，并将解析后结果展示在可视化界面。",
+      "data_objects": [
+        "进行中项目信息",
+        "风险项目信息",
+        "其他汇总信息"
+      ],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n14",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "前端页面接收到汇总结果后，在页面上解析数据内容，并将解析后结果展示在可视化界面。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统在启动后，访问项目提报数据汇总管理界面，实现对各类型提报数据的汇总展示与管理；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "branch",
+      "label": "不存在",
+      "evidence": "若不存在则可以创建新的数据字段",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e3",
+      "source": "n2",
+      "target": "n4",
+      "kind": "branch",
+      "label": "已存在",
+      "evidence": "若已存在则选择所需的数据字段",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "n3",
+      "target": "n5",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "配置数据字段内容，保存数据字段后",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e5",
+      "source": "n4",
+      "target": "n5",
+      "kind": "merge",
+      "label": "",
+      "evidence": "配置数据字段内容，保存数据字段后",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e6",
+      "source": "n5",
+      "target": "n6",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "保存数据字段后，系统会自动读取数据库中的已有提报数据，并按照季度、年度时间节点和选定字段发起汇总统计；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e7",
+      "source": "n6",
+      "target": "n7",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "当进行汇总统计时，向后台发送汇总统计请求，由后台解析汇总统计命令，完成字段映射、数据格式化、分类聚合和统计计算；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "n7",
+      "target": "n8",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "根据系统汇总处理结果，判断是否汇总成功",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e9",
+      "source": "n8",
+      "target": "n9",
+      "kind": "branch",
+      "label": "未成功",
+      "evidence": "若未成功则提示汇总失败并结束本次处理；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e10",
+      "source": "n9",
+      "target": "n10",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若未成功则提示汇总失败并结束本次处理；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e11",
+      "source": "n8",
+      "target": "n11",
+      "kind": "branch",
+      "label": "汇总成功",
+      "evidence": "若汇总成功则继续封装和返回统计结果",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e12",
+      "source": "n11",
+      "target": "n12",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "再将封装后的提报数据汇总统计结果返回到前端页面；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e13",
+      "source": "n12",
+      "target": "n13",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "前端页面接收到汇总结果后，在页面上解析数据内容，并将解析后结果展示在可视化界面。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e14",
+      "source": "n13",
+      "target": "n14",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "前端页面接收到汇总结果后，在页面上解析数据内容，并将解析后结果展示在可视化界面。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

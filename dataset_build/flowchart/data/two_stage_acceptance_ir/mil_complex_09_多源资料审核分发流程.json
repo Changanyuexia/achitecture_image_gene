@@ -1,0 +1,519 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "复杂案例 09：多源资料审核分发流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从资料接收开始。",
+      "data_objects": [
+        "训练系统",
+        "保障系统",
+        "人工上传入口",
+        "历史资料库"
+      ],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n2",
+      "kind": "process",
+      "label": "格式解析",
+      "evidence": "系统先进行格式解析。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n3",
+      "kind": "output",
+      "label": "生成格式异常单并退回来源单位",
+      "evidence": "若资料格式无法解析，则生成格式异常单并退回来源单位；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n4",
+      "kind": "process",
+      "label": "敏感字段检查",
+      "evidence": "若格式解析成功，则进入敏感字段检查。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n5",
+      "kind": "decision",
+      "label": "是否包含敏感字段",
+      "evidence": "敏感字段检查组件判断资料是否包含不允许分发的敏感字段。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n6",
+      "kind": "process",
+      "label": "脱敏处理",
+      "evidence": "若包含敏感字段，则进入脱敏处理。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n7",
+      "kind": "decision",
+      "label": "脱敏结果是否合格",
+      "evidence": "脱敏处理完成后，系统再次检查脱敏结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n8",
+      "kind": "process",
+      "label": "人工复核",
+      "evidence": "若脱敏仍不合格，则交由人工复核；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n9",
+      "kind": "process",
+      "label": "版本校验",
+      "evidence": "若脱敏合格，则进入版本校验。",
+      "data_objects": [
+        "资料版本库"
+      ],
+      "visual_hint": "data_store",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n10",
+      "kind": "decision",
+      "label": "是否存在更新版本",
+      "evidence": "版本校验组件查询资料版本库，判断是否存在更新版本。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n11",
+      "kind": "process",
+      "label": "标记过期并通知来源单位确认",
+      "evidence": "若存在更新版本，则标记当前资料为过期并通知来源单位确认；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n12",
+      "kind": "decision",
+      "label": "来源单位确认结果",
+      "evidence": "来源单位确认继续使用时，资料进入人工复核，来源单位确认废弃时，流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n13",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "来源单位确认废弃时，流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    },
+    {
+      "id": "n14",
+      "kind": "decision",
+      "label": "是否需要人工复核",
+      "evidence": "若资料版本有效，系统判断是否需要人工复核。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n15",
+      "kind": "process",
+      "label": "分发准备",
+      "evidence": "普通资料可直接进入分发准备。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n16",
+      "kind": "decision",
+      "label": "人工复核结果",
+      "evidence": "人工复核不通过时，系统退回资料并记录复核意见；人工复核通过时，系统生成分发清单。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n17",
+      "kind": "output",
+      "label": "退回资料并记录复核意见",
+      "evidence": "人工复核不通过时，系统退回资料并记录复核意见；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n18",
+      "kind": "process",
+      "label": "生成分发清单",
+      "evidence": "人工复核通过时，系统生成分发清单。",
+      "data_objects": [
+        "训练席位",
+        "保障席位",
+        "指挥席位",
+        "归档数据库"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n19",
+      "kind": "process",
+      "label": "执行分发",
+      "evidence": "系统执行分发后等待接收确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n20",
+      "kind": "decision",
+      "label": "接收确认结果",
+      "evidence": "系统执行分发后等待接收确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n21",
+      "kind": "process",
+      "label": "重试分发",
+      "evidence": "若存在接收失败，则重试分发；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n22",
+      "kind": "output",
+      "label": "生成分发异常单",
+      "evidence": "重试仍失败时生成分发异常单。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n23",
+      "kind": "process",
+      "label": "保存分发记录并输出完成结果",
+      "evidence": "若全部接收成功，则保存分发记录，输出资料审核分发完成结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n24",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从资料接收开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "branch",
+      "label": "格式无法解析",
+      "evidence": "若资料格式无法解析，则生成格式异常单并退回来源单位；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e3",
+      "source": "n2",
+      "target": "n4",
+      "kind": "branch",
+      "label": "格式解析成功",
+      "evidence": "若格式解析成功，则进入敏感字段检查。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n5",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "敏感字段检查组件判断资料是否包含不允许分发的敏感字段。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e5",
+      "source": "n5",
+      "target": "n6",
+      "kind": "branch",
+      "label": "包含敏感字段",
+      "evidence": "若包含敏感字段，则进入脱敏处理。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e6",
+      "source": "n5",
+      "target": "n9",
+      "kind": "branch",
+      "label": "不包含敏感字段",
+      "evidence": "若脱敏合格，则进入版本校验。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e7",
+      "source": "n6",
+      "target": "n7",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "脱敏处理完成后，系统再次检查脱敏结果。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "n7",
+      "target": "n8",
+      "kind": "branch",
+      "label": "脱敏不合格",
+      "evidence": "若脱敏仍不合格，则交由人工复核；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "n7",
+      "target": "n9",
+      "kind": "branch",
+      "label": "脱敏合格",
+      "evidence": "若脱敏合格，则进入版本校验。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e10",
+      "source": "n9",
+      "target": "n10",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "版本校验组件查询资料版本库，判断是否存在更新版本。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e11",
+      "source": "n10",
+      "target": "n11",
+      "kind": "branch",
+      "label": "存在更新版本",
+      "evidence": "若存在更新版本，则标记当前资料为过期并通知来源单位确认；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e12",
+      "source": "n10",
+      "target": "n14",
+      "kind": "branch",
+      "label": "资料版本有效",
+      "evidence": "若资料版本有效，系统判断是否需要人工复核。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e13",
+      "source": "n11",
+      "target": "n12",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "来源单位确认继续使用时，资料进入人工复核，来源单位确认废弃时，流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e14",
+      "source": "n12",
+      "target": "n8",
+      "kind": "branch",
+      "label": "确认继续使用",
+      "evidence": "来源单位确认继续使用时，资料进入人工复核，",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e15",
+      "source": "n12",
+      "target": "n13",
+      "kind": "branch",
+      "label": "确认废弃",
+      "evidence": "来源单位确认废弃时，流程结束。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e16",
+      "source": "n14",
+      "target": "n8",
+      "kind": "branch",
+      "label": "需要人工复核",
+      "evidence": "高重要度资料、脱敏后资料和来源冲突资料需要人工复核；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e17",
+      "source": "n14",
+      "target": "n15",
+      "kind": "branch",
+      "label": "普通资料",
+      "evidence": "普通资料可直接进入分发准备。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e18",
+      "source": "n8",
+      "target": "n16",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "人工复核不通过时，系统退回资料并记录复核意见；人工复核通过时，系统生成分发清单。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e19",
+      "source": "n16",
+      "target": "n17",
+      "kind": "branch",
+      "label": "复核不通过",
+      "evidence": "人工复核不通过时，系统退回资料并记录复核意见；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e20",
+      "source": "n16",
+      "target": "n18",
+      "kind": "branch",
+      "label": "复核通过",
+      "evidence": "人工复核通过时，系统生成分发清单。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e21",
+      "source": "n15",
+      "target": "n18",
+      "kind": "merge",
+      "label": "",
+      "evidence": "普通资料可直接进入分发准备。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e22",
+      "source": "n18",
+      "target": "n19",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统执行分发后等待接收确认。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e23",
+      "source": "n19",
+      "target": "n20",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统执行分发后等待接收确认。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e24",
+      "source": "n20",
+      "target": "n21",
+      "kind": "branch",
+      "label": "存在接收失败",
+      "evidence": "若存在接收失败，则重试分发；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e25",
+      "source": "n21",
+      "target": "n22",
+      "kind": "branch",
+      "label": "重试仍失败",
+      "evidence": "重试仍失败时生成分发异常单。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e26",
+      "source": "n21",
+      "target": "n20",
+      "kind": "feedback",
+      "label": "重试后重新确认",
+      "evidence": "若存在接收失败，则重试分发；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e27",
+      "source": "n20",
+      "target": "n23",
+      "kind": "branch",
+      "label": "全部接收成功",
+      "evidence": "若全部接收成功，则保存分发记录，输出资料审核分发完成结果。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e28",
+      "source": "n23",
+      "target": "n24",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e29",
+      "source": "n3",
+      "target": "n24",
+      "kind": "control_flow",
+      "label": "流程终止",
+      "evidence": "若资料格式无法解析，则生成格式异常单并退回来源单位；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e30",
+      "source": "n17",
+      "target": "n24",
+      "kind": "control_flow",
+      "label": "流程终止",
+      "evidence": "人工复核不通过时，系统退回资料并记录复核意见；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e31",
+      "source": "n22",
+      "target": "n24",
+      "kind": "control_flow",
+      "label": "流程终止",
+      "evidence": "重试仍失败时生成分发异常单。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

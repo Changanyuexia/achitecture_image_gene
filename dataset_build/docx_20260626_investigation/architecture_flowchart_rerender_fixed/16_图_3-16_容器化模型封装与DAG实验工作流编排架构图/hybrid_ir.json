@@ -1,0 +1,131 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "容器化模型封装与DAG实验工作流编排架构图",
+  "containers": [
+    {
+      "id": "model_source_layer",
+      "label": "多框架模型源",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "container_pipeline_layer",
+      "label": "容器化封装流水线",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "harbor_registry_layer",
+      "label": "Harbor私有镜像仓库",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "argo_workflows_layer",
+      "label": "Argo Workflows引擎",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "k8s_scheduler_layer",
+      "label": "K8s调度器",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "experiment_management_system",
+      "label": "实验管理控制分系统",
+      "kind": "external_group",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model_sources",
+      "label": "多框架模型源",
+      "kind": "data_store",
+      "container": "model_source_layer",
+      "evidence": "最底层为多框架模型源（PyTorch/TensorFlow/ONNX）"
+    },
+    {
+      "id": "container_packaging_pipeline",
+      "label": "容器化封装流水线",
+      "kind": "process",
+      "container": "container_pipeline_layer",
+      "evidence": "经统一导出后进入容器化封装流水线"
+    },
+    {
+      "id": "harbor_registry",
+      "label": "Harbor私有镜像仓库",
+      "kind": "data_store",
+      "container": "harbor_registry_layer",
+      "evidence": "中间层为 Harbor 私有镜像仓库承担版本管理与签名校验职责"
+    },
+    {
+      "id": "argo_workflows_engine",
+      "label": "Argo Workflows引擎",
+      "kind": "component",
+      "container": "argo_workflows_layer",
+      "evidence": "选型 Argo Workflows 作为编排引擎...上层为 Argo Workflows 引擎接收 YAML 格式的实验工作流定义"
+    },
+    {
+      "id": "dag_parser",
+      "label": "DAG解析器",
+      "kind": "process",
+      "container": "argo_workflows_layer",
+      "evidence": "经 DAG 解析器将节点映射为 Kubernetes Job"
+    },
+    {
+      "id": "k8s_scheduler",
+      "label": "K8s调度器",
+      "kind": "component",
+      "container": "k8s_scheduler_layer",
+      "evidence": "下发给 K8s 调度器...借助 K8s 调度器实现 GPU/CPU/内存的亲和性调度"
+    },
+    {
+      "id": "experiment_management_system",
+      "label": "实验管理控制分系统",
+      "kind": "external",
+      "container": "experiment_management_system",
+      "evidence": "回传至实验管理控制分系统"
+    }
+  ],
+  "edges": [
+    {
+      "source": "model_sources",
+      "target": "container_packaging_pipeline",
+      "kind": "cross_container",
+      "label": "统一导出",
+      "evidence": "最底层为多框架模型源（PyTorch/TensorFlow/ONNX）经统一导出后进入容器化封装流水线"
+    },
+    {
+      "source": "container_packaging_pipeline",
+      "target": "harbor_registry",
+      "kind": "cross_container",
+      "label": "镜像推送",
+      "evidence": "中间层为 Harbor 私有镜像仓库承担版本管理与签名校验职责"
+    },
+    {
+      "source": "argo_workflows_engine",
+      "target": "dag_parser",
+      "kind": "control",
+      "label": "解析定义",
+      "evidence": "上层为 Argo Workflows 引擎接收 YAML 格式的实验工作流定义，经 DAG 解析器将节点映射为 Kubernetes Job"
+    },
+    {
+      "source": "dag_parser",
+      "target": "k8s_scheduler",
+      "kind": "control",
+      "label": "下发Job",
+      "evidence": "经 DAG 解析器将节点映射为 Kubernetes Job 并下发给 K8s 调度器"
+    },
+    {
+      "source": "k8s_scheduler",
+      "target": "experiment_management_system",
+      "kind": "feedback",
+      "label": "回传结果",
+      "evidence": "最顶层输出实验血缘记录与评估报告，回传至实验管理控制分系统"
+    }
+  ]
+}

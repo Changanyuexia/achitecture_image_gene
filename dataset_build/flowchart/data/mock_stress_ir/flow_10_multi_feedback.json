@@ -1,0 +1,115 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "算法流程图",
+  "title": "Mock flow_10_multi_feedback",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "plan",
+      "label": "生成方案",
+      "kind": "process",
+      "evidence": "生成方案"
+    },
+    {
+      "id": "sim",
+      "label": "仿真验证",
+      "kind": "process",
+      "evidence": "仿真验证"
+    },
+    {
+      "id": "review",
+      "label": "专家评审",
+      "kind": "decision",
+      "evidence": "专家评审"
+    },
+    {
+      "id": "fix",
+      "label": "修订方案",
+      "kind": "process",
+      "evidence": "修订方案"
+    },
+    {
+      "id": "publish",
+      "label": "发布结果",
+      "kind": "process",
+      "evidence": "发布结果"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "plan",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "plan",
+      "target": "sim",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e2"
+    },
+    {
+      "id": "e3",
+      "source": "sim",
+      "target": "review",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e3"
+    },
+    {
+      "id": "e4",
+      "source": "review",
+      "target": "publish",
+      "kind": "branch",
+      "label": "通过",
+      "evidence": "通过"
+    },
+    {
+      "id": "e5",
+      "source": "review",
+      "target": "fix",
+      "kind": "branch",
+      "label": "不通过",
+      "evidence": "不通过"
+    },
+    {
+      "id": "e6",
+      "source": "fix",
+      "target": "plan",
+      "kind": "feedback",
+      "label": "重新规划",
+      "evidence": "重新规划"
+    },
+    {
+      "id": "e7",
+      "source": "sim",
+      "target": "fix",
+      "kind": "feedback",
+      "label": "指标异常",
+      "evidence": "指标异常"
+    },
+    {
+      "id": "e8",
+      "source": "publish",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e8"
+    }
+  ]
+}

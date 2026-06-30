@@ -1,0 +1,156 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "中等分支流程：材料校验流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "start_receive_material",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从“开始接收申报材料”启动。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "process_check_completeness",
+      "kind": "process",
+      "label": "执行材料完整性校验",
+      "evidence": "系统接收申报材料后，执行材料完整性校验。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "decision_is_complete",
+      "kind": "decision",
+      "label": "判断材料是否完整",
+      "evidence": "系统判断材料是否完整。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "process_business_acceptance",
+      "kind": "process",
+      "label": "业务受理",
+      "evidence": "如果材料完整，系统进入业务受理步骤。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "process_return_supplement",
+      "kind": "process",
+      "label": "退回申请人补充材料",
+      "evidence": "如果材料不完整，系统退回申请人补充材料。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "process_resubmit",
+      "kind": "process",
+      "label": "重新提交材料",
+      "evidence": "申请人补充材料后，重新提交到材料完整性校验。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "output_receipt",
+      "kind": "output",
+      "label": "输出受理回执",
+      "evidence": "业务受理完成后，系统输出受理回执。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "end_process",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程在“受理流程结束”结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_receive_material",
+      "target": "process_check_completeness",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从“开始接收申报材料”启动。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "process_check_completeness",
+      "target": "decision_is_complete",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统接收申报材料后，执行材料完整性校验。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "decision_is_complete",
+      "target": "process_business_acceptance",
+      "kind": "branch",
+      "label": "材料完整",
+      "evidence": "如果材料完整，系统进入业务受理步骤。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "decision_is_complete",
+      "target": "process_return_supplement",
+      "kind": "branch",
+      "label": "材料不完整",
+      "evidence": "如果材料不完整，系统退回申请人补充材料。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "process_return_supplement",
+      "target": "process_resubmit",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "申请人补充材料后，重新提交到材料完整性校验。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e6",
+      "source": "process_resubmit",
+      "target": "process_check_completeness",
+      "kind": "feedback",
+      "label": "",
+      "evidence": "申请人补充材料后，重新提交到材料完整性校验。",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e7",
+      "source": "process_business_acceptance",
+      "target": "output_receipt",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "业务受理完成后，系统输出受理回执。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "output_receipt",
+      "target": "end_process",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程在“受理流程结束”结束。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

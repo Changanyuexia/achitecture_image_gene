@@ -1,0 +1,50 @@
+[
+  {
+    "index": 7,
+    "caption": "图 3-7 数据流程设计图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_md/07_图_3-7_数据流程设计图.md",
+    "media": [
+      "media/image7.png"
+    ]
+  },
+  {
+    "index": 9,
+    "caption": "图 3-9 分系统总体架构与集成关系图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_md/09_图_3-9_分系统总体架构与集成关系图.md",
+    "media": [
+      "media/image9.png"
+    ]
+  },
+  {
+    "index": 10,
+    "caption": "图 3-10 地理信息系统（GIS）设计架构图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_md/10_图_3-10_地理信息系统_GIS_设计架构图.md",
+    "media": [
+      "media/image10.png"
+    ]
+  },
+  {
+    "index": 14,
+    "caption": "图 3-14 多智能体任务规划编排与协同架构图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_md/14_图_3-14_多智能体任务规划编排与协同架构图.md",
+    "media": [
+      "media/image14.png"
+    ]
+  },
+  {
+    "index": 15,
+    "caption": "图 3-15 基于WebGL的军事标绘GIS与高性能可视化技术架构图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_md/15_图_3-15_基于WebGL的军事标绘GIS与高性能可视化技术架构图.md",
+    "media": [
+      "media/image15.png"
+    ]
+  },
+  {
+    "index": 16,
+    "caption": "图 3-16 容器化模型封装与DAG实验工作流编排架构图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_md/16_图_3-16_容器化模型封装与DAG实验工作流编排架构图.md",
+    "media": [
+      "media/image16.png"
+    ]
+  }
+]

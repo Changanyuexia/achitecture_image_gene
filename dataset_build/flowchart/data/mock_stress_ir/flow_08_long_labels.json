@@ -1,0 +1,71 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "算法流程图",
+  "title": "Mock flow_08_long_labels",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "n1",
+      "label": "读取跨系统任务描述并进行字段完整性检查",
+      "kind": "process",
+      "evidence": "读取跨系统任务描述并进行字段完整性检查"
+    },
+    {
+      "id": "n2",
+      "label": "基于规则和模型联合生成候选执行路径",
+      "kind": "process",
+      "evidence": "基于规则和模型联合生成候选执行路径"
+    },
+    {
+      "id": "n3",
+      "label": "输出可追溯的执行计划与异常处理建议",
+      "kind": "process",
+      "evidence": "输出可追溯的执行计划与异常处理建议"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "n1",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "n1",
+      "target": "n2",
+      "kind": "control_flow",
+      "label": "字段完整",
+      "evidence": "字段完整"
+    },
+    {
+      "id": "e3",
+      "source": "n2",
+      "target": "n3",
+      "kind": "control_flow",
+      "label": "候选路径收敛",
+      "evidence": "候选路径收敛"
+    },
+    {
+      "id": "e4",
+      "source": "n3",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e4"
+    }
+  ]
+}

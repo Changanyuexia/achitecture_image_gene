@@ -1,0 +1,135 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "算法流程图",
+  "title": "Mock flow_03_algorithm_loop",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "input",
+      "label": "输入样本与参数",
+      "kind": "process",
+      "evidence": "输入样本与参数"
+    },
+    {
+      "id": "pre",
+      "label": "数据预处理",
+      "kind": "process",
+      "evidence": "数据预处理"
+    },
+    {
+      "id": "model",
+      "label": "初始化模型",
+      "kind": "process",
+      "evidence": "初始化模型"
+    },
+    {
+      "id": "metric",
+      "label": "计算评价指标",
+      "kind": "process",
+      "evidence": "计算评价指标"
+    },
+    {
+      "id": "judge",
+      "label": "满足收敛条件",
+      "kind": "decision",
+      "evidence": "满足收敛条件"
+    },
+    {
+      "id": "update",
+      "label": "更新权重参数",
+      "kind": "process",
+      "evidence": "更新权重参数"
+    },
+    {
+      "id": "output",
+      "label": "输出评估结果",
+      "kind": "output",
+      "evidence": "输出评估结果"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "input",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "input",
+      "target": "pre",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e2"
+    },
+    {
+      "id": "e3",
+      "source": "pre",
+      "target": "model",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e3"
+    },
+    {
+      "id": "e4",
+      "source": "model",
+      "target": "metric",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e4"
+    },
+    {
+      "id": "e5",
+      "source": "metric",
+      "target": "judge",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e5"
+    },
+    {
+      "id": "e6",
+      "source": "judge",
+      "target": "output",
+      "kind": "branch",
+      "label": "是",
+      "evidence": "是"
+    },
+    {
+      "id": "e7",
+      "source": "judge",
+      "target": "update",
+      "kind": "branch",
+      "label": "否",
+      "evidence": "否"
+    },
+    {
+      "id": "e8",
+      "source": "update",
+      "target": "metric",
+      "kind": "feedback",
+      "label": "迭代",
+      "evidence": "迭代"
+    },
+    {
+      "id": "e9",
+      "source": "output",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e9"
+    }
+  ]
+}

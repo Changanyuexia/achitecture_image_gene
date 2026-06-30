@@ -1,0 +1,287 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock Swimlane 6",
+  "containers": [
+    {
+      "id": "s6_l0",
+      "label": "泳道1模块",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "s6_l1",
+      "label": "泳道2模块",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "s6_l2",
+      "label": "泳道3模块",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "s6_bus",
+      "label": "事件总线",
+      "kind": "bus",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s6_0_0",
+      "label": "L1-1",
+      "kind": "process",
+      "container": "s6_l0"
+    },
+    {
+      "id": "s6_0_1",
+      "label": "L1-2",
+      "kind": "data_store",
+      "container": "s6_l0"
+    },
+    {
+      "id": "s6_0_2",
+      "label": "L1-3",
+      "kind": "process",
+      "container": "s6_l0"
+    },
+    {
+      "id": "s6_0_3",
+      "label": "L1-4",
+      "kind": "process",
+      "container": "s6_l0"
+    },
+    {
+      "id": "s6_0_4",
+      "label": "L1-5",
+      "kind": "process",
+      "container": "s6_l0"
+    },
+    {
+      "id": "s6_0_5",
+      "label": "L1-6",
+      "kind": "process",
+      "container": "s6_l0"
+    },
+    {
+      "id": "s6_1_0",
+      "label": "L2-1",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_1_1",
+      "label": "L2-2",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_1_2",
+      "label": "L2-3",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_1_3",
+      "label": "L2-4",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_1_4",
+      "label": "L2-5",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_1_5",
+      "label": "L2-6",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_1_6",
+      "label": "L2-7",
+      "kind": "process",
+      "container": "s6_l1"
+    },
+    {
+      "id": "s6_2_0",
+      "label": "L3-1",
+      "kind": "process",
+      "container": "s6_l2"
+    },
+    {
+      "id": "s6_2_1",
+      "label": "L3-2",
+      "kind": "process",
+      "container": "s6_l2"
+    },
+    {
+      "id": "s6_2_2",
+      "label": "L3-3",
+      "kind": "process",
+      "container": "s6_l2"
+    },
+    {
+      "id": "s6_2_3",
+      "label": "L3-4",
+      "kind": "output",
+      "container": "s6_l2"
+    },
+    {
+      "id": "s6_bus_node",
+      "label": "事件总线",
+      "kind": "bus",
+      "container": "s6_bus"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s6_0_0",
+      "target": "s6_0_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_0_1",
+      "target": "s6_0_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_0_2",
+      "target": "s6_0_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_0_3",
+      "target": "s6_0_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_0_4",
+      "target": "s6_0_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_0_3",
+      "target": "s6_0_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s6_1_0",
+      "target": "s6_1_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_1_1",
+      "target": "s6_1_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_1_2",
+      "target": "s6_1_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_1_3",
+      "target": "s6_1_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_1_4",
+      "target": "s6_1_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_1_5",
+      "target": "s6_1_6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_1_3",
+      "target": "s6_1_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s6_2_0",
+      "target": "s6_2_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_2_1",
+      "target": "s6_2_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_2_2",
+      "target": "s6_2_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s6_0_1",
+      "target": "s6_1_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s6_0_2",
+      "target": "s6_1_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s6_1_2",
+      "target": "s6_0_2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s6_1_1",
+      "target": "s6_2_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s6_1_2",
+      "target": "s6_2_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s6_2_2",
+      "target": "s6_1_2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s6_2_3",
+      "target": "s6_0_0",
+      "kind": "feedback",
+      "label": ""
+    },
+    {
+      "source": "s6_1_2",
+      "target": "s6_bus_node",
+      "kind": "cross_container",
+      "label": ""
+    }
+  ]
+}

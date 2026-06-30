@@ -1,0 +1,161 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "地理信息系统（GIS）设计架构图",
+  "containers": [
+    {
+      "id": "data_layer",
+      "label": "数据层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "service_layer",
+      "label": "服务层",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "engine_layer",
+      "label": "引擎层",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "presentation_layer",
+      "label": "表现层",
+      "kind": "swimlane",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "spatial_data_storage_engine",
+      "label": "空间数据存储引擎",
+      "kind": "data_store",
+      "container": "data_layer",
+      "evidence": "从空间数据存储引擎...到前端可视化SDK的四层组件关系"
+    },
+    {
+      "id": "map_tile_service",
+      "label": "地图瓦片服务",
+      "kind": "component",
+      "container": "service_layer",
+      "evidence": "从...地图瓦片服务...到前端可视化SDK的四层组件关系"
+    },
+    {
+      "id": "military_marking_component",
+      "label": "军事标绘组件",
+      "kind": "component",
+      "container": "service_layer",
+      "evidence": "从...军事标绘组件...到前端可视化SDK的四层组件关系"
+    },
+    {
+      "id": "spatial_analysis_module",
+      "label": "空间分析模块",
+      "kind": "component",
+      "container": "engine_layer",
+      "evidence": "从...空间分析模块...到前端可视化SDK的四层组件关系"
+    },
+    {
+      "id": "frontend_visualization_sdk",
+      "label": "前端可视化SDK",
+      "kind": "component",
+      "container": "presentation_layer",
+      "evidence": "从...到前端可视化SDK的四层组件关系"
+    },
+    {
+      "id": "cesiumjs_engine",
+      "label": "CesiumJS (三维场景)",
+      "kind": "component",
+      "container": "presentation_layer",
+      "evidence": "三维场景采用CesiumJS...原生支持WGS84/CGCS2000空间参考系"
+    },
+    {
+      "id": "mapbox_gl_engine",
+      "label": "MapBox GL (二维场景)",
+      "kind": "component",
+      "container": "presentation_layer",
+      "evidence": "二维场景采用MapBox GL...支持GPU加速的矢量瓦片渲染"
+    },
+    {
+      "id": "postgis_gdal_engine",
+      "label": "PostGIS+GDAL引擎",
+      "kind": "component",
+      "container": "engine_layer",
+      "evidence": "空间分析引擎采用PostGIS+GDAL自主算法方案"
+    }
+  ],
+  "edges": [
+    {
+      "source": "spatial_data_storage_engine",
+      "target": "map_tile_service",
+      "kind": "cross_container",
+      "label": "OGC标准接口",
+      "evidence": "数据层经OGC标准接口向服务层发布标准化地理空间服务"
+    },
+    {
+      "source": "spatial_data_storage_engine",
+      "target": "military_marking_component",
+      "kind": "cross_container",
+      "label": "OGC标准接口",
+      "evidence": "数据层经OGC标准接口向服务层发布标准化地理空间服务"
+    },
+    {
+      "source": "map_tile_service",
+      "target": "spatial_analysis_module",
+      "kind": "cross_container",
+      "label": "gRPC",
+      "evidence": "服务层通过gRPC高性能通道向引擎层推送空间分析结果与军标数据"
+    },
+    {
+      "source": "military_marking_component",
+      "target": "spatial_analysis_module",
+      "kind": "cross_container",
+      "label": "gRPC",
+      "evidence": "服务层通过gRPC高性能通道向引擎层推送空间分析结果与军标数据"
+    },
+    {
+      "source": "spatial_analysis_module",
+      "target": "frontend_visualization_sdk",
+      "kind": "cross_container",
+      "label": "WebSocket",
+      "evidence": "引擎层经WebSocket实时通道向表现层推送渲染帧"
+    },
+    {
+      "source": "frontend_visualization_sdk",
+      "target": "map_tile_service",
+      "kind": "feedback",
+      "label": "RESTful API",
+      "evidence": "表现层通过RESTful API反向调用服务层触发空间分析任务"
+    },
+    {
+      "source": "frontend_visualization_sdk",
+      "target": "military_marking_component",
+      "kind": "feedback",
+      "label": "RESTful API",
+      "evidence": "表现层通过RESTful API反向调用服务层触发空间分析任务"
+    },
+    {
+      "source": "frontend_visualization_sdk",
+      "target": "cesiumjs_engine",
+      "kind": "flow",
+      "label": "渲染",
+      "evidence": "三维场景采用CesiumJS...原生支持WGS84/CGCS2000空间参考系"
+    },
+    {
+      "source": "frontend_visualization_sdk",
+      "target": "mapbox_gl_engine",
+      "kind": "flow",
+      "label": "渲染",
+      "evidence": "二维场景采用MapBox GL...支持GPU加速的矢量瓦片渲染"
+    },
+    {
+      "source": "spatial_analysis_module",
+      "target": "postgis_gdal_engine",
+      "kind": "flow",
+      "label": "计算",
+      "evidence": "空间分析引擎采用PostGIS+GDAL自主算法方案"
+    }
+  ]
+}

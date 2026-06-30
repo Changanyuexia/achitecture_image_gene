@@ -1,0 +1,44 @@
+{
+  "schema_version": "use_case_ir/v1",
+  "diagram_type": "UML用例图",
+  "title": "图2 角色与功能用例示意图1",
+  "system": {
+    "id": "data_extract_system",
+    "label": "数据抽取功能"
+  },
+  "actors": [
+    {
+      "id": "user",
+      "label": "用户",
+      "side": "left"
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "text_import",
+      "label": "文本导入",
+      "group": "data_extract_system",
+      "evidence": "文本导入支持 json、CSV、Excel 文件格式"
+    },
+    {
+      "id": "source_import",
+      "label": "数据源导入",
+      "group": "data_extract_system",
+      "evidence": "数据源导入支持 MySQL、SQL Server 和 Oracle 数据库"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "source": "user",
+      "target": "text_import",
+      "kind": "association"
+    },
+    {
+      "id": "r2",
+      "source": "user",
+      "target": "source_import",
+      "kind": "association"
+    }
+  ]
+}

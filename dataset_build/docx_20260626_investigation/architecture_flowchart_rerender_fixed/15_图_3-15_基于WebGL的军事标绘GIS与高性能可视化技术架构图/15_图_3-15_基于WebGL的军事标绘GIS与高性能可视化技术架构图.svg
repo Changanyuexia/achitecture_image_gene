@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="920" viewBox="0 0 1800 920">
+<defs>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-blue-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#168038"/></marker>
+<marker id="arrow-green-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#168038"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#E08100"/></marker>
+<marker id="arrow-orange-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#E08100"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#B000B5"/></marker>
+<marker id="arrow-purple-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#B000B5"/></marker>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0B7285"/></marker>
+<marker id="arrow-cyan-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#0B7285"/></marker>
+<marker id="arrow-black" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#111111"/></marker>
+<marker id="arrow-black-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#111111"/></marker>
+<marker id="arrow-black-sequence" markerWidth="5.6" markerHeight="5.6" refX="5.0" refY="1.8" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,3.6 L5.0,1.8 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="920" fill="#ffffff"/>
+<text x="900.0" y="24" text-anchor="middle" font-size="20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">基于WebGL的军事标绘GIS与高性能可视化技术架构图</text>
+<rect x="24.0" y="36" width="257.0" height="650.0" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<rect x="24.0" y="36" width="257.0" height="42" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<text x="152.5" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#0B5CAD">GIS数据源层</text>
+<rect x="323.0" y="36" width="257.0" height="650.0" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<rect x="323.0" y="36" width="257.0" height="42" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<text x="451.5" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#168038">LOD调度层</text>
+<rect x="622.0" y="36" width="257.0" height="650.0" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<rect x="622.0" y="36" width="257.0" height="42" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="750.5" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#d79b00">军事标绘符号库层</text>
+<rect x="921.0" y="36" width="257.0" height="650.0" rx="10" fill="#eed7f7" stroke="#8e44ad" stroke-width="2"/>
+<rect x="921.0" y="36" width="257.0" height="42" rx="10" fill="#eed7f7" stroke="#8e44ad" stroke-width="2"/>
+<text x="1049.5" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#8e44ad">GPU渲染管线</text>
+<rect x="1220.0" y="36" width="257.0" height="650.0" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<rect x="1220.0" y="36" width="257.0" height="42" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<text x="1348.5" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#0B5CAD">Web Worker线程池</text>
+<rect x="1519.0" y="36" width="257.0" height="650.0" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<rect x="1519.0" y="36" width="257.0" height="42" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<text x="1647.5" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#168038">交互控制层</text>
+<polyline data-edge="gpu_shader_program|symbol_shading_process" data-source="gpu_shader_program" data-target="symbol_shading_process" data-kind="flow" data-source-boundary="false" data-target-boundary="false" points="1049.5,388.41332686594313 1049.5,402.41332686594313" fill="none" stroke="#1F6FEB" stroke-width="1.5" marker-end="url(#arrow-blue-small)"/>
+<polyline data-edge="terrain_image_data|lod_scheduler" data-source="terrain_image_data" data-target="lod_scheduler" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="227.5,333.0 302.0,333.0 302.0,383.0 376.5,383.0" fill="none" stroke="#0B7285" stroke-width="1.5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="sdf_texture_atlas|symbol_shading_process" data-source="sdf_texture_atlas" data-target="symbol_shading_process" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="825.5,402.04 950.5,402.04 950.5,409.45332686594315 974.5,409.45332686594315" fill="none" stroke="#0B7285" stroke-width="1.5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="event_bus_node|gpu_shader_program" data-source="event_bus_node" data-target="gpu_shader_program" data-kind="cross_container" data-source-boundary="false" data-target-boundary="false" points="1154.0,739.0 1154.0,366.41332686594313 1124.5,366.41332686594313" fill="none" stroke="#6F42C1" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-purple-small)"/>
+<polyline data-edge="spatial_index_query|lod_scheduler" data-source="spatial_index_query" data-target="lod_scheduler" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="1423.5,383.0 1459.0,383.0 1459.0,704.0 341.0,704.0 341.0,399.0 352.5,399.0 352.5,383.0 376.5,383.0" fill="none" stroke="#0B7285" stroke-width="1.5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="interaction_controller|event_bus_node" data-source="interaction_controller" data-target="event_bus_node" data-kind="cross_container" data-source-boundary="false" data-target-boundary="false" points="1647.5,405.0 1647.5,706.0 1752.0,706.0 1752.0,739.0" fill="none" stroke="#6F42C1" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-purple-small)"/>
+<g data-node="terrain_image_data"><rect x="77.5" y="313.0" width="150" height="40" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><ellipse cx="152.5" cy="313.0" rx="75.0" ry="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><ellipse cx="152.5" cy="353.0" rx="75.0" ry="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="152.5" y="337.2">地形影像数据</tspan></text></g>
+<g data-node="battlefield_situation_data"><rect x="77.5" y="413.0" width="150" height="40" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><ellipse cx="152.5" cy="413.0" rx="75.0" ry="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><ellipse cx="152.5" cy="453.0" rx="75.0" ry="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="152.5" y="437.2">战场态势数据</tspan></text></g>
+<g><rect data-node="lod_scheduler" x="376.5" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6aa84f" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="451.5" y="387.2">LOD调度器</tspan></text></g>
+<g data-node="sdf_texture_atlas"><rect x="675.5" y="363.0" width="150" height="40" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><ellipse cx="750.5" cy="363.0" rx="75.0" ry="8" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><ellipse cx="750.5" cy="403.0" rx="75.0" ry="8" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="750.5" y="387.2">SDF纹理图集</tspan></text></g>
+<g><rect data-node="gpu_shader_program" x="974.5" y="344.41332686594313" width="150" height="44" rx="8" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1049.5" y="363.65332686594314">GPU Shader程</tspan><tspan x="1049.5" y="377.45332686594315">序</tspan></text></g>
+<g><rect data-node="symbol_shading_process" x="974.5" y="402.41332686594313" width="150" height="44" rx="8" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1049.5" y="428.6133268659431">符号着色处理</tspan></text></g>
+<g><rect data-node="spatial_index_query" x="1273.5" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1348.5" y="387.2">空间索引查询</tspan></text></g>
+<g><rect data-node="interaction_controller" x="1572.5" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6aa84f" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1647.5" y="387.2">交互控制器</tspan></text></g>
+<rect data-node="event_bus_node" x="24" y="726.0" width="1752" height="58" rx="7" fill="#2F3E46" stroke="#2F3E46" stroke-width="2"/>
+<text x="900.0" y="762.0" text-anchor="middle" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#ffffff">事件总线</text>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "source_zip": "/Users/mengqianru/Downloads/design-doc-generator/formulas-baguwen-Baguwen_draw_core-.zip",
+  "markdown_count": 15,
+  "ir_count": 15,
+  "markdown_dir": "dataset_build/flowchart/data/two_stage_acceptance",
+  "ir_dir": "dataset_build/flowchart/data/two_stage_acceptance_ir",
+  "markdown_files": [
+    "complex_merge_feedback_任务协同流程.md",
+    "docx_example_05_项目提报数据汇总功能部件处理流程.md",
+    "docx_example_06_拦截率分析模型流程图.md",
+    "medium_branch_材料校验流程.md",
+    "mil_complex_06_装备故障诊断维修闭环流程.md",
+    "mil_complex_07_任务协同态势上报流程.md",
+    "mil_complex_08_应急保障物资调拨流程.md",
+    "mil_complex_09_多源资料审核分发流程.md",
+    "mil_complex_10_联合演训复盘评估流程.md",
+    "mil_general_03_通信链路状态处置流程.md",
+    "mil_general_04_靶场训练安全检查流程.md",
+    "mil_general_05_保障物资领用归还流程.md",
+    "mil_simple_01_装备巡检登记流程.md",
+    "mil_simple_02_训练计划审批流程.md",
+    "simple_linear_文档归档流程.md"
+  ],
+  "ir_files": [
+    "complex_merge_feedback_任务协同流程.json",
+    "docx_example_05_项目提报数据汇总功能部件处理流程.json",
+    "docx_example_06_拦截率分析模型流程图.json",
+    "medium_branch_材料校验流程.json",
+    "mil_complex_06_装备故障诊断维修闭环流程.json",
+    "mil_complex_07_任务协同态势上报流程.json",
+    "mil_complex_08_应急保障物资调拨流程.json",
+    "mil_complex_09_多源资料审核分发流程.json",
+    "mil_complex_10_联合演训复盘评估流程.json",
+    "mil_general_03_通信链路状态处置流程.json",
+    "mil_general_04_靶场训练安全检查流程.json",
+    "mil_general_05_保障物资领用归还流程.json",
+    "mil_simple_01_装备巡检登记流程.json",
+    "mil_simple_02_训练计划审批流程.json",
+    "simple_linear_文档归档流程.json"
+  ]
+}

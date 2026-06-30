@@ -6,6 +6,8 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from typing import Any
 
+from architecture_normalizer import filter_flow_semantic_connections
+
 KNOWN_LAYER_NAMES = ["能力生成层", "服务供给层", "网络互联层", "资源要素层", "基础支撑层"]
 MAX_RECOMMENDED_LAYER_COUNT = 15
 NOISE_ITEM_PATTERNS = [
@@ -427,6 +429,39 @@ def normalize_architecture_json(data: dict[str, Any]) -> dict[str, Any]:
             ],
         },
         "layers": normalized_layers,
+        "connections": _normalize_connections(data.get("connections", [])),
+        "design_principles": data.get("design_principles", []) if isinstance(data.get("design_principles", []), list) else [],
+    }
+
+
+def _normalize_connections(raw_connections: Any) -> list[dict[str, Any]]:
+    raw_connections = filter_flow_semantic_connections(raw_connections)
+    if not isinstance(raw_connections, list):
+        return []
+    connections: list[dict[str, Any]] = []
+    for index, connection in enumerate(raw_connections):
+        if not isinstance(connection, dict):
+            continue
+        normalized = {
+            "id": _normalize_text(connection.get("id", f"c{index + 1}")) or f"c{index + 1}",
+            "source": _normalize_connection_endpoint(connection.get("source")),
+            "target": _normalize_connection_endpoint(connection.get("target")),
+            "relation_type": _normalize_text(connection.get("relation_type", "")),
+            "label": _normalize_text(connection.get("label", "")),
+            "note": _normalize_text(connection.get("note", "")),
+        }
+        connections.append(normalized)
+    return connections
+
+
+def _normalize_connection_endpoint(endpoint: Any) -> dict[str, str]:
+    if not isinstance(endpoint, dict):
+        return {"level": "", "layer": "", "section": "", "item": ""}
+    return {
+        "level": _normalize_text(endpoint.get("level", "")),
+        "layer": _normalize_text(endpoint.get("layer", "")),
+        "section": _normalize_text(endpoint.get("section", "")),
+        "item": _normalize_text(endpoint.get("item", "")),
     }
 
 
@@ -594,7 +629,15 @@ def validate_architecture_json(data: dict[str, Any]) -> list[str]:
 
 def validate_architecture_output_keys(data: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    allowed_top_keys = {"title", "diagram_type", "orientation", "layout", "layers"}
+    allowed_top_keys = {
+        "title",
+        "diagram_type",
+        "orientation",
+        "layout",
+        "layers",
+        "connections",
+        "design_principles",
+    }
     allowed_layout_keys = {"layer_order", "show_right_banner", "right_banner_text", "side_labels", "cross_layer_labels"}
     allowed_layer_keys = {"name", "description", "layer_type", "sections"}
     allowed_section_keys = {"title", "description", "section_type", "items"}
@@ -901,6 +944,16 @@ def architecture_json_schema() -> dict[str, Any]:
                 ],
             }
         ],
+        "connections": [
+            {
+                "id": "c1",
+                "source": {"level": "item", "layer": "源层", "section": "源分组", "item": "源模块"},
+                "target": {"level": "item", "layer": "目标层", "section": "目标分组", "item": "目标模块"},
+                "relation_type": "调用 | 依赖 | 支撑 | 包含 | 部署 | 连接 | 集成",
+                "label": "连线短备注",
+                "note": "可选说明",
+            }
+        ],
     }
 
 
@@ -957,7 +1010,7 @@ def build_architecture_extraction_prompt(
         "不要改写明确标题，不要合并并列 section。\n"
         f"{skeleton}\n\n"
         "要求：\n"
-        "1. 最外层字段只能包含 title, diagram_type, orientation, layout, layers；layout 可包含 layer_order, show_right_banner, right_banner_text, side_labels, cross_layer_labels。\n"
+        "1. 最外层字段只能包含 title, diagram_type, orientation, layout, layers, connections；layout 可包含 layer_order, show_right_banner, right_banner_text, side_labels, cross_layer_labels。\n"
         "2. orientation 固定为 vertical_layers。\n"
         "3. layers 必须按图或文档中的顶层顺序输出；不要假设固定 5 层，通常 1-15 个顶层类别都应支持；功能图可把“系统”映射为 layer，数据图可把“数据域”映射为 layer。\n"
         "4. 每个 layer 必须有 sections，每个非容器 section 必须有 items；容器 section 可用 section_type=container 且 items=[]。\n"
@@ -965,6 +1018,8 @@ def build_architecture_extraction_prompt(
         "6. 每个 section 最终只能输出 title, description, section_type, items 这四类字段；禁止输出 "
         "reference_items, reference_item_count, sample_items, item_count 这类参考字段。\n"
         "7. items 只保留模块、能力、服务、资源名称，不要写长句解释。\n"
+        "7a. connections 只抽取原文或“绘制要求”中明确要求展示的静态架构关系；没有明确静态关系则 connections=[]。每条连接必须有 source、target、relation_type；只允许 layer->layer、section->section 或 item->item，不允许 layer/section/item 混连；label/note 不得生造。\n"
+        "7b. 架构图不是流程图：禁止把业务步骤、先后顺序、开始/结束、判断分支、控制流、数据流、消息流、事件流、反馈、回流、闭环、循环等过程语义写入 connections。包含“流程/反馈”等字样的模块名可作为 item 保留，但不能因此生成流程连线。\n"
         "8. 不要把多个 section 合并成一个 section；不同标题、不同系统、不同数据域必须分开。\n"
         "9. 不要把长枚举概括成少数大类；优先保留原文中的块级条目。\n"
         "10. 如果原文出现并列 section，例如“A：… B：… C：…”，必须拆成多个 section。\n"
@@ -1008,7 +1063,7 @@ def build_architecture_json_repair_prompt(
         "只修复给定 JSON，不要重新自由生成，不要输出解释，不要输出 markdown，只输出 JSON。\n\n"
         f"图类型提示：{diagram_type_hint}\n\n"
         "必须遵守：\n"
-        "1. 保持 title, diagram_type, orientation, layout, layers 顶层 schema。\n"
+        "1. 保持 title, diagram_type, orientation, layout, layers, connections 顶层 schema。\n"
         "2. 只能使用输入文档中出现的标签或当前 JSON 中已有且能被输入文档支持的标签，不要引入 ground truth 或图片里的额外内容。\n"
         "3. 修复层级坍缩：section.title 不能等于所属 layer.name；item 不能等于所属 section.title。\n"
         "4. 如果某个 layer 只有一个同名 section，应根据该 section 的 items 拆分：\n"
@@ -1016,7 +1071,8 @@ def build_architecture_json_repair_prompt(
         "   - 如果原文只给出了并列条目、没有更细功能点，则每个新 section 的 items 可以放与该 section 相关的更细短语；没有更细短语时放空的 container section 不可用于最终输出，改用一个中性 section 名如“功能模块”“技术组件”“数据对象”。\n"
         "5. 如果 section 只有一个 item 且 item 等于 section.title，说明小类和条目重复；删除重复 item，并从原文该段中抽取真正的下级条目。\n"
         "6. items 只保留短标签，不要保留说明句。\n"
-        "7. 不要改动已经合理的层顺序和 section 顺序。\n\n"
+        "7. 不要改动已经合理的层顺序和 section 顺序。\n"
+        "8. 架构图不是流程图：connections 只能保留静态架构关系；必须删除业务步骤、先后顺序、开始/结束、判断分支、控制流、数据流、消息流、事件流、反馈、回流、闭环、循环等过程关系。模块名中出现“流程/反馈”可以保留为 item，但不能生成流程连线。\n\n"
         "当前 validation errors：\n"
         f"{errors}\n\n"
         "目标 JSON schema：\n"
@@ -2290,16 +2346,33 @@ def validate_drawio_layout(xml_text: str) -> list[str]:
         style = _parse_drawio_style(cell.get("style", "") or "")
         if not value or style.get("rotation") in {"90", "270"}:
             continue
+        style_font_size = _style_font_size(style)
+        font_sizes = [style_font_size] if style_font_size is not None else []
+        font_sizes.extend(size for size in (12, 11, 10, 9) if size not in font_sizes)
         fits = False
-        for font_size in (12, 11, 10, 9):
+        for font_size in font_sizes:
             lines = _estimated_wrapped_lines(value, width, font_size)
-            needed_height = lines * (font_size + 4) + 6
+            if cell_id.startswith("label_conn_") and font_size <= 8 and style.get("fillColor") == "none":
+                needed_height = lines * (font_size + 2)
+            else:
+                needed_height = lines * (font_size + 4) + 6
             if needed_height <= height + 1:
                 fits = True
                 break
         if not fits:
             errors.append(f"text_overflow:{cell_id}:{value[:24]}")
     return errors
+
+
+def _style_font_size(style: dict[str, str]) -> int | None:
+    raw = style.get("fontSize")
+    if raw is None:
+        return None
+    try:
+        value = int(float(raw))
+    except (TypeError, ValueError):
+        return None
+    return value if value > 0 else None
 
 
 def validate_drawio_content_against_architecture(xml_text: str, architecture: dict[str, Any]) -> list[str]:
@@ -2320,8 +2393,9 @@ def validate_drawio_content_against_architecture(xml_text: str, architecture: di
             continue
         value = _strip_drawio_html(cell.get("value", "") or "")
         if value:
-            rendered_labels.add(value)
-            rendered_joined += "\n" + value
+            normalized_value = _normalize_item_text(value)
+            rendered_labels.add(normalized_value)
+            rendered_joined += "\n" + normalized_value
 
     if architecture.get("diagram_type") in {"树型组成结构图", "系统/模块/功能组成结构图"}:
         for layer_index, layer in enumerate(architecture.get("layers", [])):

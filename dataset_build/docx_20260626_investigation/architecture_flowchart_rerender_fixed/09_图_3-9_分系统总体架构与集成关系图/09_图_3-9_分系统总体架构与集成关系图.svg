@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1494" height="920" viewBox="0 0 1494 920">
+<defs>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-blue-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#168038"/></marker>
+<marker id="arrow-green-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#168038"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#E08100"/></marker>
+<marker id="arrow-orange-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#E08100"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#B000B5"/></marker>
+<marker id="arrow-purple-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#B000B5"/></marker>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0B7285"/></marker>
+<marker id="arrow-cyan-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#0B7285"/></marker>
+<marker id="arrow-black" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#111111"/></marker>
+<marker id="arrow-black-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#111111"/></marker>
+<marker id="arrow-black-sequence" markerWidth="5.6" markerHeight="5.6" refX="5.0" refY="1.8" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,3.6 L5.0,1.8 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="1494" height="920" fill="#ffffff"/>
+<text x="747.0" y="24" text-anchor="middle" font-size="20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">分系统总体架构与集成关系图</text>
+<rect x="24.0" y="36" width="330.0" height="650.0" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<rect x="24.0" y="36" width="330.0" height="42" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<text x="189.0" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#0B5CAD">规划模型库</text>
+<rect x="396.0" y="36" width="330.0" height="650.0" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<rect x="396.0" y="36" width="330.0" height="42" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<text x="561.0" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#168038">实验管理控制</text>
+<rect x="768.0" y="36" width="330.0" height="650.0" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<rect x="768.0" y="36" width="330.0" height="42" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="933.0" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#d79b00">分析评估</text>
+<rect x="1140.0" y="36" width="330.0" height="650.0" rx="10" fill="#eed7f7" stroke="#8e44ad" stroke-width="2"/>
+<rect x="1140.0" y="36" width="330.0" height="42" rx="10" fill="#eed7f7" stroke="#8e44ad" stroke-width="2"/>
+<text x="1305.0" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#8e44ad">环境支撑</text>
+<polyline data-edge="planning_model_service|secure_message_bus_node" data-source="planning_model_service" data-target="secure_message_bus_node" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="189.0,405.0 189.0,706.0 330.0,706.0 330.0,739.0" fill="none" stroke="#0B7285" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="planning_model_service|experiment_scheduling" data-source="planning_model_service" data-target="experiment_scheduling" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="264.0,371.96 384.0,371.96 384.0,383.0 486.0,383.0" fill="none" stroke="#0B7285" stroke-width="1.5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="spatial_temporal_service|analysis_evaluation_process" data-source="spatial_temporal_service" data-target="analysis_evaluation_process" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="1230.0,412.04 1095.0,412.04 1095.0,397.0 1008.0,397.0" fill="none" stroke="#0B7285" stroke-width="1.5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="experiment_scheduling|secure_message_bus_node" data-source="experiment_scheduling" data-target="secure_message_bus_node" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="561.0,405.0 561.0,706.0 702.0,706.0 702.0,739.0" fill="none" stroke="#0B7285" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="experiment_scheduling|compute_cluster" data-source="experiment_scheduling" data-target="compute_cluster" data-kind="flow" data-source-boundary="false" data-target-boundary="false" points="636.0,368.04 747.0,368.04 747.0,429.0 1119.0,429.0 1119.0,353.0 1230.0,353.0" fill="none" stroke="#1F6FEB" stroke-width="1.5" marker-end="url(#arrow-blue-small)"/>
+<polyline data-edge="analysis_evaluation_process|secure_message_bus_node" data-source="analysis_evaluation_process" data-target="secure_message_bus_node" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="933.0,405.0 933.0,706.0 1074.0,706.0 1074.0,739.0" fill="none" stroke="#0B7285" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="spatial_temporal_service|planning_model_service" data-source="spatial_temporal_service" data-target="planning_model_service" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="1380.0,427.0 1398.0,427.0 1398.0,690.0 96.0,690.0 96.0,383.0 114.0,383.0" fill="none" stroke="#0B7285" stroke-width="1.5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="compute_cluster|secure_message_bus_node" data-source="compute_cluster" data-target="secure_message_bus_node" data-kind="data" data-source-boundary="false" data-target-boundary="false" points="1380.0,339.0 1446.0,339.0 1446.0,739.0" fill="none" stroke="#0B7285" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-cyan-small)"/>
+<polyline data-edge="experiment_scheduling|analysis_evaluation_process" data-source="experiment_scheduling" data-target="analysis_evaluation_process" data-kind="feedback" data-source-boundary="false" data-target-boundary="false" points="636.0,383.0 858.0,383.0" fill="none" stroke="#B000B5" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-purple-small)"/>
+<g><rect data-node="planning_model_service" x="114.0" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="189.0" y="387.2">规划模型服务</tspan></text></g>
+<g><rect data-node="experiment_scheduling" x="486.0" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6aa84f" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="561.0" y="387.2">实验调度控制</tspan></text></g>
+<g><rect data-node="analysis_evaluation_process" x="858.0" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="933.0" y="387.2">分析评估处理</tspan></text></g>
+<g><rect data-node="compute_cluster" x="1230.0" y="317.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1305.0" y="343.2">计算集群</tspan></text></g>
+<g><rect data-node="spatial_temporal_service" x="1230.0" y="405.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1305.0" y="431.2">时空基准服务</tspan></text></g>
+<rect data-node="secure_message_bus_node" x="24" y="726.0" width="1446" height="58" rx="7" fill="#2F3E46" stroke="#2F3E46" stroke-width="2"/>
+<text x="747.0" y="762.0" text-anchor="middle" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#ffffff">安全消息总线</text>
+</svg>

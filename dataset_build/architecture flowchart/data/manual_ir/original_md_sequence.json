@@ -1,0 +1,35 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "UML Sequence / 模块交互时序图",
+  "title": "图13 模块交互时序示意图",
+  "containers": [
+    {"id": "user", "label": "用户", "kind": "swimlane", "color": "blue"},
+    {"id": "decision_engine", "label": "智能决策引擎", "kind": "swimlane", "color": "green"},
+    {"id": "planning_layer", "label": "任务规划层", "kind": "swimlane", "color": "orange"},
+    {"id": "mcp_stack", "label": "MCP 协议栈", "kind": "swimlane", "color": "purple"},
+    {"id": "os", "label": "军用嵌入式操作系统", "kind": "swimlane", "color": "blue"}
+  ],
+  "nodes": [
+    {"id": "user_actor", "label": "用户", "kind": "component", "container": "user", "evidence": "用户是交互入口"},
+    {"id": "decision_actor", "label": "智能决策引擎", "kind": "component", "container": "decision_engine", "evidence": "智能决策引擎是决策中枢"},
+    {"id": "planning_actor", "label": "任务规划层", "kind": "component", "container": "planning_layer", "evidence": "任务规划层负责任务编排"},
+    {"id": "mcp_actor", "label": "MCP 协议栈", "kind": "component", "container": "mcp_stack", "evidence": "MCP 协议栈作为通信中间件"},
+    {"id": "os_actor", "label": "军用嵌入式操作系统", "kind": "component", "container": "os", "evidence": "军用嵌入式操作系统是底层执行环境"}
+  ],
+  "edges": [
+    {"source": "user_actor", "target": "decision_actor", "kind": "flow", "label": "语音触发：诊断并修复故障", "evidence": "用户通过语音指令“诊断并修复故障”发起请求"},
+    {"source": "decision_actor", "target": "planning_actor", "kind": "flow", "label": "启动任务规划", "evidence": "智能决策引擎接收后向任务规划层下发任务规划指令"},
+    {"source": "planning_actor", "target": "mcp_actor", "kind": "flow", "label": "提取系统错误日志", "evidence": "任务规划层通过 MCP 协议栈向操作系统请求错误日志"},
+    {"source": "mcp_actor", "target": "os_actor", "kind": "flow", "label": "读取日志", "evidence": "经“读取日志 -> 返回日志数据”的闭环完成数据采集"},
+    {"source": "os_actor", "target": "mcp_actor", "kind": "feedback", "label": "返回日志数据", "evidence": "返回日志数据"},
+    {"source": "planning_actor", "target": "mcp_actor", "kind": "flow", "label": "根因诊断", "evidence": "根因诊断阶段：基于日志数据"},
+    {"source": "mcp_actor", "target": "os_actor", "kind": "flow", "label": "分析内存状态", "evidence": "MCP 协议栈调用操作系统接口分析内存状态"},
+    {"source": "os_actor", "target": "mcp_actor", "kind": "feedback", "label": "判定为内存泄漏故障", "evidence": "系统判定故障类型为内存泄漏，并返回诊断结果"},
+    {"source": "planning_actor", "target": "mcp_actor", "kind": "flow", "label": "生成并分发修复脚本", "evidence": "任务规划层生成针对性修复脚本，经 MCP 协议栈分发"},
+    {"source": "mcp_actor", "target": "os_actor", "kind": "flow", "label": "执行修复脚本", "evidence": "分发至操作系统执行修复操作"},
+    {"source": "planning_actor", "target": "mcp_actor", "kind": "flow", "label": "状态验证", "evidence": "状态验证阶段"},
+    {"source": "mcp_actor", "target": "os_actor", "kind": "flow", "label": "检查系统运行状态", "evidence": "MCP 协议栈检查系统运行状态"},
+    {"source": "os_actor", "target": "mcp_actor", "kind": "feedback", "label": "修复成功", "evidence": "确认修复成功后逐级返回状态信息"},
+    {"source": "mcp_actor", "target": "user_actor", "kind": "feedback", "label": "OS 异常自动修复完成", "evidence": "最终智能决策引擎向用户反馈“OS 异常自动修复完成”"}
+  ]
+}

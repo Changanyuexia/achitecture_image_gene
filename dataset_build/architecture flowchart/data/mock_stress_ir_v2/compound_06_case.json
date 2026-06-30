@@ -1,0 +1,385 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock Compound 6",
+  "containers": [
+    {
+      "id": "g6_a",
+      "label": "规划系统",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "g6_b",
+      "label": "推演系统",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "g6_c",
+      "label": "评估系统",
+      "kind": "swimlane",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "g6_0_0",
+      "label": "G1-1",
+      "kind": "process",
+      "container": "g6_a"
+    },
+    {
+      "id": "g6_0_1",
+      "label": "G1-2",
+      "kind": "process",
+      "container": "g6_a"
+    },
+    {
+      "id": "g6_0_2",
+      "label": "G1-3",
+      "kind": "process",
+      "container": "g6_a"
+    },
+    {
+      "id": "g6_0_3",
+      "label": "G1-4",
+      "kind": "process",
+      "container": "g6_a"
+    },
+    {
+      "id": "g6_0_4",
+      "label": "G1-5",
+      "kind": "process",
+      "container": "g6_a"
+    },
+    {
+      "id": "g6_0_5",
+      "label": "G1-6",
+      "kind": "process",
+      "container": "g6_a"
+    },
+    {
+      "id": "g6_1_0",
+      "label": "G2-1",
+      "kind": "process",
+      "container": "g6_b"
+    },
+    {
+      "id": "g6_1_1",
+      "label": "G2-2",
+      "kind": "process",
+      "container": "g6_b"
+    },
+    {
+      "id": "g6_1_2",
+      "label": "G2-3",
+      "kind": "process",
+      "container": "g6_b"
+    },
+    {
+      "id": "g6_1_3",
+      "label": "G2-4",
+      "kind": "control",
+      "container": "g6_b"
+    },
+    {
+      "id": "g6_1_4",
+      "label": "G2-5",
+      "kind": "control",
+      "container": "g6_b"
+    },
+    {
+      "id": "g6_1_5",
+      "label": "G2-6",
+      "kind": "process",
+      "container": "g6_b"
+    },
+    {
+      "id": "g6_2_0",
+      "label": "G3-1",
+      "kind": "process",
+      "container": "g6_c"
+    },
+    {
+      "id": "g6_2_1",
+      "label": "G3-2",
+      "kind": "process",
+      "container": "g6_c"
+    },
+    {
+      "id": "g6_2_2",
+      "label": "G3-3",
+      "kind": "process",
+      "container": "g6_c"
+    },
+    {
+      "id": "g6_2_3",
+      "label": "G3-4",
+      "kind": "process",
+      "container": "g6_c"
+    },
+    {
+      "id": "g6_2_4",
+      "label": "G3-5",
+      "kind": "process",
+      "container": "g6_c"
+    },
+    {
+      "id": "g6_2_5",
+      "label": "G3-6",
+      "kind": "process",
+      "container": "g6_c"
+    }
+  ],
+  "edges": [
+    {
+      "source": "g6_0_0",
+      "target": "g6_0_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_0_1",
+      "target": "g6_0_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_0_3",
+      "target": "g6_0_2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "g6_0_4",
+      "target": "g6_0_2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "g6_0_2",
+      "target": "g6_0_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_1_0",
+      "target": "g6_1_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_1_1",
+      "target": "g6_1_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_1_3",
+      "target": "g6_1_2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "g6_1_4",
+      "target": "g6_1_2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "g6_1_2",
+      "target": "g6_1_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_2_0",
+      "target": "g6_2_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_2_1",
+      "target": "g6_2_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_2_3",
+      "target": "g6_2_2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "g6_2_4",
+      "target": "g6_2_2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "g6_2_2",
+      "target": "g6_2_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g6_0_1",
+      "target": "g6_1_0",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "g6_1_5",
+      "target": "g6_2_0",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "g6_2_5",
+      "target": "g6_0_2",
+      "kind": "feedback",
+      "label": ""
+    },
+    {
+      "source": "g6_1_2",
+      "target": "g6_1_1",
+      "kind": "loop",
+      "label": ""
+    }
+  ],
+  "layout_profile": "compound_swimlane",
+  "layout": {
+    "groups": [
+      {
+        "id": "grp_6_a",
+        "label": "局部闭环",
+        "container": "g6_b",
+        "box": [
+          38,
+          220,
+          360,
+          170
+        ],
+        "nodes": [
+          "g6_1_2",
+          "g6_1_3",
+          "g6_1_4"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      }
+    ],
+    "nodes": {
+      "g6_0_0": [
+        45,
+        86,
+        100,
+        38
+      ],
+      "g6_0_1": [
+        175,
+        86,
+        100,
+        38
+      ],
+      "g6_0_2": [
+        150,
+        250,
+        130,
+        42
+      ],
+      "g6_0_3": [
+        70,
+        320,
+        100,
+        38
+      ],
+      "g6_0_4": [
+        230,
+        320,
+        120,
+        38
+      ],
+      "g6_0_5": [
+        170,
+        430,
+        120,
+        38
+      ],
+      "g6_1_0": [
+        45,
+        86,
+        100,
+        38
+      ],
+      "g6_1_1": [
+        175,
+        86,
+        100,
+        38
+      ],
+      "g6_1_2": [
+        150,
+        250,
+        130,
+        42
+      ],
+      "g6_1_3": [
+        70,
+        320,
+        100,
+        38
+      ],
+      "g6_1_4": [
+        230,
+        320,
+        120,
+        38
+      ],
+      "g6_1_5": [
+        170,
+        430,
+        120,
+        38
+      ],
+      "g6_2_0": [
+        45,
+        86,
+        100,
+        38
+      ],
+      "g6_2_1": [
+        175,
+        86,
+        100,
+        38
+      ],
+      "g6_2_2": [
+        150,
+        250,
+        130,
+        42
+      ],
+      "g6_2_3": [
+        70,
+        320,
+        100,
+        38
+      ],
+      "g6_2_4": [
+        230,
+        320,
+        120,
+        38
+      ],
+      "g6_2_5": [
+        170,
+        430,
+        120,
+        38
+      ]
+    }
+  }
+}

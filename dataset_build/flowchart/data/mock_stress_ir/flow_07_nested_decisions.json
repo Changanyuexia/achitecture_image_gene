@@ -1,0 +1,115 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统功能逻辑流程图",
+  "title": "Mock flow_07_nested_decisions",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "auth",
+      "label": "权限是否通过",
+      "kind": "decision",
+      "evidence": "权限是否通过"
+    },
+    {
+      "id": "type",
+      "label": "任务类型判断",
+      "kind": "decision",
+      "evidence": "任务类型判断"
+    },
+    {
+      "id": "manual",
+      "label": "人工复核",
+      "kind": "process",
+      "evidence": "人工复核"
+    },
+    {
+      "id": "auto",
+      "label": "自动处理",
+      "kind": "process",
+      "evidence": "自动处理"
+    },
+    {
+      "id": "reject",
+      "label": "拒绝并记录",
+      "kind": "output",
+      "evidence": "拒绝并记录"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "auth",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "auth",
+      "target": "type",
+      "kind": "branch",
+      "label": "通过",
+      "evidence": "通过"
+    },
+    {
+      "id": "e3",
+      "source": "auth",
+      "target": "reject",
+      "kind": "branch",
+      "label": "拒绝",
+      "evidence": "拒绝"
+    },
+    {
+      "id": "e4",
+      "source": "type",
+      "target": "manual",
+      "kind": "branch",
+      "label": "复杂",
+      "evidence": "复杂"
+    },
+    {
+      "id": "e5",
+      "source": "type",
+      "target": "auto",
+      "kind": "branch",
+      "label": "简单",
+      "evidence": "简单"
+    },
+    {
+      "id": "e6",
+      "source": "manual",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e6"
+    },
+    {
+      "id": "e7",
+      "source": "auto",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e7"
+    },
+    {
+      "id": "e8",
+      "source": "reject",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e8"
+    }
+  ]
+}

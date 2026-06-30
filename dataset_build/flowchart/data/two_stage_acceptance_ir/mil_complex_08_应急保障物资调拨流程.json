@@ -1,0 +1,532 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "复杂案例 08：应急保障物资调拨流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start_demand",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从应急保障需求上报开始。需求单位提交物资类别、数量、紧急程度、使用地点和最晚到达时间。",
+      "data_objects": [
+        "物资类别",
+        "数量",
+        "紧急程度",
+        "使用地点",
+        "最晚到达时间"
+      ],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_gen_scheme",
+      "kind": "process",
+      "label": "接收需求并生成调拨方案",
+      "evidence": "保障指挥组件接收需求后，查询物资库存数据库和运输资源数据库，生成可选调拨方案。",
+      "data_objects": [
+        "物资库存数据库",
+        "运输资源数据库"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "d_urgent_check",
+      "kind": "decision",
+      "label": "判断是否紧急需求",
+      "evidence": "系统判断需求是否属于紧急需求。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_normal_approval",
+      "kind": "process",
+      "label": "常规审批",
+      "evidence": "常规审批由保障部门审核需求合理性和库存占用。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_fast_approval",
+      "kind": "process",
+      "label": "快速审批",
+      "evidence": "快速审批由值班领导确认紧急等级和调拨权限。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "d_approval_result",
+      "kind": "decision",
+      "label": "审批结果判断",
+      "evidence": "任一审批未通过时，系统退回需求并说明原因；审批通过后，进入调拨方案选择。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_return_demand",
+      "kind": "output",
+      "label": "退回需求并说明原因",
+      "evidence": "任一审批未通过时，系统退回需求并说明原因",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "d_warehouse_check",
+      "kind": "decision",
+      "label": "判断单一仓库是否满足需求",
+      "evidence": "系统判断单一仓库是否满足需求。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_single_warehouse_plan",
+      "kind": "process",
+      "label": "生成单仓出库计划",
+      "evidence": "若单一仓库满足，则生成单仓出库计划",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_multi_warehouse_plan",
+      "kind": "process",
+      "label": "生成多仓调拨计划及出库任务",
+      "evidence": "若单一仓库不满足，则拆分为多仓调拨计划，并为每个仓库生成出库任务。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_warehouse_confirm",
+      "kind": "process",
+      "label": "仓库执行出库确认",
+      "evidence": "各仓库执行出库确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "d_outbound_complete",
+      "kind": "decision",
+      "label": "判断是否全部出库完成",
+      "evidence": "系统判断是否全部出库完成。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "d_timeout_check",
+      "kind": "decision",
+      "label": "检查是否超过时限",
+      "evidence": "若存在仓库未完成出库，则检查是否超过时限。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_wait_outbound",
+      "kind": "process",
+      "label": "继续等待出库",
+      "evidence": "未超过时限时继续等待",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_upgrade_exception",
+      "kind": "process",
+      "label": "升级调拨异常并重新选择方案",
+      "evidence": "超过时限时升级调拨异常并重新选择调拨方案。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_transport_dispatch",
+      "kind": "process",
+      "label": "分配运输资源并跟踪状态",
+      "evidence": "出库完成后，运输调度组件分配运输资源并跟踪运输状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "d_transport_status",
+      "kind": "decision",
+      "label": "判断运输是否正常",
+      "evidence": "系统判断运输是否正常。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_backup_transport",
+      "kind": "process",
+      "label": "启动备用运输方案",
+      "evidence": "若运输异常，则启动备用运输方案",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_track_arrival",
+      "kind": "process",
+      "label": "跟踪到达状态",
+      "evidence": "若运输正常，则继续跟踪到达状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_receive_inspect",
+      "kind": "process",
+      "label": "接收物资并验收",
+      "evidence": "需求单位接收物资后进行验收。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "d_inspect_result",
+      "kind": "decision",
+      "label": "判断验收是否通过",
+      "evidence": "若验收不通过，则生成差异单并返回保障指挥组件复核；若验收通过，则完成入账确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_diff_return",
+      "kind": "process",
+      "label": "生成差异单并返回复核",
+      "evidence": "若验收不通过，则生成差异单并返回保障指挥组件复核",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_account_confirm",
+      "kind": "process",
+      "label": "完成入账确认",
+      "evidence": "若验收通过，则完成入账确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_write_db_report",
+      "kind": "output",
+      "label": "写入数据库并输出报告",
+      "evidence": "系统将需求单、调拨方案、出库记录、运输记录和验收结果写入应急保障数据库，输出应急物资调拨完成报告。",
+      "data_objects": [
+        "应急保障数据库",
+        "需求单",
+        "调拨方案",
+        "出库记录",
+        "运输记录",
+        "验收结果"
+      ],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start_demand",
+      "target": "n_gen_scheme",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "保障指挥组件接收需求后，查询物资库存数据库和运输资源数据库，生成可选调拨方案。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_gen_scheme",
+      "target": "d_urgent_check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "生成可选调拨方案。系统判断需求是否属于紧急需求。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "d_urgent_check",
+      "target": "n_normal_approval",
+      "kind": "branch",
+      "label": "非紧急需求",
+      "evidence": "若不是紧急需求，则进入常规审批",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "d_urgent_check",
+      "target": "n_fast_approval",
+      "kind": "branch",
+      "label": "紧急需求",
+      "evidence": "若属于紧急需求，则进入快速审批",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_normal_approval",
+      "target": "d_approval_result",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "任一审批未通过时，系统退回需求并说明原因；审批通过后，进入调拨方案选择。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e6",
+      "source": "n_fast_approval",
+      "target": "d_approval_result",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "快速审批由值班领导确认紧急等级和调拨权限。任一审批未通过时，系统退回需求并说明原因；审批通过后，进入调拨方案选择。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e7",
+      "source": "d_approval_result",
+      "target": "n_return_demand",
+      "kind": "branch",
+      "label": "未通过",
+      "evidence": "任一审批未通过时，系统退回需求并说明原因",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e8",
+      "source": "d_approval_result",
+      "target": "d_warehouse_check",
+      "kind": "branch",
+      "label": "通过",
+      "evidence": "审批通过后，进入调拨方案选择。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "d_warehouse_check",
+      "target": "n_single_warehouse_plan",
+      "kind": "branch",
+      "label": "满足",
+      "evidence": "若单一仓库满足，则生成单仓出库计划",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e10",
+      "source": "d_warehouse_check",
+      "target": "n_multi_warehouse_plan",
+      "kind": "branch",
+      "label": "不满足",
+      "evidence": "若单一仓库不满足，则拆分为多仓调拨计划，并为每个仓库生成出库任务。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e11",
+      "source": "n_single_warehouse_plan",
+      "target": "n_warehouse_confirm",
+      "kind": "merge",
+      "label": "",
+      "evidence": "各仓库执行出库确认。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e12",
+      "source": "n_multi_warehouse_plan",
+      "target": "n_warehouse_confirm",
+      "kind": "merge",
+      "label": "",
+      "evidence": "各仓库执行出库确认。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e13",
+      "source": "n_warehouse_confirm",
+      "target": "d_outbound_complete",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "各仓库执行出库确认。系统判断是否全部出库完成。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e14",
+      "source": "d_outbound_complete",
+      "target": "d_timeout_check",
+      "kind": "branch",
+      "label": "未完成",
+      "evidence": "若存在仓库未完成出库，则检查是否超过时限。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e15",
+      "source": "d_outbound_complete",
+      "target": "n_transport_dispatch",
+      "kind": "branch",
+      "label": "已完成",
+      "evidence": "出库完成后，运输调度组件分配运输资源并跟踪运输状态。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e16",
+      "source": "d_timeout_check",
+      "target": "n_wait_outbound",
+      "kind": "branch",
+      "label": "未超时",
+      "evidence": "未超过时限时继续等待",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e17",
+      "source": "d_timeout_check",
+      "target": "n_upgrade_exception",
+      "kind": "branch",
+      "label": "超时",
+      "evidence": "超过时限时升级调拨异常并重新选择调拨方案。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e18",
+      "source": "n_wait_outbound",
+      "target": "d_outbound_complete",
+      "kind": "feedback",
+      "label": "继续等待",
+      "evidence": "未超过时限时继续等待",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e19",
+      "source": "n_upgrade_exception",
+      "target": "d_warehouse_check",
+      "kind": "feedback",
+      "label": "重新选择方案",
+      "evidence": "超过时限时升级调拨异常并重新选择调拨方案。",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e20",
+      "source": "n_transport_dispatch",
+      "target": "d_transport_status",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "跟踪运输状态。系统判断运输是否正常。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e21",
+      "source": "d_transport_status",
+      "target": "n_backup_transport",
+      "kind": "branch",
+      "label": "异常",
+      "evidence": "若运输异常，则启动备用运输方案",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e22",
+      "source": "d_transport_status",
+      "target": "n_track_arrival",
+      "kind": "branch",
+      "label": "正常",
+      "evidence": "若运输正常，则继续跟踪到达状态。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e23",
+      "source": "n_backup_transport",
+      "target": "n_track_arrival",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若运输异常，则启动备用运输方案；若运输正常，则继续跟踪到达状态。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e24",
+      "source": "n_track_arrival",
+      "target": "n_receive_inspect",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "需求单位接收物资后进行验收。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e25",
+      "source": "n_receive_inspect",
+      "target": "d_inspect_result",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "需求单位接收物资后进行验收。若验收不通过，则生成差异单并返回保障指挥组件复核；若验收通过，则完成入账确认。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e26",
+      "source": "d_inspect_result",
+      "target": "n_diff_return",
+      "kind": "branch",
+      "label": "不通过",
+      "evidence": "若验收不通过，则生成差异单并返回保障指挥组件复核",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e27",
+      "source": "d_inspect_result",
+      "target": "n_account_confirm",
+      "kind": "branch",
+      "label": "通过",
+      "evidence": "若验收通过，则完成入账确认。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e28",
+      "source": "n_diff_return",
+      "target": "n_gen_scheme",
+      "kind": "feedback",
+      "label": "返回复核",
+      "evidence": "若验收不通过，则生成差异单并返回保障指挥组件复核",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e29",
+      "source": "n_account_confirm",
+      "target": "n_write_db_report",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统将需求单、调拨方案、出库记录、运输记录和验收结果写入应急保障数据库，输出应急物资调拨完成报告。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e30",
+      "source": "n_write_db_report",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "输出应急物资调拨完成报告。流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e31",
+      "source": "n_return_demand",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "退回终止",
+      "evidence": "任一审批未通过时，系统退回需求并说明原因",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

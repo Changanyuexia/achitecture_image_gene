@@ -1,0 +1,151 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "多智能体任务规划编排与协同架构图",
+  "containers": [
+    {
+      "id": "message_bus",
+      "label": "消息总线",
+      "kind": "bus",
+      "color": "blue"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app_access_layer",
+      "label": "应用接入层",
+      "kind": "component",
+      "evidence": "核心数据流自应用接入层接收任务"
+    },
+    {
+      "id": "orchestration_engine",
+      "label": "编排引擎",
+      "kind": "component",
+      "evidence": "经编排引擎分解至各智能体执行"
+    },
+    {
+      "id": "planning_agent",
+      "label": "规划智能体",
+      "kind": "agent",
+      "evidence": "展示了五类Agent角色的静态定义...规划—对抗—修正"
+    },
+    {
+      "id": "red_agent",
+      "label": "红方智能体",
+      "kind": "agent",
+      "evidence": "引入红蓝对抗智能体对方案进行攻防推演"
+    },
+    {
+      "id": "blue_agent",
+      "label": "蓝方智能体",
+      "kind": "agent",
+      "evidence": "引入红蓝对抗智能体对方案进行攻防推演"
+    },
+    {
+      "id": "consensus_module",
+      "label": "共识收敛模块",
+      "kind": "component",
+      "evidence": "最终经共识收敛模块输出融合方案"
+    },
+    {
+      "id": "message_bus_node",
+      "label": "消息总线",
+      "kind": "bus",
+      "container": "message_bus",
+      "evidence": "通过消息总线完成智能体间协同信息的实时传递"
+    }
+  ],
+  "edges": [
+    {
+      "source": "app_access_layer",
+      "target": "orchestration_engine",
+      "kind": "data",
+      "label": "接收任务",
+      "evidence": ""
+    },
+    {
+      "source": "orchestration_engine",
+      "target": "planning_agent",
+      "kind": "data",
+      "label": "分解任务",
+      "evidence": ""
+    },
+    {
+      "source": "orchestration_engine",
+      "target": "red_agent",
+      "kind": "data",
+      "label": "分解任务",
+      "evidence": ""
+    },
+    {
+      "source": "orchestration_engine",
+      "target": "blue_agent",
+      "kind": "data",
+      "label": "分解任务",
+      "evidence": ""
+    },
+    {
+      "source": "planning_agent",
+      "target": "message_bus_node",
+      "kind": "communication",
+      "label": "协同信息",
+      "evidence": ""
+    },
+    {
+      "source": "red_agent",
+      "target": "message_bus_node",
+      "kind": "communication",
+      "label": "协同信息",
+      "evidence": ""
+    },
+    {
+      "source": "blue_agent",
+      "target": "message_bus_node",
+      "kind": "communication",
+      "label": "协同信息",
+      "evidence": ""
+    },
+    {
+      "source": "message_bus_node",
+      "target": "planning_agent",
+      "kind": "communication",
+      "label": "协同信息",
+      "evidence": ""
+    },
+    {
+      "source": "message_bus_node",
+      "target": "red_agent",
+      "kind": "communication",
+      "label": "协同信息",
+      "evidence": ""
+    },
+    {
+      "source": "message_bus_node",
+      "target": "blue_agent",
+      "kind": "communication",
+      "label": "协同信息",
+      "evidence": ""
+    },
+    {
+      "source": "planning_agent",
+      "target": "consensus_module",
+      "kind": "data",
+      "label": "输出方案",
+      "evidence": ""
+    },
+    {
+      "source": "red_agent",
+      "target": "consensus_module",
+      "kind": "data",
+      "label": "输出方案",
+      "evidence": ""
+    },
+    {
+      "source": "blue_agent",
+      "target": "consensus_module",
+      "kind": "data",
+      "label": "输出方案",
+      "evidence": ""
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="565" viewBox="0 0 820 565">
+<defs>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-blue-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#168038"/></marker>
+<marker id="arrow-green-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#168038"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#E08100"/></marker>
+<marker id="arrow-orange-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#E08100"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#B000B5"/></marker>
+<marker id="arrow-purple-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#B000B5"/></marker>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0B7285"/></marker>
+<marker id="arrow-cyan-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#0B7285"/></marker>
+<marker id="arrow-black" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#111111"/></marker>
+<marker id="arrow-black-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#111111"/></marker>
+<marker id="arrow-black-sequence" markerWidth="5.6" markerHeight="5.6" refX="5.0" refY="1.8" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,3.6 L5.0,1.8 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="565" fill="#ffffff"/>
+<text x="410.0" y="24" text-anchor="middle" font-size="20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">多智能体任务规划编排与协同架构图</text>
+<rect data-node="message_bus_node" x="24" y="473.0" width="772" height="58" rx="7" fill="#2F3E46" stroke="#2F3E46" stroke-width="2"/>
+<text x="410.0" y="509.0" text-anchor="middle" font-size="15" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#ffffff">消息总线</text>
+</svg>

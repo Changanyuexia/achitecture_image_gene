@@ -1,0 +1,389 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock Swimlane 5",
+  "containers": [
+    {
+      "id": "s5_l0",
+      "label": "泳道1模块",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "s5_l1",
+      "label": "泳道2模块",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "s5_l2",
+      "label": "泳道3模块",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "s5_l3",
+      "label": "泳道4模块",
+      "kind": "swimlane",
+      "color": "purple"
+    },
+    {
+      "id": "s5_l4",
+      "label": "泳道5模块",
+      "kind": "swimlane",
+      "color": "blue"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s5_0_0",
+      "label": "L1-1",
+      "kind": "process",
+      "container": "s5_l0"
+    },
+    {
+      "id": "s5_0_1",
+      "label": "L1-2",
+      "kind": "process",
+      "container": "s5_l0"
+    },
+    {
+      "id": "s5_0_2",
+      "label": "L1-3",
+      "kind": "process",
+      "container": "s5_l0"
+    },
+    {
+      "id": "s5_0_3",
+      "label": "L1-4",
+      "kind": "process",
+      "container": "s5_l0"
+    },
+    {
+      "id": "s5_0_4",
+      "label": "L1-5",
+      "kind": "process",
+      "container": "s5_l0"
+    },
+    {
+      "id": "s5_1_0",
+      "label": "L2-1",
+      "kind": "process",
+      "container": "s5_l1"
+    },
+    {
+      "id": "s5_1_1",
+      "label": "L2-2",
+      "kind": "data_store",
+      "container": "s5_l1"
+    },
+    {
+      "id": "s5_1_2",
+      "label": "L2-3",
+      "kind": "process",
+      "container": "s5_l1"
+    },
+    {
+      "id": "s5_1_3",
+      "label": "L2-4",
+      "kind": "process",
+      "container": "s5_l1"
+    },
+    {
+      "id": "s5_1_4",
+      "label": "L2-5",
+      "kind": "control",
+      "container": "s5_l1"
+    },
+    {
+      "id": "s5_1_5",
+      "label": "L2-6",
+      "kind": "control",
+      "container": "s5_l1"
+    },
+    {
+      "id": "s5_2_0",
+      "label": "L3-1",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_2_1",
+      "label": "L3-2",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_2_2",
+      "label": "L3-3",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_2_3",
+      "label": "L3-4",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_2_4",
+      "label": "L3-5",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_2_5",
+      "label": "L3-6",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_2_6",
+      "label": "L3-7",
+      "kind": "process",
+      "container": "s5_l2"
+    },
+    {
+      "id": "s5_3_0",
+      "label": "L4-1",
+      "kind": "process",
+      "container": "s5_l3"
+    },
+    {
+      "id": "s5_3_1",
+      "label": "L4-2",
+      "kind": "process",
+      "container": "s5_l3"
+    },
+    {
+      "id": "s5_3_2",
+      "label": "L4-3",
+      "kind": "process",
+      "container": "s5_l3"
+    },
+    {
+      "id": "s5_3_3",
+      "label": "L4-4",
+      "kind": "process",
+      "container": "s5_l3"
+    },
+    {
+      "id": "s5_4_0",
+      "label": "L5-1",
+      "kind": "process",
+      "container": "s5_l4"
+    },
+    {
+      "id": "s5_4_1",
+      "label": "L5-2",
+      "kind": "data_store",
+      "container": "s5_l4"
+    },
+    {
+      "id": "s5_4_2",
+      "label": "L5-3",
+      "kind": "process",
+      "container": "s5_l4"
+    },
+    {
+      "id": "s5_4_3",
+      "label": "L5-4",
+      "kind": "process",
+      "container": "s5_l4"
+    },
+    {
+      "id": "s5_4_4",
+      "label": "L5-5",
+      "kind": "output",
+      "container": "s5_l4"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s5_0_0",
+      "target": "s5_0_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_0_1",
+      "target": "s5_0_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_0_2",
+      "target": "s5_0_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_0_3",
+      "target": "s5_0_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_0_3",
+      "target": "s5_0_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s5_1_0",
+      "target": "s5_1_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_1_1",
+      "target": "s5_1_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_1_2",
+      "target": "s5_1_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_1_3",
+      "target": "s5_1_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_1_4",
+      "target": "s5_1_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_1_3",
+      "target": "s5_1_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s5_2_0",
+      "target": "s5_2_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_2_1",
+      "target": "s5_2_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_2_2",
+      "target": "s5_2_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_2_3",
+      "target": "s5_2_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_2_4",
+      "target": "s5_2_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_2_5",
+      "target": "s5_2_6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_2_3",
+      "target": "s5_2_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s5_3_0",
+      "target": "s5_3_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_3_1",
+      "target": "s5_3_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_3_2",
+      "target": "s5_3_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_4_0",
+      "target": "s5_4_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_4_1",
+      "target": "s5_4_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_4_2",
+      "target": "s5_4_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_4_3",
+      "target": "s5_4_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s5_4_3",
+      "target": "s5_4_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s5_0_1",
+      "target": "s5_1_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s5_1_1",
+      "target": "s5_2_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s5_2_1",
+      "target": "s5_3_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s5_3_1",
+      "target": "s5_4_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s5_4_3",
+      "target": "s5_0_0",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

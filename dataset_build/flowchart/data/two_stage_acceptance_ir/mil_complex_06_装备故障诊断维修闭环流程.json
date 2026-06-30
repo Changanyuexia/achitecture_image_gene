@@ -1,0 +1,449 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "装备故障诊断维修闭环流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n1",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从装备异常上报开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n2",
+      "kind": "process",
+      "label": "填写异常信息并上传记录",
+      "evidence": "操作人员在装备保障系统中填写异常现象、发生时间、装备编号和现场状态，并上传状态截图或检测记录。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n3",
+      "kind": "process",
+      "label": "系统接收故障单并读取数据",
+      "evidence": "系统接收故障单后，从装备档案数据库读取装备型号、维护历史和备件配置，同时调用健康监测组件获取最近一次状态采样数据。",
+      "data_objects": [
+        "装备档案数据库",
+        "健康监测组件"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n4",
+      "kind": "decision",
+      "label": "判断故障信息是否完整",
+      "evidence": "系统判断故障信息是否完整。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n5",
+      "kind": "process",
+      "label": "退回补充说明",
+      "evidence": "若信息不完整，则退回操作人员补充说明；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n6",
+      "kind": "process",
+      "label": "自动诊断",
+      "evidence": "若信息完整，则进入自动诊断。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n7",
+      "kind": "decision",
+      "label": "判断是否能够自动定位故障",
+      "evidence": "系统判断是否能够自动定位故障。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n8",
+      "kind": "process",
+      "label": "生成维修建议",
+      "evidence": "若能够定位，则生成维修建议；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n9",
+      "kind": "process",
+      "label": "人工诊断",
+      "evidence": "若不能定位，则转交技术专家进行人工诊断。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n10",
+      "kind": "decision",
+      "label": "判断是否需要备件",
+      "evidence": "维修建议或人工诊断结论形成后，系统判断是否需要备件。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n11",
+      "kind": "process",
+      "label": "直接派发维修工单",
+      "evidence": "若不需要备件，则直接派发维修工单；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n12",
+      "kind": "process",
+      "label": "查询备件库存",
+      "evidence": "若需要备件，则查询备件库存。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n13",
+      "kind": "decision",
+      "label": "判断库存是否满足",
+      "evidence": "库存满足时锁定备件并派发维修工单；库存不足时生成备件调拨申请，并等待调拨结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n14",
+      "kind": "process",
+      "label": "锁定备件并派发工单",
+      "evidence": "库存满足时锁定备件并派发维修工单；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n15",
+      "kind": "process",
+      "label": "生成调拨申请并等待",
+      "evidence": "库存不足时生成备件调拨申请，并等待调拨结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n16",
+      "kind": "process",
+      "label": "实施维修",
+      "evidence": "维修人员接收工单后实施维修。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n17",
+      "kind": "process",
+      "label": "复测",
+      "evidence": "维修完成后进行复测。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n18",
+      "kind": "decision",
+      "label": "判断复测是否通过",
+      "evidence": "系统判断复测是否通过。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n19",
+      "kind": "process",
+      "label": "返回诊断环节",
+      "evidence": "若复测未通过，则将故障单返回诊断环节，重新分析故障原因；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n20",
+      "kind": "process",
+      "label": "关闭维修工单",
+      "evidence": "若复测通过，则关闭维修工单。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n21",
+      "kind": "output",
+      "label": "写入数据库并输出报告",
+      "evidence": "系统将维修过程、备件消耗、复测结果和关闭时间写入装备维修数据库，并输出装备恢复报告。",
+      "data_objects": [
+        "装备维修数据库"
+      ],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n22",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从装备异常上报开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "操作人员在装备保障系统中填写异常现象、发生时间、装备编号和现场状态，并上传状态截图或检测记录。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n4",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统接收故障单后，从装备档案数据库读取装备型号、维护历史和备件配置，同时调用健康监测组件获取最近一次状态采样数据。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e4",
+      "source": "n4",
+      "target": "n5",
+      "kind": "branch",
+      "label": "信息不完整",
+      "evidence": "若信息不完整，则退回操作人员补充说明；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n5",
+      "target": "n2",
+      "kind": "feedback",
+      "label": "退回补充",
+      "evidence": "若信息不完整，则退回操作人员补充说明；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e6",
+      "source": "n4",
+      "target": "n6",
+      "kind": "branch",
+      "label": "信息完整",
+      "evidence": "若信息完整，则进入自动诊断。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e7",
+      "source": "n6",
+      "target": "n7",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "自动诊断组件根据故障现象、历史维修记录和状态采样结果生成初步故障类型。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "n7",
+      "target": "n8",
+      "kind": "branch",
+      "label": "能够定位",
+      "evidence": "若能够定位，则生成维修建议；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "n7",
+      "target": "n9",
+      "kind": "branch",
+      "label": "不能定位",
+      "evidence": "若不能定位，则转交技术专家进行人工诊断。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e10",
+      "source": "n8",
+      "target": "n10",
+      "kind": "merge",
+      "label": "",
+      "evidence": "维修建议或人工诊断结论形成后，系统判断是否需要备件。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e11",
+      "source": "n9",
+      "target": "n10",
+      "kind": "merge",
+      "label": "",
+      "evidence": "维修建议或人工诊断结论形成后，系统判断是否需要备件。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e12",
+      "source": "n10",
+      "target": "n11",
+      "kind": "branch",
+      "label": "不需要备件",
+      "evidence": "若不需要备件，则直接派发维修工单；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e13",
+      "source": "n10",
+      "target": "n12",
+      "kind": "branch",
+      "label": "需要备件",
+      "evidence": "若需要备件，则查询备件库存。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e14",
+      "source": "n12",
+      "target": "n13",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若需要备件，则查询备件库存。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e15",
+      "source": "n13",
+      "target": "n14",
+      "kind": "branch",
+      "label": "库存满足",
+      "evidence": "库存满足时锁定备件并派发维修工单；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e16",
+      "source": "n13",
+      "target": "n15",
+      "kind": "branch",
+      "label": "库存不足",
+      "evidence": "库存不足时生成备件调拨申请，并等待调拨结果。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e17",
+      "source": "n11",
+      "target": "n16",
+      "kind": "merge",
+      "label": "",
+      "evidence": "维修人员接收工单后实施维修。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e18",
+      "source": "n14",
+      "target": "n16",
+      "kind": "merge",
+      "label": "",
+      "evidence": "维修人员接收工单后实施维修。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e19",
+      "source": "n15",
+      "target": "n16",
+      "kind": "merge",
+      "label": "",
+      "evidence": "维修人员接收工单后实施维修。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e20",
+      "source": "n16",
+      "target": "n17",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "维修人员接收工单后实施维修。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e21",
+      "source": "n17",
+      "target": "n18",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "维修完成后进行复测。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e22",
+      "source": "n18",
+      "target": "n19",
+      "kind": "branch",
+      "label": "复测未通过",
+      "evidence": "若复测未通过，则将故障单返回诊断环节，重新分析故障原因；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e23",
+      "source": "n19",
+      "target": "n6",
+      "kind": "feedback",
+      "label": "返回诊断环节",
+      "evidence": "若复测未通过，则将故障单返回诊断环节，重新分析故障原因；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e24",
+      "source": "n18",
+      "target": "n20",
+      "kind": "branch",
+      "label": "复测通过",
+      "evidence": "若复测通过，则关闭维修工单。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e25",
+      "source": "n20",
+      "target": "n21",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若复测通过，则关闭维修工单。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e26",
+      "source": "n21",
+      "target": "n22",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统将维修过程、备件消耗、复测结果和关闭时间写入装备维修数据库，并输出装备恢复报告。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

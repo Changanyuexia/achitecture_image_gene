@@ -21,7 +21,9 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from openrouter_client import chat_completion, extract_text_content  # noqa: E402
 from typed_graph_validation import summarize_checks, validate_without_ground_truth  # noqa: E402
-from render_typed_graph_with_graphviz import typed_ir_to_dot  # noqa: E402
+from flowchart_normalizer import normalize_typed_graph_ir  # noqa: E402
+from graphviz_renderer_registry import typed_ir_to_dot  # noqa: E402
+from graphviz_svg_postprocessor import postprocess_flowchart_svg_file, validate_flowchart_svg_geometry  # noqa: E402
 
 
 def main() -> None:
@@ -72,18 +74,27 @@ def main() -> None:
         current_prompt = build_repair_prompt(markdown_text, args.diagram_type, current_ir, report)
 
     assert current_ir is not None
+    current_ir = normalize_typed_graph_ir(current_ir)
+    final_checks = validate_without_ground_truth(current_ir, markdown_text)
+    final_report = summarize_checks(final_checks)
+    final_report["round"] = final_report.get("round") or args.max_rounds
+    final_report["checks"] = final_checks
     final_dir = run_dir / "final"
     final_dir.mkdir(parents=True, exist_ok=True)
+    output_base = safe_filename(args.run_name or current_ir.get("title") or args.markdown_path.stem)
     (final_dir / "typed_graph_ir.json").write_text(json.dumps(current_ir, ensure_ascii=False, indent=2), encoding="utf-8")
     (final_dir / "validation.json").write_text(json.dumps(final_report, ensure_ascii=False, indent=2), encoding="utf-8")
     dot_text = typed_ir_to_dot(current_ir)
-    (final_dir / "diagram.dot").write_text(dot_text, encoding="utf-8")
-    render_graphviz(final_dir / "diagram.dot", final_dir / "diagram.svg", final_dir / "diagram.png")
+    dot_path = final_dir / f"{output_base}.dot"
+    svg_path = final_dir / f"{output_base}.svg"
+    png_path = final_dir / f"{output_base}.png"
+    dot_path.write_text(dot_text, encoding="utf-8")
+    render_graphviz(dot_path, svg_path, png_path)
     summary = {
         "run_dir": str(run_dir),
         "final_ir": str(final_dir / "typed_graph_ir.json"),
         "final_validation": str(final_dir / "validation.json"),
-        "png": str(final_dir / "diagram.png"),
+        "png": str(png_path),
         "rounds": final_report.get("round"),
         "passed": final_report.get("passed"),
         "error_count": final_report.get("error_count"),
@@ -124,7 +135,7 @@ schema:
       "source": "node_id",
       "target": "node_id",
       "kind": "control_flow|branch|merge|data_flow|feedback",
-      "label": "边标签/条件，可为空",
+      "label": "边标签/条件，可为空；最多4个中文字符",
       "evidence": "MD 原文证据句"
     }}
   ],
@@ -139,6 +150,7 @@ schema:
 - 如果 MD 描述“融合、汇总、合并、统一、归一化、标准化、最终进入同一步骤”等结构，抽取 merge edges。
 - 如果 MD 描述“判断、检测、校验、冲突、条件、是否、若/如果/当”等结构，可抽取 decision 节点。
 - 如果 MD 描述“数据库、入库、存储、缓存、文件、表、索引”等对象，不要强行把动作节点变成 data_store；优先抽 process，并增加 data_objects 和 visual_hint。
+- edge.label 只允许短关系词或条件词，最多4个中文字符，例如“通过”“不通过”“合格”“不合格”“复测”“补充”。不要把完整句子或长短语放进边标签，避免渲染时压线。
 - 每个 node/edge 必须有 evidence，且 evidence 必须是 MD 原文里的句子。
 
 输入 MD:
@@ -197,7 +209,23 @@ def render_graphviz(dot_path: Path, svg_path: Path, png_path: Path) -> None:
     if not dot_bin:
         raise RuntimeError("Graphviz dot is not installed")
     subprocess.run([dot_bin, "-Tsvg", str(dot_path), "-o", str(svg_path)], check=True)
-    subprocess.run([dot_bin, "-Tpng", str(dot_path), "-o", str(png_path)], check=True)
+    postprocess_flowchart_svg_file(svg_path)
+    geometry_errors = validate_flowchart_svg_geometry(svg_path.read_text(encoding="utf-8", errors="ignore"))
+    if geometry_errors:
+        (svg_path.parent / "geometry_validation.json").write_text(
+            json.dumps({"passed": False, "errors": geometry_errors}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        raise RuntimeError(f"flowchart geometry validation failed: {len(geometry_errors)} edge/node intersections")
+    (svg_path.parent / "geometry_validation.json").write_text(
+        json.dumps({"passed": True, "errors": []}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    rsvg = shutil.which("rsvg-convert") or ("/opt/homebrew/bin/rsvg-convert" if Path("/opt/homebrew/bin/rsvg-convert").exists() else "")
+    if rsvg:
+        subprocess.run([rsvg, str(svg_path), "-o", str(png_path)], check=True)
+    else:
+        raise RuntimeError("rsvg-convert is required to render PNG from postprocessed SVG")
 
 
 def load_env_file(path: Path) -> None:
@@ -209,6 +237,11 @@ def load_env_file(path: Path) -> None:
             continue
         key, value = stripped.split("=", 1)
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def safe_filename(value: str) -> str:
+    safe = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in str(value or "diagram")).strip("_")
+    return safe or "diagram"
 
 
 if __name__ == "__main__":

@@ -1,0 +1,191 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "UML Sequence / 模块交互时序图",
+  "title": "Mock 模块交互时序图 04",
+  "containers": [
+    {
+      "id": "p0",
+      "label": "用户",
+      "kind": "swimlane",
+      "theme": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "智能决策引擎",
+      "kind": "swimlane",
+      "theme": "green"
+    },
+    {
+      "id": "p2",
+      "label": "任务规划层",
+      "kind": "swimlane",
+      "theme": "orange"
+    },
+    {
+      "id": "p3",
+      "label": "MCP 协议栈",
+      "kind": "swimlane",
+      "theme": "purple"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n0",
+      "label": "步骤0",
+      "kind": "process",
+      "container": "p0"
+    },
+    {
+      "id": "n1",
+      "label": "步骤1",
+      "kind": "process",
+      "container": "p1"
+    },
+    {
+      "id": "n2",
+      "label": "步骤2",
+      "kind": "process",
+      "container": "p2"
+    },
+    {
+      "id": "n3",
+      "label": "步骤3",
+      "kind": "process",
+      "container": "p3"
+    },
+    {
+      "id": "n4",
+      "label": "步骤4",
+      "kind": "process",
+      "container": "p0"
+    },
+    {
+      "id": "n5",
+      "label": "步骤5",
+      "kind": "process",
+      "container": "p1"
+    },
+    {
+      "id": "n6",
+      "label": "步骤6",
+      "kind": "process",
+      "container": "p2"
+    },
+    {
+      "id": "n7",
+      "label": "步骤7",
+      "kind": "process",
+      "container": "p3"
+    },
+    {
+      "id": "n8",
+      "label": "步骤8",
+      "kind": "process",
+      "container": "p0"
+    },
+    {
+      "id": "n9",
+      "label": "步骤9",
+      "kind": "process",
+      "container": "p1"
+    },
+    {
+      "id": "n10",
+      "label": "步骤10",
+      "kind": "process",
+      "container": "p2"
+    },
+    {
+      "id": "n11",
+      "label": "步骤11",
+      "kind": "process",
+      "container": "p3"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "n0",
+      "target": "n1",
+      "kind": "flow",
+      "label": "调用消息0"
+    },
+    {
+      "id": "e1",
+      "source": "n1",
+      "target": "n2",
+      "kind": "flow",
+      "label": "调用消息1"
+    },
+    {
+      "id": "e2",
+      "source": "n2",
+      "target": "n3",
+      "kind": "flow",
+      "label": "调用消息2"
+    },
+    {
+      "id": "e3",
+      "source": "n3",
+      "target": "n0",
+      "kind": "flow",
+      "label": "调用消息3"
+    },
+    {
+      "id": "e4",
+      "source": "n0",
+      "target": "n3",
+      "kind": "feedback",
+      "label": "返回消息4"
+    },
+    {
+      "id": "e5",
+      "source": "n1",
+      "target": "n2",
+      "kind": "flow",
+      "label": "调用消息5"
+    },
+    {
+      "id": "e6",
+      "source": "n2",
+      "target": "n3",
+      "kind": "flow",
+      "label": "调用消息6"
+    },
+    {
+      "id": "e7",
+      "source": "n3",
+      "target": "n0",
+      "kind": "flow",
+      "label": "调用消息7"
+    },
+    {
+      "id": "e8",
+      "source": "n0",
+      "target": "n1",
+      "kind": "flow",
+      "label": "调用消息8"
+    },
+    {
+      "id": "e9",
+      "source": "n1",
+      "target": "n0",
+      "kind": "feedback",
+      "label": "返回消息9"
+    },
+    {
+      "id": "e10",
+      "source": "n2",
+      "target": "n3",
+      "kind": "flow",
+      "label": "调用消息10"
+    },
+    {
+      "id": "e11",
+      "source": "n3",
+      "target": "n0",
+      "kind": "flow",
+      "label": "调用消息11"
+    }
+  ]
+}

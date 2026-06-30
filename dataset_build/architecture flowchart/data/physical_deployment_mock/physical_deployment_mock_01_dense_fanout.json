@@ -1,0 +1,42 @@
+{
+  "schema_version": "physical_deployment_ir/v1",
+  "diagram_type": "物理部署架构图",
+  "title": "Mock 01 密集数据扇出部署图",
+  "zones": [
+    {"id": "access", "label": "接入区", "color": "blue", "order": 1, "placement": "top"},
+    {"id": "app", "label": "应用区", "color": "green", "order": 2, "placement": "top"},
+    {"id": "service", "label": "服务区", "color": "orange", "order": 3, "placement": "top"},
+    {"id": "data", "label": "数据区", "color": "purple", "order": 4, "placement": "top"},
+    {"id": "ops", "label": "运维与部署模式", "color": "gray", "order": 5, "placement": "bottom"}
+  ],
+  "nodes": [
+    {"id": "lb", "label": "负载均衡", "kind": "network", "zone": "access"},
+    {"id": "gateway", "label": "API 网关", "kind": "network", "zone": "access"},
+    {"id": "portal", "label": "业务门户", "kind": "client", "zone": "app"},
+    {"id": "mobile", "label": "移动服务端", "kind": "server", "zone": "app"},
+    {"id": "core", "label": "核心服务集群", "kind": "server", "zone": "service"},
+    {"id": "mq", "label": "消息队列", "kind": "bus", "zone": "service"},
+    {"id": "cache", "label": "缓存服务", "kind": "server", "zone": "service"},
+    {"id": "rel_db", "label": "关系数据库", "kind": "database", "zone": "data"},
+    {"id": "doc_db", "label": "文档数据库", "kind": "database", "zone": "data"},
+    {"id": "ts_db", "label": "时序数据库", "kind": "database", "zone": "data"},
+    {"id": "file_store", "label": "文件存储", "kind": "storage", "zone": "data"},
+    {"id": "monitor", "label": "监控告警", "kind": "ops", "zone": "ops"},
+    {"id": "cluster", "label": "集群部署", "kind": "ops", "zone": "ops"}
+  ],
+  "edges": [
+    {"source": "lb", "target": "gateway", "kind": "network", "label": ""},
+    {"source": "gateway", "target": "portal", "kind": "network", "label": ""},
+    {"source": "gateway", "target": "mobile", "kind": "network", "label": ""},
+    {"source": "portal", "target": "core", "kind": "service", "label": ""},
+    {"source": "mobile", "target": "core", "kind": "service", "label": ""},
+    {"source": "core", "target": "mq", "kind": "async", "label": ""},
+    {"source": "core", "target": "cache", "kind": "data", "label": ""},
+    {"source": "core", "target": "rel_db", "kind": "data", "label": ""},
+    {"source": "core", "target": "doc_db", "kind": "data", "label": ""},
+    {"source": "core", "target": "ts_db", "kind": "data", "label": ""},
+    {"source": "core", "target": "file_store", "kind": "data", "label": ""},
+    {"source": "monitor", "target": "core", "kind": "management", "label": ""},
+    {"source": "cluster", "target": "lb", "kind": "management", "label": ""}
+  ]
+}

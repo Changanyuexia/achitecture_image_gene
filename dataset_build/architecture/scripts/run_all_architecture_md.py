@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -23,6 +25,8 @@ def main() -> None:
     parser.add_argument("--model", default="qwen/qwen3.6-27b")
     parser.add_argument("--env-file", type=Path, default=REPO_ROOT / ".env.openrouter")
     parser.add_argument("--clean", action="store_true", help="Remove the output directory before running.")
+    parser.add_argument("--per-case-timeout", type=int, default=240, help="Seconds before one markdown case is marked as timed out.")
+    parser.add_argument("--resume", action="store_true", help="Skip cases that already have validation.json.")
     args = parser.parse_args()
 
     markdown_paths = sorted(
@@ -41,6 +45,26 @@ def main() -> None:
     for markdown_path in markdown_paths:
         stem = markdown_path.stem
         diagram_type = infer_diagram_type(stem)
+        run_dir = args.out_dir / stem
+        validation_path = run_dir / "validation.json"
+        if args.resume and validation_path.exists():
+            validation = read_json(validation_path)
+            summary.append(
+                {
+                    "name": stem,
+                    "source_md": str(markdown_path),
+                    "diagram_type": diagram_type,
+                    "run_dir": str(run_dir),
+                    "passed": bool(validation.get("passed")) if validation else False,
+                    "page": read_drawio_page_size(run_dir / f"{stem}.xml"),
+                    "png": str(run_dir / f"{stem}.png") if (run_dir / f"{stem}.png").exists() else "",
+                    "stderr": "",
+                    "returncode": 0,
+                    "timed_out": False,
+                    "skipped_existing": True,
+                }
+            )
+            continue
         command = [
             sys.executable,
             str(PROJECT_DIR / "scripts" / "run_architecture_pipeline.py"),
@@ -56,9 +80,24 @@ def main() -> None:
             "--run-name",
             stem,
         ]
-        result = subprocess.run(command, cwd=str(REPO_ROOT), text=True, capture_output=True)
-        run_dir = args.out_dir / stem
-        validation_path = run_dir / "validation.json"
+        timed_out = False
+        try:
+            result = run_command_with_timeout(command, args.per_case_timeout)
+        except subprocess.TimeoutExpired as exc:
+            timed_out = True
+            run_dir.mkdir(parents=True, exist_ok=True)
+            stdout = exc.stdout or ""
+            stderr = exc.stderr or ""
+            if isinstance(stdout, bytes):
+                stdout = stdout.decode("utf-8", errors="replace")
+            if isinstance(stderr, bytes):
+                stderr = stderr.decode("utf-8", errors="replace")
+            (run_dir / "batch_error_stdout.txt").write_text(stdout, encoding="utf-8")
+            (run_dir / "batch_error_stderr.txt").write_text(
+                f"TIMEOUT after {args.per_case_timeout}s\n{stderr}",
+                encoding="utf-8",
+            )
+            result = subprocess.CompletedProcess(command, 124, stdout, stderr)
         validation = read_json(validation_path)
         summary.append(
             {
@@ -71,6 +110,7 @@ def main() -> None:
                 "png": str(run_dir / f"{stem}.png") if (run_dir / f"{stem}.png").exists() else "",
                 "stderr": result.stderr.strip(),
                 "returncode": result.returncode,
+                "timed_out": timed_out,
             }
         )
         if result.returncode != 0:
@@ -115,6 +155,34 @@ def read_drawio_page_size(path: Path) -> dict[str, int]:
         "width": int(float(graph_model.get("pageWidth", "0") or 0)),
         "height": int(float(graph_model.get("pageHeight", "0") or 0)),
     }
+
+
+def run_command_with_timeout(command: list[str], timeout: int) -> subprocess.CompletedProcess[str]:
+    process = subprocess.Popen(
+        command,
+        cwd=str(REPO_ROOT),
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+    )
+    try:
+        stdout, stderr = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            stdout, stderr = process.communicate(timeout=8)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            stdout, stderr = process.communicate()
+        raise subprocess.TimeoutExpired(command, timeout, output=stdout, stderr=stderr) from exc
+    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
 
 
 if __name__ == "__main__":

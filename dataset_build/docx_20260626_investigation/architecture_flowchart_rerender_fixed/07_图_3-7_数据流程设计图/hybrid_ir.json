@@ -1,0 +1,285 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "图 3-7 数据流程设计图",
+  "containers": [
+    {
+      "id": "data_collection",
+      "label": "数据采集",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "data_transmission",
+      "label": "数据传输",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "data_storage",
+      "label": "数据存储",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "data_processing",
+      "label": "数据处理",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "data_consumption",
+      "label": "数据消费",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "kafka_bus",
+      "label": "Kafka",
+      "kind": "bus",
+      "color": "green"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "model_registration_api",
+      "label": "模型注册接口",
+      "kind": "external",
+      "container": "data_collection",
+      "evidence": "采集入口（模型注册接口 / 运行代理 Sidecar / 实验日志采集器）"
+    },
+    {
+      "id": "runtime_sidecar",
+      "label": "运行代理 Sidecar",
+      "kind": "component",
+      "container": "data_collection",
+      "evidence": "采集入口（模型注册接口 / 运行代理 Sidecar / 实验日志采集器）"
+    },
+    {
+      "id": "experiment_log_collector",
+      "label": "实验日志采集器",
+      "kind": "component",
+      "container": "data_collection",
+      "evidence": "采集入口（模型注册接口 / 运行代理 Sidecar / 实验日志采集器）"
+    },
+    {
+      "id": "kafka_bus_node",
+      "label": "Kafka",
+      "kind": "bus",
+      "container": "kafka_bus",
+      "evidence": "传输协议（RESTful / Kafka / gRPC）"
+    },
+    {
+      "id": "format_validation_gateway",
+      "label": "格式校验网关",
+      "kind": "process",
+      "container": "data_processing",
+      "evidence": "ETL/ELT 处理节点（格式校验网关 / Spark 清洗引擎 / 指标计算引擎）"
+    },
+    {
+      "id": "spark_cleaning_engine",
+      "label": "Spark 清洗引擎",
+      "kind": "process",
+      "container": "data_processing",
+      "evidence": "ETL/ELT 处理节点（格式校验网关 / Spark 清洗引擎 / 指标计算引擎）"
+    },
+    {
+      "id": "metric_calculation_engine",
+      "label": "指标计算引擎",
+      "kind": "process",
+      "container": "data_processing",
+      "evidence": "ETL/ELT 处理节点（格式校验网关 / Spark 清洗引擎 / 指标计算引擎）"
+    },
+    {
+      "id": "dead_letter_queue",
+      "label": "死信队列",
+      "kind": "data_store",
+      "container": "data_processing",
+      "evidence": "异常回滚路径（校验失败 → 死信队列 → 人工处置台）"
+    },
+    {
+      "id": "manual_disposal_console",
+      "label": "人工处置台",
+      "kind": "output",
+      "container": "data_processing",
+      "evidence": "异常回滚路径（校验失败 → 死信队列 → 人工处置台）"
+    },
+    {
+      "id": "postgresql_db",
+      "label": "PostgreSQL",
+      "kind": "data_store",
+      "container": "data_storage",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "id": "milvus_db",
+      "label": "Milvus",
+      "kind": "data_store",
+      "container": "data_storage",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "id": "tdengine_db",
+      "label": "TDengine",
+      "kind": "data_store",
+      "container": "data_storage",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "id": "minio_storage",
+      "label": "MinIO",
+      "kind": "data_store",
+      "container": "data_storage",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "id": "model_instantiation_engine",
+      "label": "模型实例化引擎",
+      "kind": "process",
+      "container": "data_consumption",
+      "evidence": "数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）"
+    },
+    {
+      "id": "realtime_monitor_dashboard",
+      "label": "实时监控看板",
+      "kind": "output",
+      "container": "data_consumption",
+      "evidence": "数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）"
+    },
+    {
+      "id": "evaluation_report_renderer",
+      "label": "评估报告渲染器",
+      "kind": "output",
+      "container": "data_consumption",
+      "evidence": "数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）"
+    }
+  ],
+  "edges": [
+    {
+      "source": "model_registration_api",
+      "target": "kafka_bus_node",
+      "kind": "cross_container",
+      "label": "采集入口",
+      "evidence": "展示数据从采集入口（模型注册接口 / 运行代理 Sidecar / 实验日志采集器）经 ETL/ELT 处理节点"
+    },
+    {
+      "source": "runtime_sidecar",
+      "target": "kafka_bus_node",
+      "kind": "cross_container",
+      "label": "采集入口",
+      "evidence": "展示数据从采集入口（模型注册接口 / 运行代理 Sidecar / 实验日志采集器）经 ETL/ELT 处理节点"
+    },
+    {
+      "source": "experiment_log_collector",
+      "target": "kafka_bus_node",
+      "kind": "cross_container",
+      "label": "采集入口",
+      "evidence": "展示数据从采集入口（模型注册接口 / 运行代理 Sidecar / 实验日志采集器）经 ETL/ELT 处理节点"
+    },
+    {
+      "source": "kafka_bus_node",
+      "target": "format_validation_gateway",
+      "kind": "cross_container",
+      "label": "传输",
+      "evidence": "经 ETL/ELT 处理节点（格式校验网关 / Spark 清洗引擎 / 指标计算引擎）"
+    },
+    {
+      "source": "format_validation_gateway",
+      "target": "spark_cleaning_engine",
+      "kind": "flow",
+      "label": "ETL/ELT处理",
+      "evidence": "ETL/ELT 处理节点（格式校验网关 / Spark 清洗引擎 / 指标计算引擎）"
+    },
+    {
+      "source": "spark_cleaning_engine",
+      "target": "metric_calculation_engine",
+      "kind": "flow",
+      "label": "ETL/ELT处理",
+      "evidence": "ETL/ELT 处理节点（格式校验网关 / Spark 清洗引擎 / 指标计算引擎）"
+    },
+    {
+      "source": "format_validation_gateway",
+      "target": "dead_letter_queue",
+      "kind": "control",
+      "label": "校验失败",
+      "evidence": "异常回滚路径（校验失败 → 死信队列 → 人工处置台）"
+    },
+    {
+      "source": "dead_letter_queue",
+      "target": "manual_disposal_console",
+      "kind": "flow",
+      "label": "人工处置",
+      "evidence": "异常回滚路径（校验失败 → 死信队列 → 人工处置台）"
+    },
+    {
+      "source": "metric_calculation_engine",
+      "target": "postgresql_db",
+      "kind": "cross_container",
+      "label": "存入",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "source": "metric_calculation_engine",
+      "target": "milvus_db",
+      "kind": "cross_container",
+      "label": "存入",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "source": "metric_calculation_engine",
+      "target": "tdengine_db",
+      "kind": "cross_container",
+      "label": "存入",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "source": "metric_calculation_engine",
+      "target": "minio_storage",
+      "kind": "cross_container",
+      "label": "存入",
+      "evidence": "存入数据存储节点（PostgreSQL / Milvus / TDengine / MinIO）"
+    },
+    {
+      "source": "postgresql_db",
+      "target": "model_instantiation_engine",
+      "kind": "cross_container",
+      "label": "消费",
+      "evidence": "最终由数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）完成数据价值的全链路释放"
+    },
+    {
+      "source": "milvus_db",
+      "target": "model_instantiation_engine",
+      "kind": "cross_container",
+      "label": "消费",
+      "evidence": "最终由数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）完成数据价值的全链路释放"
+    },
+    {
+      "source": "tdengine_db",
+      "target": "model_instantiation_engine",
+      "kind": "cross_container",
+      "label": "消费",
+      "evidence": "最终由数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）完成数据价值的全链路释放"
+    },
+    {
+      "source": "minio_storage",
+      "target": "model_instantiation_engine",
+      "kind": "cross_container",
+      "label": "消费",
+      "evidence": "最终由数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）完成数据价值的全链路释放"
+    },
+    {
+      "source": "model_instantiation_engine",
+      "target": "realtime_monitor_dashboard",
+      "kind": "flow",
+      "label": "输出",
+      "evidence": "数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）"
+    },
+    {
+      "source": "model_instantiation_engine",
+      "target": "evaluation_report_renderer",
+      "kind": "flow",
+      "label": "输出",
+      "evidence": "数据消费出口（模型实例化引擎 / 实时监控看板 / 评估报告渲染器）"
+    }
+  ]
+}

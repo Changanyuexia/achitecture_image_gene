@@ -1,0 +1,312 @@
+{
+  "validation_notes": "警告项涉及 n_end、e_start 和 e_end 的 evidence 字段未在 MD 中逐字出现。由于流程图规范需要显式的开始/结束节点及控制流边，而 MD 文本仅描述算法业务步骤，未显式提及“开始”、“结束”或流程起止连线，故保留当前描述性 evidence 作为结构占位，不作强行修改。",
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "拦截率分析模型流程图",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "算法设计与工程实现首先给出与绪论技术路线一致的算法模型总体流程",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_init",
+      "kind": "process",
+      "label": "初始化阶段",
+      "evidence": "（1）初始化阶段负责创建和配置各种统计变量和计算参数，加载公式配置。",
+      "data_objects": [
+        "统计变量",
+        "计算参数",
+        "公式配置"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_data_acq",
+      "kind": "process",
+      "label": "数据获取与清洗校验",
+      "evidence": "（2）数据获取阶段从博弈推演系统获取最终毁伤概率、命中概率、条件毁伤概率三项输入指标，执行数据清洗与范围校验。",
+      "data_objects": [
+        "最终毁伤概率",
+        "命中概率",
+        "条件毁伤概率"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_denom",
+      "kind": "decision",
+      "label": "判断公式分母是否为零",
+      "evidence": "（3）突防概率反推阶段先判断公式分母是否为零。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_proc_denom_zero",
+      "kind": "process",
+      "label": "标记异常并置突防概率为1",
+      "evidence": "若分母为零，则标记异常并置突防概率为 1；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_proc_denom_nonzero",
+      "kind": "process",
+      "label": "基于概率乘法原理反推计算突防概率",
+      "evidence": "若分母不为零，则基于概率乘法原理，通过反推公式计算突防概率。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_bounds",
+      "kind": "decision",
+      "label": "判断结果是否越界",
+      "evidence": "（4）突防概率反推后继续判断结果是否越界。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_proc_bounds_out",
+      "kind": "process",
+      "label": "截断至有效范围并标记异常",
+      "evidence": "若结果越界，则截断至有效范围并标记异常；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_proc_bounds_valid",
+      "kind": "process",
+      "label": "得到有效突防概率",
+      "evidence": "若未越界，则得到有效突防概率。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_calc_intercept",
+      "kind": "process",
+      "label": "计算单链路拦截率",
+      "evidence": "随后根据突防概率计算拦截率，严格遵循“拦截概率 = 1 - 突防概率”的数学关系计算单链路拦截率。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_multilink",
+      "kind": "decision",
+      "label": "判断是否存在多链路",
+      "evidence": "（5）若存在多链路，则对多链路拦截率进行均值聚合；若不存在多链路，则直接得到拦截概率。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_proc_agg",
+      "kind": "process",
+      "label": "多链路拦截率均值聚合",
+      "evidence": "若存在多链路，则对多链路拦截率进行均值聚合；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_proc_single",
+      "kind": "process",
+      "label": "直接得到拦截概率",
+      "evidence": "若不存在多链路，则直接得到拦截概率。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_output",
+      "kind": "output",
+      "label": "输出拦截概率及多维评估结果",
+      "evidence": "最终输出拦截概率结果，并形成多维拦截效能评估结果。",
+      "data_objects": [
+        "拦截概率结果",
+        "多维拦截效能评估结果"
+      ],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程执行完毕",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start",
+      "source": "n_start",
+      "target": "n_init",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程起始连接",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e1",
+      "source": "n_init",
+      "target": "n_data_acq",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "拦截率算法的流程采用模块化设计思想，将复杂的计算过程分解为多个相对独立的处理阶段。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_data_acq",
+      "target": "n_dec_denom",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "（2）数据获取阶段从博弈推演系统获取最终毁伤概率、命中概率、条件毁伤概率三项输入指标，执行数据清洗与范围校验。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_dec_denom",
+      "target": "n_proc_denom_zero",
+      "kind": "branch",
+      "label": "分母为零",
+      "evidence": "若分母为零，则标记异常并置突防概率为 1；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "n_dec_denom",
+      "target": "n_proc_denom_nonzero",
+      "kind": "branch",
+      "label": "分母不为零",
+      "evidence": "若分母不为零，则基于概率乘法原理，通过反推公式计算突防概率。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_proc_denom_zero",
+      "target": "n_dec_bounds",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "（4）突防概率反推后继续判断结果是否越界。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e6",
+      "source": "n_proc_denom_nonzero",
+      "target": "n_dec_bounds",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "（4）突防概率反推后继续判断结果是否越界。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e7",
+      "source": "n_dec_bounds",
+      "target": "n_proc_bounds_out",
+      "kind": "branch",
+      "label": "结果越界",
+      "evidence": "若结果越界，则截断至有效范围并标记异常；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e8",
+      "source": "n_dec_bounds",
+      "target": "n_proc_bounds_valid",
+      "kind": "branch",
+      "label": "未越界",
+      "evidence": "若未越界，则得到有效突防概率。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "n_proc_bounds_out",
+      "target": "n_calc_intercept",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "随后根据突防概率计算拦截率，严格遵循“拦截概率 = 1 - 突防概率”的数学关系计算单链路拦截率。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e10",
+      "source": "n_proc_bounds_valid",
+      "target": "n_calc_intercept",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "随后根据突防概率计算拦截率，严格遵循“拦截概率 = 1 - 突防概率”的数学关系计算单链路拦截率。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e11",
+      "source": "n_calc_intercept",
+      "target": "n_dec_multilink",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "（5）若存在多链路，则对多链路拦截率进行均值聚合；若不存在多链路，则直接得到拦截概率。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e12",
+      "source": "n_dec_multilink",
+      "target": "n_proc_agg",
+      "kind": "branch",
+      "label": "存在多链路",
+      "evidence": "若存在多链路，则对多链路拦截率进行均值聚合；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e13",
+      "source": "n_dec_multilink",
+      "target": "n_proc_single",
+      "kind": "branch",
+      "label": "不存在多链路",
+      "evidence": "若不存在多链路，则直接得到拦截概率。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e14",
+      "source": "n_proc_agg",
+      "target": "n_output",
+      "kind": "merge",
+      "label": "",
+      "evidence": "最终输出拦截概率结果，并形成多维拦截效能评估结果。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e15",
+      "source": "n_proc_single",
+      "target": "n_output",
+      "kind": "merge",
+      "label": "",
+      "evidence": "最终输出拦截概率结果，并形成多维拦截效能评估结果。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e_end",
+      "source": "n_output",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程终止连接",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

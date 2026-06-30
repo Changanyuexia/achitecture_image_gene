@@ -1,0 +1,159 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "训练计划审批流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从训练计划编制开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_fill_plan",
+      "kind": "process",
+      "label": "填写训练计划要素",
+      "evidence": "训练参谋根据年度训练大纲填写训练课目、训练时间、参训对象、场地需求和保障需求。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_elements",
+      "kind": "decision",
+      "label": "检查计划要素是否齐全",
+      "evidence": "训练计划提交后，系统检查计划要素是否齐全。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_audit",
+      "kind": "process",
+      "label": "机关审核训练计划",
+      "evidence": "机关审核训练时间、场地冲突和保障条件。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_audit_decision",
+      "kind": "decision",
+      "label": "审核是否通过",
+      "evidence": "若审核不通过，则返回修改意见并结束本轮审批；若审核通过，则生成批准的训练计划。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_save_notify",
+      "kind": "process",
+      "label": "写入训练计划库并输出通知",
+      "evidence": "系统将批准结果写入训练计划库，并向相关单位输出训练计划通知。",
+      "data_objects": [
+        "训练计划库",
+        "训练计划通知"
+      ],
+      "visual_hint": "database",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_end_audit_fail",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若审核不通过，则返回修改意见并结束本轮审批；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    },
+    {
+      "id": "n_end_flow",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_fill_plan",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从训练计划编制开始。训练参谋根据年度训练大纲填写训练课目、训练时间、参训对象、场地需求和保障需求。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_fill_plan",
+      "target": "n_check_elements",
+      "kind": "control_flow",
+      "label": "提交计划",
+      "evidence": "训练计划提交后，系统检查计划要素是否齐全。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_check_elements",
+      "target": "n_fill_plan",
+      "kind": "feedback",
+      "label": "要素不齐全",
+      "evidence": "若要素不齐全，则退回训练参谋补充计划内容；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e4",
+      "source": "n_check_elements",
+      "target": "n_audit",
+      "kind": "branch",
+      "label": "要素齐全",
+      "evidence": "若要素齐全，则进入机关审核。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_audit",
+      "target": "n_audit_decision",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "机关审核训练时间、场地冲突和保障条件。若审核不通过，则返回修改意见并结束本轮审批；若审核通过，则生成批准的训练计划。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e6",
+      "source": "n_audit_decision",
+      "target": "n_end_audit_fail",
+      "kind": "branch",
+      "label": "审核不通过",
+      "evidence": "若审核不通过，则返回修改意见并结束本轮审批；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e7",
+      "source": "n_audit_decision",
+      "target": "n_save_notify",
+      "kind": "branch",
+      "label": "审核通过",
+      "evidence": "若审核通过，则生成批准的训练计划。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e8",
+      "source": "n_save_notify",
+      "target": "n_end_flow",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统将批准结果写入训练计划库，并向相关单位输出训练计划通知。流程结束。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

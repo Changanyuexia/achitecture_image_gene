@@ -4,4 +4,13 @@ __pycache__/
 .env
 .env.*
 !.env.openrouter.example
-
+*.zip
+outputs/
+*/outputs/
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.codex/
+dataset_build/docx_20260626_investigation/*outputs*/
+dataset_build/docx_20260626_investigation/media/

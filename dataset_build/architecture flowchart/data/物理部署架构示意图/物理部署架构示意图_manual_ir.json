@@ -1,0 +1,216 @@
+{
+  "schema_version": "physical_deployment_ir/v1",
+  "diagram_type": "架构流程图 / 物理部署架构示意图",
+  "title": "图26 物理部署架构示意图",
+  "zones": [
+    {
+      "id": "external_zone",
+      "label": "外部接入区",
+      "color": "blue",
+      "order": 0
+    },
+    {
+      "id": "application_zone",
+      "label": "应用服务区",
+      "color": "green",
+      "order": 1
+    },
+    {
+      "id": "compute_zone",
+      "label": "模型计算区",
+      "color": "orange",
+      "order": 2
+    },
+    {
+      "id": "data_zone",
+      "label": "数据资源区",
+      "color": "purple",
+      "order": 3
+    },
+    {
+      "id": "ops_zone",
+      "label": "运维安全区",
+      "color": "gray",
+      "order": 4,
+      "placement": "bottom"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "user_terminal",
+      "label": "用户终端",
+      "kind": "client",
+      "zone": "external_zone"
+    },
+    {
+      "id": "gateway",
+      "label": "安全网关",
+      "kind": "network",
+      "zone": "external_zone"
+    },
+    {
+      "id": "load_balancer",
+      "label": "负载均衡",
+      "kind": "network",
+      "zone": "application_zone"
+    },
+    {
+      "id": "web_cluster",
+      "label": "Web 服务集群",
+      "kind": "server",
+      "zone": "application_zone"
+    },
+    {
+      "id": "api_cluster",
+      "label": "业务 API 集群",
+      "kind": "server",
+      "zone": "application_zone"
+    },
+    {
+      "id": "task_service",
+      "label": "任务调度服务",
+      "kind": "server",
+      "zone": "application_zone"
+    },
+    {
+      "id": "inference_cluster",
+      "label": "模型推理集群",
+      "kind": "compute",
+      "zone": "compute_zone"
+    },
+    {
+      "id": "training_cluster",
+      "label": "模型训练节点",
+      "kind": "compute",
+      "zone": "compute_zone"
+    },
+    {
+      "id": "message_bus",
+      "label": "消息总线",
+      "kind": "bus",
+      "zone": "compute_zone"
+    },
+    {
+      "id": "database",
+      "label": "业务数据库",
+      "kind": "database",
+      "zone": "data_zone"
+    },
+    {
+      "id": "object_storage",
+      "label": "对象存储",
+      "kind": "storage",
+      "zone": "data_zone"
+    },
+    {
+      "id": "model_repo",
+      "label": "模型仓库",
+      "kind": "storage",
+      "zone": "data_zone"
+    },
+    {
+      "id": "monitoring",
+      "label": "监控告警",
+      "kind": "ops",
+      "zone": "ops_zone"
+    },
+    {
+      "id": "log_audit",
+      "label": "日志审计",
+      "kind": "ops",
+      "zone": "ops_zone"
+    },
+    {
+      "id": "backup",
+      "label": "备份容灾",
+      "kind": "ops",
+      "zone": "ops_zone"
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_terminal",
+      "target": "gateway",
+      "kind": "network",
+      "label": "HTTPS"
+    },
+    {
+      "source": "gateway",
+      "target": "load_balancer",
+      "kind": "network",
+      "label": "TLS"
+    },
+    {
+      "source": "load_balancer",
+      "target": "web_cluster",
+      "kind": "network",
+      "label": ""
+    },
+    {
+      "source": "web_cluster",
+      "target": "api_cluster",
+      "kind": "service",
+      "label": "REST"
+    },
+    {
+      "source": "api_cluster",
+      "target": "task_service",
+      "kind": "service",
+      "label": ""
+    },
+    {
+      "source": "api_cluster",
+      "target": "inference_cluster",
+      "kind": "service",
+      "label": "推理调用"
+    },
+    {
+      "source": "task_service",
+      "target": "message_bus",
+      "kind": "async",
+      "label": "任务消息"
+    },
+    {
+      "source": "message_bus",
+      "target": "training_cluster",
+      "kind": "async",
+      "label": ""
+    },
+    {
+      "source": "api_cluster",
+      "target": "database",
+      "kind": "data",
+      "label": "读写"
+    },
+    {
+      "source": "inference_cluster",
+      "target": "model_repo",
+      "kind": "data",
+      "label": "模型加载"
+    },
+    {
+      "source": "training_cluster",
+      "target": "object_storage",
+      "kind": "data",
+      "label": "训练数据"
+    },
+    {
+      "source": "monitoring",
+      "target": "api_cluster",
+      "kind": "management",
+      "label": "指标采集"
+    },
+    {
+      "source": "log_audit",
+      "target": "database",
+      "kind": "management",
+      "label": "审计归档"
+    },
+    {
+      "source": "backup",
+      "target": "object_storage",
+      "kind": "management",
+      "label": "备份"
+    }
+  ]
+}

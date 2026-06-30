@@ -1,0 +1,29 @@
+{
+  "schema_version": "physical_deployment_ir/v1",
+  "diagram_type": "物理部署架构图",
+  "title": "Mock 03 清单型部署图",
+  "zones": [
+    {"id": "access", "label": "接入层", "color": "blue", "order": 1, "placement": "top"},
+    {"id": "app", "label": "应用层", "color": "green", "order": 2, "placement": "top"},
+    {"id": "service", "label": "服务层", "color": "orange", "order": 3, "placement": "top"},
+    {"id": "data", "label": "数据层", "color": "purple", "order": 4, "placement": "top"}
+  ],
+  "nodes": [
+    {"id": "web", "label": "Web 服务", "kind": "server", "zone": "access"},
+    {"id": "gateway", "label": "API 网关", "kind": "network", "zone": "access"},
+    {"id": "frontend", "label": "前端应用", "kind": "client", "zone": "app"},
+    {"id": "backend", "label": "后端应用", "kind": "server", "zone": "app"},
+    {"id": "business", "label": "业务服务", "kind": "server", "zone": "service"},
+    {"id": "mq", "label": "消息队列", "kind": "bus", "zone": "service"},
+    {"id": "db", "label": "数据库", "kind": "database", "zone": "data"},
+    {"id": "storage", "label": "文件存储", "kind": "storage", "zone": "data"}
+  ],
+  "edges": [
+    {"source": "gateway", "target": "frontend", "kind": "network", "label": ""},
+    {"source": "frontend", "target": "business", "kind": "service", "label": ""},
+    {"source": "backend", "target": "business", "kind": "service", "label": ""},
+    {"source": "business", "target": "mq", "kind": "async", "label": ""},
+    {"source": "business", "target": "db", "kind": "data", "label": ""},
+    {"source": "business", "target": "storage", "kind": "data", "label": ""}
+  ]
+}

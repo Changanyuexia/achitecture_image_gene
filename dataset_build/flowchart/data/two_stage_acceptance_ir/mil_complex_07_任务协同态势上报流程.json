@@ -1,0 +1,382 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "任务协同态势上报流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从任务态势采集开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_submit",
+      "kind": "process",
+      "label": "各任务分队提交态势数据",
+      "evidence": "各任务分队分别提交位置状态、任务进展、保障需求和异常情况。",
+      "data_objects": [
+        "位置状态",
+        "任务进展",
+        "保障需求",
+        "异常情况"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_collect_db",
+      "kind": "process",
+      "label": "态势采集组件接收并写入数据库",
+      "evidence": "态势采集组件接收多路上报数据，并将原始记录写入态势原始数据库。",
+      "data_objects": [
+        "态势原始数据库"
+      ],
+      "visual_hint": "database",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_format_check",
+      "kind": "decision",
+      "label": "格式校验",
+      "evidence": "系统对上报数据进行格式校验。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_reject",
+      "kind": "output",
+      "label": "生成退回通知并重新上报",
+      "evidence": "若格式不合规，则生成退回通知，要求对应分队重新上报；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_consistency_check",
+      "kind": "process",
+      "label": "一致性校验",
+      "evidence": "一致性校验组件检查时间戳、单位标识、任务编号和位置范围。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_conflict_check",
+      "kind": "decision",
+      "label": "判断是否存在冲突",
+      "evidence": "系统判断是否存在冲突。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_conflict_resolve",
+      "kind": "external",
+      "label": "值班参谋核实并处理冲突",
+      "evidence": "若存在冲突，则将冲突记录推送给值班参谋核实；值班参谋确认后，系统根据确认结果修正或废弃冲突数据。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "external"
+    },
+    {
+      "id": "n_fusion",
+      "kind": "process",
+      "label": "态势融合生成综合摘要",
+      "evidence": "态势融合组件按任务编号进行汇聚，生成综合态势摘要。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_emergency_check",
+      "kind": "decision",
+      "label": "判断是否存在紧急异常",
+      "evidence": "系统判断是否存在紧急异常。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_alert_push",
+      "kind": "output",
+      "label": "同步推送告警至各席位",
+      "evidence": "若存在紧急异常，则同步推送告警到指挥席位、保障席位和通信席位；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_normal_dist",
+      "kind": "process",
+      "label": "常规分发",
+      "evidence": "若不存在紧急异常，则进入常规分发。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_command_review",
+      "kind": "decision",
+      "label": "指挥席位审核综合态势摘要",
+      "evidence": "指挥席位审核综合态势摘要。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_dist_notice",
+      "kind": "process",
+      "label": "分发态势通报",
+      "evidence": "若审核通过，则向相关单位分发态势通报。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_feedback",
+      "kind": "external",
+      "label": "接收单位反馈确认状态",
+      "evidence": "接收单位反馈确认状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "external"
+    },
+    {
+      "id": "n_all_confirm_check",
+      "kind": "decision",
+      "label": "判断是否全部确认",
+      "evidence": "系统判断是否全部确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_save_output",
+      "kind": "process",
+      "label": "保存记录并输出完成结果",
+      "evidence": "若全部确认，则保存分发记录和反馈记录，输出任务态势上报完成结果。",
+      "data_objects": [
+        "分发记录",
+        "反馈记录"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_submit",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从任务态势采集开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_submit",
+      "target": "n_collect_db",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "态势采集组件接收多路上报数据，并将原始记录写入态势原始数据库。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_collect_db",
+      "target": "n_format_check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统对上报数据进行格式校验。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e4",
+      "source": "n_format_check",
+      "target": "n_reject",
+      "kind": "branch",
+      "label": "格式不合规",
+      "evidence": "若格式不合规，则生成退回通知，要求对应分队重新上报；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_format_check",
+      "target": "n_consistency_check",
+      "kind": "branch",
+      "label": "格式合规",
+      "evidence": "若格式合规，则进入一致性校验。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e6",
+      "source": "n_consistency_check",
+      "target": "n_conflict_check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统判断是否存在冲突。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e7",
+      "source": "n_conflict_check",
+      "target": "n_conflict_resolve",
+      "kind": "branch",
+      "label": "存在冲突",
+      "evidence": "若存在冲突，则将冲突记录推送给值班参谋核实；值班参谋确认后，系统根据确认结果修正或废弃冲突数据。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e8",
+      "source": "n_conflict_check",
+      "target": "n_fusion",
+      "kind": "branch",
+      "label": "无冲突",
+      "evidence": "校验通过的数据进入态势融合环节。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "n_conflict_resolve",
+      "target": "n_fusion",
+      "kind": "merge",
+      "label": "冲突处理完成",
+      "evidence": "值班参谋确认后，系统根据确认结果修正或废弃冲突数据。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e10",
+      "source": "n_fusion",
+      "target": "n_emergency_check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统判断是否存在紧急异常。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e11",
+      "source": "n_emergency_check",
+      "target": "n_alert_push",
+      "kind": "branch",
+      "label": "存在紧急异常",
+      "evidence": "若存在紧急异常，则同步推送告警到指挥席位、保障席位和通信席位；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e12",
+      "source": "n_emergency_check",
+      "target": "n_normal_dist",
+      "kind": "branch",
+      "label": "不存在紧急异常",
+      "evidence": "若不存在紧急异常，则进入常规分发。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e13",
+      "source": "n_alert_push",
+      "target": "n_command_review",
+      "kind": "merge",
+      "label": "",
+      "evidence": "指挥席位审核综合态势摘要。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e14",
+      "source": "n_normal_dist",
+      "target": "n_command_review",
+      "kind": "merge",
+      "label": "",
+      "evidence": "指挥席位审核综合态势摘要。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e15",
+      "source": "n_command_review",
+      "target": "n_fusion",
+      "kind": "feedback",
+      "label": "审核不通过",
+      "evidence": "若审核不通过，则退回态势融合组件重新汇总；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e16",
+      "source": "n_command_review",
+      "target": "n_dist_notice",
+      "kind": "branch",
+      "label": "审核通过",
+      "evidence": "若审核通过，则向相关单位分发态势通报。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e17",
+      "source": "n_dist_notice",
+      "target": "n_feedback",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "接收单位反馈确认状态。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e18",
+      "source": "n_feedback",
+      "target": "n_all_confirm_check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统判断是否全部确认。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e19",
+      "source": "n_all_confirm_check",
+      "target": "n_feedback",
+      "kind": "feedback",
+      "label": "未全部确认",
+      "evidence": "若未全部确认，则对未确认单位发送提醒，并继续等待反馈；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e20",
+      "source": "n_all_confirm_check",
+      "target": "n_save_output",
+      "kind": "branch",
+      "label": "全部确认",
+      "evidence": "若全部确认，则保存分发记录和反馈记录，输出任务态势上报完成结果。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e21",
+      "source": "n_save_output",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e22",
+      "source": "n_reject",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "流程终止（等待重新上报）",
+      "evidence": "若格式不合规，则生成退回通知，要求对应分队重新上报；",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

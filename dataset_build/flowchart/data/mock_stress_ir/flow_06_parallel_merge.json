@@ -1,0 +1,115 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统功能逻辑流程图",
+  "title": "Mock flow_06_parallel_merge",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "split",
+      "label": "任务拆分",
+      "kind": "process",
+      "evidence": "任务拆分"
+    },
+    {
+      "id": "a",
+      "label": "文本解析",
+      "kind": "process",
+      "evidence": "文本解析"
+    },
+    {
+      "id": "b",
+      "label": "表格解析",
+      "kind": "process",
+      "evidence": "表格解析"
+    },
+    {
+      "id": "c",
+      "label": "图像识别",
+      "kind": "process",
+      "evidence": "图像识别"
+    },
+    {
+      "id": "merge",
+      "label": "多源融合",
+      "kind": "merge",
+      "evidence": "多源融合"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "split",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "split",
+      "target": "a",
+      "kind": "branch",
+      "label": "文本",
+      "evidence": "文本"
+    },
+    {
+      "id": "e3",
+      "source": "split",
+      "target": "b",
+      "kind": "branch",
+      "label": "表格",
+      "evidence": "表格"
+    },
+    {
+      "id": "e4",
+      "source": "split",
+      "target": "c",
+      "kind": "branch",
+      "label": "图像",
+      "evidence": "图像"
+    },
+    {
+      "id": "e5",
+      "source": "a",
+      "target": "merge",
+      "kind": "merge",
+      "label": "",
+      "evidence": "e5"
+    },
+    {
+      "id": "e6",
+      "source": "b",
+      "target": "merge",
+      "kind": "merge",
+      "label": "",
+      "evidence": "e6"
+    },
+    {
+      "id": "e7",
+      "source": "c",
+      "target": "merge",
+      "kind": "merge",
+      "label": "",
+      "evidence": "e7"
+    },
+    {
+      "id": "e8",
+      "source": "merge",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e8"
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+template_id: military_overall_arch_v1
+schema_version: 1
+enabled: true
+domain: military
+diagram_type: 总体架构图
+enforcement: soft
+
+compatibility_note: |
+  本模板用于架构图可视化表达（dataset_build 链路）。
+  正文撰写（Baguwen_SDK_core 链路）仍以 baguwen-prompts SOP 2.7 五层为准；
+  展示交互层在正文中可并入业务应用层。
+  reviewer_a.md 的"五层穿透 REJECT"硬约束只影响正文链路，不影响本模板的 6 层架构图视图。
+
+leakage_review:
+  status: approved
+  reviewer: dataset_build maintainer
+  reviewed_at: 2026-05-21
+  source_note: |
+    项目内 SOP 2.7（《军用软件标书正文生成智能体指令手册》第 793-808 行）
+    + reviewer_a.md 五层穿透规则
+    + dataset_build/architecture/templates/总体架构图/总体架构图_template.md
+    + military.json 软引导词池
+    + 7 份公开学术与官方资料融合（详见 source_meta）
+
+skeleton:
+  layer_flexibility:
+    baseline_layer_count: 6
+    allowed_range: [3, 12]
+    ordering_rule: |
+      下层支撑、上层调用。
+      按 基础支撑 → 资源要素 → 网络互联 → 服务供给 → 能力生成 → 展示交互 顺序穿透。
+      禁止跳层或乱序。
+    merge_rule: |
+      本系统无独立展示交互层或独立网络互联层时，对应层可合并描述或注明
+      "本系统不设独立 XXX 层"，不得强行拆分不存在的层级。
+
+  layers:
+    - name: 基础支撑层
+      aliases: [基础设施层, 基础设施环境层, 底座层]
+      focus:
+        - 计算资源（服务器、CPU/GPU 算力、虚拟化、容器平台）
+        - 存储资源（块存储、对象存储、分布式存储）
+        - 网络资源（局域网、专网、网关、路由设施）
+        - 操作系统与数据库等底座软件
+        - 安全防护与机房物理环境
+      extraction_hint: |
+        在原文中找"国产化/自主可控/底座/物理环境/服务器/操作系统/数据库/网络设备"
+        等关键词所在的段落；通常是架构描述的最底层。
+      module_categories:
+        - 计算类资源
+        - 存储类资源
+        - 网络类资源
+        - 系统软件类
+        - 安全防护类
+      module_examples:
+        - 国产化服务器
+        - 操作系统
+        - 数据库
+        - 容器平台
+        - 网络设备
+        - 安全防护设施
+
+    - name: 资源要素层
+      aliases: [数据资源层, 数据与模型层, 资源层]
+      focus:
+        - 数据资源（按业务域细分的数据类别）
+        - 模型资源（分析模型、评估模型、规划模型、智能体等）
+        - 知识资源（规则库、知识图谱、模板库）
+        - 多源异构数据融合策略
+      extraction_hint: |
+        在原文中找"数据资源/数据集/模型库/知识库/态势数据/规则库"等关键词所在的段落；
+        通常承接基础支撑层、被网络互联层调用。
+      module_categories:
+        - 数据资源类
+        - 模型资源类
+        - 知识资源类
+        - 融合策略类
+      module_examples:
+        - 态势数据
+        - 任务数据
+        - 业务模型库
+        - 智能体库
+        - 知识规则库
+        - 多源异构数据
+
+    - name: 网络互联层
+      aliases: [核心支撑层, 服务总线层, 集成互联层]
+      focus:
+        - 内部通信协议与中间件（REST/WebSocket/gRPC/消息队列）
+        - 服务治理（注册发现、负载均衡、熔断限流）
+        - 外部接口对接（外部业务系统/上下级/装备）
+        - API 网关与协议转换
+      extraction_hint: |
+        在原文中找"通信/接口/总线/网关/服务治理/注册发现/外部对接"等关键词所在的段落；
+        通常作为承上启下的中枢。
+      module_categories:
+        - 通信中间件类
+        - 服务治理类
+        - 外部接口类
+        - 网关与协议转换类
+      module_examples:
+        - 内部通信中间件
+        - 服务注册发现
+        - 智能负载均衡
+        - API 网关
+        - 外部系统接口
+        - 协议转换
+
+    - name: 服务供给层
+      aliases: [核心支撑/服务层, 业务服务层, 公共支撑层]
+      focus:
+        - 业务服务群（按业务域分组的服务封装）
+        - 公共服务（认证授权、日志、配置管理、任务调度）
+        - 服务编排与组合规则
+        - 容器化调度与微服务管理
+      extraction_hint: |
+        在原文中找"XX 服务/服务群/服务封装/服务编排/微服务/容器化"等关键词所在的段落；
+        通常按业务域归类成 3-5 个服务群。
+      module_categories:
+        - 业务服务类
+        - 公共服务类
+        - 服务编排类
+        - 容器化调度类
+      module_examples:
+        - 业务服务群
+        - 认证授权服务
+        - 日志服务
+        - 配置管理服务
+        - 任务调度服务
+        - 容器化调度
+
+    - name: 能力生成层
+      aliases: [业务应用层, 应用层]
+      focus:
+        - 面向终端用户的核心业务能力或分系统
+        - 业务闭环（从感知/任务/方案/指令的端到端能力）
+        - 与招标文件分系统一一对应的能力
+      extraction_hint: |
+        在原文中找"XX 分系统/能力/平台"等关键词所在的段落；
+        通常是架构描述的顶层业务部分，与招标文件的核心业务对应。
+      module_categories:
+        - 核心业务分系统类
+        - 业务闭环类
+        - 智能能力类
+        - 场景化能力类
+      module_examples:
+        - 核心业务分系统
+        - 业务闭环模块
+        - 智能能力模块
+        - 实战场景能力
+
+    - name: 展示交互层
+      aliases: [展示/交互层, 终端层]
+      focus:
+        - 操作终端与角色工作台
+        - 大屏门户、可视化入口
+        - 移动终端
+      extraction_hint: |
+        在原文中找"工作台/门户/大屏/可视化/终端"等关键词所在的段落。
+      module_categories:
+        - 操作终端类
+        - 可视化门户类
+        - 移动终端类
+      module_examples:
+        - 角色工作台
+        - 可视化门户
+        - 大屏看板
+        - 移动终端
+
+  principles:
+    framework_a_name: 信息化四化（主流框架，默认注入）
+    framework_a:
+      - name: 数字化
+        definition: 业务对象/过程/结果均以数字形态存储与处理
+        manifestation: 资源要素层有清晰的数据资源类别划分；业务模型有数字化建模
+      - name: 网络化
+        definition: 通过网络实现各层、各模块、内外部系统的互联互通
+        manifestation: 网络互联层独立成层，含微服务分布式部署 + 服务注册发现 + 外部接口对接
+      - name: 服务化
+        definition: 功能组件以标准化服务形式封装，可灵活组合编排
+        manifestation: 服务供给层按业务域分服务群；统一 API 网关；支持服务组合
+      - name: 智能化
+        definition: 关键业务环节具备 AI/大模型驱动的智能分析、决策、生成能力
+        manifestation: 资源要素层含 AI 模型 / 智能体；能力生成层关键分系统标注"智能"前缀
+
+    optional_frameworks:
+      framework_b_name: 标书强化四化（SOP 2.7，仅 opt-in 或文档命中时注入）
+      framework_b:
+        - name: 模块化
+          definition: 系统按功能/职责拆分为可独立演进的模块，模块边界清晰
+          manifestation: 每层内的 section 划分边界明确；模块间通过标准接口交互
+        - name: 智能化
+          definition: 同框架 A 的智能化
+          manifestation: 同上
+        - name: 实战化
+          definition: 设计紧贴实战需求，能力对标作战/训练场景
+          manifestation: 能力生成层的分系统命名与作战/训练场景对应
+        - name: 自主可控化
+          definition: 核心硬件、操作系统、数据库、中间件采用国产化产品
+          manifestation: 基础支撑层组件明确标注国产化品牌或"国产化"字样
+
+    selection_rule: |
+      默认仅注入 framework_a（信息化四化）。
+      仅当以下条件之一满足时叠加 framework_b：
+      (a) 调用方显式 principle_mode=extended
+      (b) 输入文档显式命中"模块化/实战化/自主可控"等关键词
+
+extraction_guidelines:
+  - 先在原文中识别"X 层/第 X 层/分为 N 个层次"等显式分层信号，再回溯每层内容
+  - 层数以原文为准，不强行套 6 层；范围 [3, 12] 都允许
+  - 每层内部按"section（功能分组）→ items（具体模块）"两级抽取
+  - 每层 section 数量 3-5 个为宜；同层各 section 的 items 数量尽量对齐（取众数）
+  - 同一 layer 内各 section 的 items 数量尽量对齐（取众数为基准）
+  - items 数量优先取偶数以利后续布局规整化
+  - 禁止生造模块名；某层在原文中只有概述无具体模块时 items 留空或填"（原文未列具体模块）"
+  - 四化在原文中通常体现在"设计原则/架构特征/设计理念"段落，单独抽到 design_principles，不塞入某层
+
+source_meta:
+  source_type: domain_methodology
+  source_note: |
+    融合本地 SOP 2.7（《军用软件标书正文生成智能体指令手册》） + reviewer_a.md 硬约束
+    + template.md + 7 份公开学术与官方资料
+  version: v1
+  local_sources:
+    - baguwen-prompts/.../军用软件标书正文生成智能体指令手册.md (SOP 2.7 第 793-808 行)
+    - baguwen-prompts/.../军用软件标书商务技术文件常用图片类型.md (3.1 总体架构图)
+    - Baguwen_SDK_core/.../prompts_assets/core/reviewer_a.md (五层穿透 REJECT)
+    - dataset_build/architecture/templates/总体架构图/总体架构图_template.md
+    - dataset_build/architecture/profiles/military.json
+  external_sources:
+    - 《新型军事信息基础设施体系化发展》中国电科 28 所 2021
+    - 《新一代韧性作战体系架构研究》中国电科 28 所 2025
+    - 求是网《推动军队网信体系建设跨越发展》
+    - 光明日报《构建智能化军事体系》
+    - 国防部《筑牢制胜智能化战场的数据基础》
+    - 炎黄盈动《军工行业数字化转型白皮书 2022》
+    - 《美军国防信息基础设施体系建设发展与启示》
+  related_standards_unused_in_prompt:
+    - GJB 10301-2021《军事信息系统体系结构设计要求》
+    - 军参作(2020)35 号《全军作战数据体系顶层架构》
+    - 军发(2021)49 号《军队网络信息体系顶层设计 1.0 版》

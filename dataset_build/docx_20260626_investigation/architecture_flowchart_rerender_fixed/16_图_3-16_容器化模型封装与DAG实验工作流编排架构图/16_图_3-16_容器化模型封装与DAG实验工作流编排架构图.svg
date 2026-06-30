@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="920" viewBox="0 0 1800 920">
+<defs>
+<marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-blue-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#1F6FEB"/></marker>
+<marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#168038"/></marker>
+<marker id="arrow-green-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#168038"/></marker>
+<marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#E08100"/></marker>
+<marker id="arrow-orange-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#E08100"/></marker>
+<marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#B000B5"/></marker>
+<marker id="arrow-purple-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#B000B5"/></marker>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0B7285"/></marker>
+<marker id="arrow-cyan-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#0B7285"/></marker>
+<marker id="arrow-black" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#111111"/></marker>
+<marker id="arrow-black-small" markerWidth="4.4" markerHeight="4.4" refX="3.9" refY="1.45" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,2.9 L3.9,1.45 z" fill="#111111"/></marker>
+<marker id="arrow-black-sequence" markerWidth="5.6" markerHeight="5.6" refX="5.0" refY="1.8" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,3.6 L5.0,1.8 z" fill="#111111"/></marker>
+</defs>
+<rect x="0" y="0" width="1800" height="920" fill="#ffffff"/>
+<text x="900.0" y="24" text-anchor="middle" font-size="20" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700">容器化模型封装与DAG实验工作流编排架构图</text>
+<rect x="24.0" y="36" width="316.8" height="650.0" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<rect x="24.0" y="36" width="316.8" height="42" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<text x="182.4" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#0B5CAD">多框架模型源</text>
+<rect x="382.8" y="36" width="316.8" height="650.0" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<rect x="382.8" y="36" width="316.8" height="42" rx="10" fill="#d5f5d1" stroke="#6aa84f" stroke-width="2"/>
+<text x="541.2" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#168038">容器化封装流水线</text>
+<rect x="741.6" y="36" width="316.8" height="650.0" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<rect x="741.6" y="36" width="316.8" height="42" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="900.0" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#d79b00">Harbor私有镜像仓库</text>
+<rect x="1100.4" y="36" width="316.8" height="650.0" rx="10" fill="#eed7f7" stroke="#8e44ad" stroke-width="2"/>
+<rect x="1100.4" y="36" width="316.8" height="42" rx="10" fill="#eed7f7" stroke="#8e44ad" stroke-width="2"/>
+<text x="1258.8000000000002" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#8e44ad">Argo Workflows引擎</text>
+<rect x="1459.2" y="36" width="316.8" height="650.0" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<rect x="1459.2" y="36" width="316.8" height="42" rx="10" fill="#d9e8fb" stroke="#6c8ebf" stroke-width="2"/>
+<text x="1617.6000000000001" y="63" text-anchor="middle" font-size="16" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-weight="700" fill="#0B5CAD">K8s调度器</text>
+<polyline data-edge="argo_workflows_engine|dag_parser" data-source="argo_workflows_engine" data-target="dag_parser" data-kind="flow" data-source-boundary="false" data-target-boundary="false" points="1258.8013784523514,368.0299079372978 1258.8013784523514,397.9700920627022" fill="none" stroke="#1F6FEB" stroke-width="1.5" marker-end="url(#arrow-blue-small)"/>
+<polyline data-edge="model_sources|container_packaging_pipeline" data-source="model_sources" data-target="container_packaging_pipeline" data-kind="cross_container" data-source-boundary="false" data-target-boundary="false" points="257.4,383.0 466.20000000000005,383.0" fill="none" stroke="#6F42C1" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-purple-small)"/>
+<polyline data-edge="container_packaging_pipeline|harbor_registry" data-source="container_packaging_pipeline" data-target="harbor_registry" data-kind="cross_container" data-source-boundary="false" data-target-boundary="false" points="616.2,383.0 825.0,383.0" fill="none" stroke="#6F42C1" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-purple-small)"/>
+<polyline data-edge="dag_parser|k8s_scheduler" data-source="dag_parser" data-target="k8s_scheduler" data-kind="flow" data-source-boundary="false" data-target-boundary="false" points="1333.8013784523514,405.0100920627022 1414.2,405.0100920627022 1414.2,397.0 1542.6000000000001,397.0" fill="none" stroke="#1F6FEB" stroke-width="1.5" marker-end="url(#arrow-blue-small)"/>
+<g data-node="model_sources"><rect x="107.4" y="363.0" width="150" height="40" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><ellipse cx="182.4" cy="363.0" rx="75.0" ry="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><ellipse cx="182.4" cy="403.0" rx="75.0" ry="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="182.4" y="387.2">多框架模型源</tspan></text></g>
+<g><rect data-node="container_packaging_pipeline" x="466.20000000000005" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6aa84f" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="541.2" y="387.2">容器化封装流水线</tspan></text></g>
+<g data-node="harbor_registry"><rect x="825.0" y="363.0" width="150" height="40" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><ellipse cx="900.0" cy="363.0" rx="75.0" ry="8" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><ellipse cx="900.0" cy="403.0" rx="75.0" ry="8" fill="#ffffff" stroke="#d79b00" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="900.0" y="380.24">Harbor私有镜像仓</tspan><tspan x="900.0" y="394.04">库</tspan></text></g>
+<g><rect data-node="argo_workflows_engine" x="1183.8013784523514" y="324.0299079372978" width="150" height="44" rx="8" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1258.8013784523514" y="343.26990793729783">Argo Workfl</tspan><tspan x="1258.8013784523514" y="357.06990793729784">ows引擎</tspan></text></g>
+<g><rect data-node="dag_parser" x="1183.8013784523514" y="397.9700920627022" width="150" height="44" rx="8" fill="#ffffff" stroke="#8e44ad" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1258.8013784523514" y="424.17009206270217">DAG解析器</tspan></text></g>
+<g><rect data-node="k8s_scheduler" x="1542.6000000000001" y="361.0" width="150" height="44" rx="8" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/><text text-anchor="middle" font-size="12" font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#1F2933"><tspan x="1617.6000000000001" y="387.2">K8s调度器</tspan></text></g>
+
+</svg>

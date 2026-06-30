@@ -1,0 +1,336 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "保障物资领用归还流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "start_submit",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从提交物资领用申请开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "proc_fill_info",
+      "kind": "process",
+      "label": "填写申请信息",
+      "evidence": "申请单位填写物资名称、数量、用途、使用时间和归还时间。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "dec_check_stock",
+      "kind": "decision",
+      "label": "判断库存是否满足",
+      "evidence": "物资管理系统查询库存数据库，判断库存是否满足申请数量。",
+      "data_objects": [
+        "库存数据库"
+      ],
+      "visual_hint": "database_query",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "proc_stock_low",
+      "kind": "process",
+      "label": "生成缺货提示并转入采购/调拨",
+      "evidence": "若库存不足，则生成缺货提示，并将申请转入采购或调拨建议环节；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "dec_approve",
+      "kind": "decision",
+      "label": "保障部门审核申请",
+      "evidence": "保障部门审核申请用途和数量。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "proc_approve_reject",
+      "kind": "process",
+      "label": "退回申请并说明原因",
+      "evidence": "若审批不通过，则退回申请并说明原因；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "proc_gen_outbound",
+      "kind": "process",
+      "label": "生成出库单",
+      "evidence": "若审批通过，则生成出库单。",
+      "data_objects": [
+        "出库单"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "proc_outbound",
+      "kind": "process",
+      "label": "完成物资出库并更新库存",
+      "evidence": "仓库保管员根据出库单完成物资出库，系统更新库存数据库并输出领用清单。",
+      "data_objects": [
+        "库存数据库",
+        "领用清单"
+      ],
+      "visual_hint": "update_db",
+      "semantic_type": "process"
+    },
+    {
+      "id": "proc_return_reg",
+      "kind": "process",
+      "label": "提交归还登记",
+      "evidence": "使用结束后，申请单位提交归还登记。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "dec_check_return",
+      "kind": "decision",
+      "label": "判断归还数量和状态",
+      "evidence": "系统判断归还数量和状态是否正常。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "proc_return_ok",
+      "kind": "process",
+      "label": "完成入库核销并关闭申请",
+      "evidence": "若归还正常，则完成入库核销并关闭申请；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "proc_return_bad",
+      "kind": "process",
+      "label": "生成异常登记单并交由复核",
+      "evidence": "若存在损坏或数量差异，则生成异常登记单，交由保障部门复核。",
+      "data_objects": [
+        "异常登记单"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "dec_review",
+      "kind": "decision",
+      "label": "保障部门复核",
+      "evidence": "复核通过后完成核销，复核不通过则发起责任确认流程。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "proc_review_ok",
+      "kind": "process",
+      "label": "完成核销",
+      "evidence": "复核通过后完成核销，",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "proc_review_bad",
+      "kind": "process",
+      "label": "发起责任确认流程",
+      "evidence": "复核不通过则发起责任确认流程。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "end_finish",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_submit",
+      "target": "proc_fill_info",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从提交物资领用申请开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "proc_fill_info",
+      "target": "dec_check_stock",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "申请单位填写物资名称、数量、用途、使用时间和归还时间。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "dec_check_stock",
+      "target": "proc_stock_low",
+      "kind": "branch",
+      "label": "库存不足",
+      "evidence": "若库存不足，则生成缺货提示，并将申请转入采购或调拨建议环节；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "dec_check_stock",
+      "target": "dec_approve",
+      "kind": "branch",
+      "label": "库存满足",
+      "evidence": "若库存满足，则进入审批流程。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "dec_approve",
+      "target": "proc_approve_reject",
+      "kind": "branch",
+      "label": "审批不通过",
+      "evidence": "若审批不通过，则退回申请并说明原因；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e6",
+      "source": "dec_approve",
+      "target": "proc_gen_outbound",
+      "kind": "branch",
+      "label": "审批通过",
+      "evidence": "若审批通过，则生成出库单。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e7",
+      "source": "proc_gen_outbound",
+      "target": "proc_outbound",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "仓库保管员根据出库单完成物资出库，系统更新库存数据库并输出领用清单。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "proc_outbound",
+      "target": "proc_return_reg",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "仓库保管员根据出库单完成物资出库，系统更新库存数据库并输出领用清单。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e9",
+      "source": "proc_return_reg",
+      "target": "dec_check_return",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "使用结束后，申请单位提交归还登记。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e10",
+      "source": "dec_check_return",
+      "target": "proc_return_ok",
+      "kind": "branch",
+      "label": "归还正常",
+      "evidence": "若归还正常，则完成入库核销并关闭申请；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e11",
+      "source": "dec_check_return",
+      "target": "proc_return_bad",
+      "kind": "branch",
+      "label": "损坏或数量差异",
+      "evidence": "若存在损坏或数量差异，则生成异常登记单，交由保障部门复核。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e12",
+      "source": "proc_return_bad",
+      "target": "dec_review",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若存在损坏或数量差异，则生成异常登记单，交由保障部门复核。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e13",
+      "source": "dec_review",
+      "target": "proc_review_ok",
+      "kind": "branch",
+      "label": "复核通过",
+      "evidence": "复核通过后完成核销，",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e14",
+      "source": "dec_review",
+      "target": "proc_review_bad",
+      "kind": "branch",
+      "label": "复核不通过",
+      "evidence": "复核不通过则发起责任确认流程。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e15",
+      "source": "proc_return_ok",
+      "target": "end_finish",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若归还正常，则完成入库核销并关闭申请；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e16",
+      "source": "proc_review_ok",
+      "target": "end_finish",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "复核通过后完成核销，",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e17",
+      "source": "proc_review_bad",
+      "target": "end_finish",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "复核不通过则发起责任确认流程。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e18",
+      "source": "proc_stock_low",
+      "target": "end_finish",
+      "kind": "control_flow",
+      "label": "转入采购/调拨",
+      "evidence": "若库存不足，则生成缺货提示，并将申请转入采购或调拨建议环节；",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e19",
+      "source": "proc_approve_reject",
+      "target": "end_finish",
+      "kind": "control_flow",
+      "label": "退回申请",
+      "evidence": "若审批不通过，则退回申请并说明原因；",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

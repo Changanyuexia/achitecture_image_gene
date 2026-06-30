@@ -1,0 +1,344 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "靶场训练安全检查流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从训练安全检查启动开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_read_plan",
+      "kind": "process",
+      "label": "提交靶场使用计划并读取训练计划信息",
+      "evidence": "训练组织单位提交靶场使用计划，系统读取训练计划库中的课目、时间、参训人员和保障装备信息。",
+      "data_objects": [
+        "训练计划库",
+        "课目",
+        "时间",
+        "参训人员",
+        "保障装备信息"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_safety",
+      "kind": "process",
+      "label": "检查场地封控、警戒、医疗、通信及人员到位情况",
+      "evidence": "安全检查组依次检查场地封控状态、警戒设置、医疗保障、通信保障和参训人员到位情况。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_judge_hazard",
+      "kind": "decision",
+      "label": "判断是否存在安全隐患",
+      "evidence": "系统汇总检查结果后判断是否存在安全隐患。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_no_hazard_action",
+      "kind": "process",
+      "label": "生成训练安全确认单并通知训练指挥员",
+      "evidence": "若不存在安全隐患，则生成训练安全确认单，通知训练指挥员可以组织训练，流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_end_normal",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若不存在安全隐患，则生成训练安全确认单，通知训练指挥员可以组织训练，流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    },
+    {
+      "id": "n_dispatch_hazard",
+      "kind": "process",
+      "label": "隐患分类分发处理",
+      "evidence": "若存在安全隐患，系统按照隐患类型进行分支处理：场地隐患交由场地保障组整改，人员隐患交由训练组织单位调整，装备隐患交由装备保障组处理，气象隐患则请求气象保障组件重新评估训练窗口。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_rectify_venue",
+      "kind": "process",
+      "label": "场地保障组整改",
+      "evidence": "场地隐患交由场地保障组整改",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_rectify_personnel",
+      "kind": "process",
+      "label": "训练组织单位调整",
+      "evidence": "人员隐患交由训练组织单位调整",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_rectify_equipment",
+      "kind": "process",
+      "label": "装备保障组处理",
+      "evidence": "装备隐患交由装备保障组处理",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_rectify_weather",
+      "kind": "process",
+      "label": "气象保障组件重新评估训练窗口",
+      "evidence": "气象隐患则请求气象保障组件重新评估训练窗口",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_submit_result",
+      "kind": "process",
+      "label": "提交整改结果",
+      "evidence": "各责任组完成整改后提交整改结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_judge_review",
+      "kind": "decision",
+      "label": "判断整改是否通过复核",
+      "evidence": "系统判断整改是否通过复核。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_pass_review",
+      "kind": "process",
+      "label": "生成训练安全确认单",
+      "evidence": "若通过复核，则生成训练安全确认单；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_end_pass",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若通过复核，则生成训练安全确认单；若未通过复核，则输出训练暂缓建议，并将问题记录写入安全检查数据库。流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    },
+    {
+      "id": "n_fail_review",
+      "kind": "process",
+      "label": "输出训练暂缓建议并记录问题",
+      "evidence": "若未通过复核，则输出训练暂缓建议，并将问题记录写入安全检查数据库。",
+      "data_objects": [
+        "安全检查数据库"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_end_fail",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若未通过复核，则输出训练暂缓建议，并将问题记录写入安全检查数据库。流程结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_read_plan",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从训练安全检查启动开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_read_plan",
+      "target": "n_check_safety",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "训练组织单位提交靶场使用计划，系统读取训练计划库中的课目、时间、参训人员和保障装备信息。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_check_safety",
+      "target": "n_judge_hazard",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "安全检查组依次检查场地封控状态、警戒设置、医疗保障、通信保障和参训人员到位情况。系统汇总检查结果后判断是否存在安全隐患。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e4",
+      "source": "n_judge_hazard",
+      "target": "n_no_hazard_action",
+      "kind": "branch",
+      "label": "不存在安全隐患",
+      "evidence": "若不存在安全隐患，则生成训练安全确认单，通知训练指挥员可以组织训练，流程结束。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_no_hazard_action",
+      "target": "n_end_normal",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若不存在安全隐患，则生成训练安全确认单，通知训练指挥员可以组织训练，流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e6",
+      "source": "n_judge_hazard",
+      "target": "n_dispatch_hazard",
+      "kind": "branch",
+      "label": "存在安全隐患",
+      "evidence": "若存在安全隐患，系统按照隐患类型进行分支处理：场地隐患交由场地保障组整改，人员隐患交由训练组织单位调整，装备隐患交由装备保障组处理，气象隐患则请求气象保障组件重新评估训练窗口。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e7",
+      "source": "n_dispatch_hazard",
+      "target": "n_rectify_venue",
+      "kind": "branch",
+      "label": "场地隐患",
+      "evidence": "场地隐患交由场地保障组整改",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e8",
+      "source": "n_dispatch_hazard",
+      "target": "n_rectify_personnel",
+      "kind": "branch",
+      "label": "人员隐患",
+      "evidence": "人员隐患交由训练组织单位调整",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "n_dispatch_hazard",
+      "target": "n_rectify_equipment",
+      "kind": "branch",
+      "label": "装备隐患",
+      "evidence": "装备隐患交由装备保障组处理",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e10",
+      "source": "n_dispatch_hazard",
+      "target": "n_rectify_weather",
+      "kind": "branch",
+      "label": "气象隐患",
+      "evidence": "气象隐患则请求气象保障组件重新评估训练窗口",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e11",
+      "source": "n_rectify_venue",
+      "target": "n_submit_result",
+      "kind": "merge",
+      "label": "",
+      "evidence": "各责任组完成整改后提交整改结果。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e12",
+      "source": "n_rectify_personnel",
+      "target": "n_submit_result",
+      "kind": "merge",
+      "label": "",
+      "evidence": "各责任组完成整改后提交整改结果。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e13",
+      "source": "n_rectify_equipment",
+      "target": "n_submit_result",
+      "kind": "merge",
+      "label": "",
+      "evidence": "各责任组完成整改后提交整改结果。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e14",
+      "source": "n_rectify_weather",
+      "target": "n_submit_result",
+      "kind": "merge",
+      "label": "",
+      "evidence": "各责任组完成整改后提交整改结果。",
+      "relation_type": "merge"
+    },
+    {
+      "id": "e15",
+      "source": "n_submit_result",
+      "target": "n_judge_review",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "各责任组完成整改后提交整改结果。系统判断整改是否通过复核。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e16",
+      "source": "n_judge_review",
+      "target": "n_pass_review",
+      "kind": "branch",
+      "label": "通过复核",
+      "evidence": "若通过复核，则生成训练安全确认单；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e17",
+      "source": "n_pass_review",
+      "target": "n_end_pass",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若通过复核，则生成训练安全确认单；若未通过复核，则输出训练暂缓建议，并将问题记录写入安全检查数据库。流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e18",
+      "source": "n_judge_review",
+      "target": "n_fail_review",
+      "kind": "branch",
+      "label": "未通过复核",
+      "evidence": "若未通过复核，则输出训练暂缓建议，并将问题记录写入安全检查数据库。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e19",
+      "source": "n_fail_review",
+      "target": "n_end_fail",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若未通过复核，则输出训练暂缓建议，并将问题记录写入安全检查数据库。流程结束。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

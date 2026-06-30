@@ -1,0 +1,288 @@
+{
+  "passed": true,
+  "strict_passed": false,
+  "total": 6,
+  "failed": 0,
+  "warning_files": 4,
+  "results": [
+    {
+      "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_rerender_fixed/07_图_3-7_数据流程设计图/07_图_3-7_数据流程设计图.svg",
+      "passed": true,
+      "strict_passed": false,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "edge_crossing",
+          "message": "polyline 1 crosses polyline 7",
+          "a": 1,
+          "b": 7,
+          "point": {
+            "x": 1104.0,
+            "y": 163.0
+          }
+        },
+        {
+          "code": "edge_crossing",
+          "message": "polyline 2 crosses polyline 5",
+          "a": 2,
+          "b": 5,
+          "point": {
+            "x": 1378.0,
+            "y": 306.0
+          }
+        }
+      ]
+    },
+    {
+      "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_rerender_fixed/09_图_3-9_分系统总体架构与集成关系图/09_图_3-9_分系统总体架构与集成关系图.svg",
+      "passed": true,
+      "strict_passed": false,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "edge_runs_in_container_safety_band",
+          "message": "polyline 6 runs inside container safety band for 258.0px",
+          "polyline": 6,
+          "segment": [
+            [
+              1398.0,
+              690.0
+            ],
+            [
+              96.0,
+              690.0
+            ]
+          ],
+          "container": {
+            "x": 24.0,
+            "y": 36.0,
+            "w": 330.0,
+            "h": 650.0
+          },
+          "overlap": {
+            "side": "bottom",
+            "length": 258.0
+          }
+        },
+        {
+          "code": "edge_crossing",
+          "message": "polyline 0 crosses polyline 6",
+          "a": 0,
+          "b": 6,
+          "point": {
+            "x": 189.0,
+            "y": 690.0
+          }
+        },
+        {
+          "code": "edge_crossing",
+          "message": "polyline 2 crosses polyline 4",
+          "a": 2,
+          "b": 4,
+          "point": {
+            "x": 1119.0,
+            "y": 412.0
+          }
+        },
+        {
+          "code": "edge_crossing",
+          "message": "polyline 3 crosses polyline 6",
+          "a": 3,
+          "b": 6,
+          "point": {
+            "x": 561.0,
+            "y": 690.0
+          }
+        },
+        {
+          "code": "edge_crossing",
+          "message": "polyline 5 crosses polyline 6",
+          "a": 5,
+          "b": 6,
+          "point": {
+            "x": 933.0,
+            "y": 690.0
+          }
+        }
+      ]
+    },
+    {
+      "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_rerender_fixed/10_图_3-10_地理信息系统_GIS_设计架构图/10_图_3-10_地理信息系统_GIS_设计架构图.svg",
+      "passed": true,
+      "strict_passed": false,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "long_detour",
+          "message": "polyline 6 is 2.9x longer than its Manhattan distance",
+          "polyline": 6,
+          "points": [
+            [
+              1228.5413322754875,
+              362.7035183546428
+            ],
+            [
+              1204.5413322754875,
+              362.7035183546428
+            ],
+            [
+              1204.5413322754875,
+              316.7035183546428
+            ],
+            [
+              1440.91,
+              316.7035183546428
+            ],
+            [
+              1440.91,
+              662.0
+            ],
+            [
+              660.0,
+              662.0
+            ],
+            [
+              660.0,
+              355.0
+            ],
+            [
+              660.0,
+              339.0
+            ],
+            [
+              636.0,
+              339.0
+            ]
+          ]
+        },
+        {
+          "code": "too_many_bends",
+          "message": "polyline 6 has 7 bends",
+          "polyline": 6,
+          "points": [
+            [
+              1228.5413322754875,
+              362.7035183546428
+            ],
+            [
+              1204.5413322754875,
+              362.7035183546428
+            ],
+            [
+              1204.5413322754875,
+              316.7035183546428
+            ],
+            [
+              1440.91,
+              316.7035183546428
+            ],
+            [
+              1440.91,
+              662.0
+            ],
+            [
+              660.0,
+              662.0
+            ],
+            [
+              660.0,
+              355.0
+            ],
+            [
+              660.0,
+              339.0
+            ],
+            [
+              636.0,
+              339.0
+            ]
+          ]
+        },
+        {
+          "code": "near_parallel_edge_segment",
+          "message": "polyline 1 runs too close to polyline 5",
+          "a": 1,
+          "b": 5,
+          "overlap": {
+            "orientation": "h",
+            "gap": 10.3,
+            "length": 61.8
+          }
+        }
+      ]
+    },
+    {
+      "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_rerender_fixed/14_图_3-14_多智能体任务规划编排与协同架构图/14_图_3-14_多智能体任务规划编排与协同架构图.svg",
+      "passed": true,
+      "strict_passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_rerender_fixed/15_图_3-15_基于WebGL的军事标绘GIS与高性能可视化技术架构图/15_图_3-15_基于WebGL的军事标绘GIS与高性能可视化技术架构图.svg",
+      "passed": true,
+      "strict_passed": false,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "too_many_bends",
+          "message": "polyline 4 has 6 bends",
+          "polyline": 4,
+          "points": [
+            [
+              1423.5,
+              383.0
+            ],
+            [
+              1459.0,
+              383.0
+            ],
+            [
+              1459.0,
+              704.0
+            ],
+            [
+              341.0,
+              704.0
+            ],
+            [
+              341.0,
+              399.0
+            ],
+            [
+              352.5,
+              399.0
+            ],
+            [
+              352.5,
+              383.0
+            ],
+            [
+              376.5,
+              383.0
+            ]
+          ]
+        },
+        {
+          "code": "arrowhead_cluster",
+          "message": "arrowheads are visually clustered",
+          "polylines": [
+            1,
+            4
+          ],
+          "point": {
+            "x": 376.5,
+            "y": 383.0
+          }
+        }
+      ]
+    },
+    {
+      "path": "dataset_build/docx_20260626_investigation/architecture_flowchart_rerender_fixed/16_图_3-16_容器化模型封装与DAG实验工作流编排架构图/16_图_3-16_容器化模型封装与DAG实验工作流编排架构图.svg",
+      "passed": true,
+      "strict_passed": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

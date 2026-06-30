@@ -1,0 +1,352 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 05 Compound Group 闭环图",
+  "containers": [
+    {
+      "id": "alpha",
+      "label": "模型生产系统",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "beta",
+      "label": "实验推演系统",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "gamma",
+      "label": "分析发布系统",
+      "kind": "swimlane",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a1",
+      "label": "导入",
+      "kind": "process",
+      "container": "alpha"
+    },
+    {
+      "id": "a2",
+      "label": "校验",
+      "kind": "process",
+      "container": "alpha"
+    },
+    {
+      "id": "a3",
+      "label": "发布",
+      "kind": "process",
+      "container": "alpha"
+    },
+    {
+      "id": "a4",
+      "label": "主智能体",
+      "kind": "component",
+      "container": "alpha"
+    },
+    {
+      "id": "a5",
+      "label": "从智能体",
+      "kind": "component",
+      "container": "alpha"
+    },
+    {
+      "id": "a6",
+      "label": "OODA闭环",
+      "kind": "loop",
+      "container": "alpha"
+    },
+    {
+      "id": "b1",
+      "label": "启动",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "b2",
+      "label": "推演核心",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "b3",
+      "label": "采集",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "b4",
+      "label": "暂停",
+      "kind": "control",
+      "container": "beta"
+    },
+    {
+      "id": "b5",
+      "label": "人工干预",
+      "kind": "control",
+      "container": "beta"
+    },
+    {
+      "id": "b6",
+      "label": "归档",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "g1",
+      "label": "评估",
+      "kind": "process",
+      "container": "gamma"
+    },
+    {
+      "id": "g2",
+      "label": "图表分析",
+      "kind": "process",
+      "container": "gamma"
+    },
+    {
+      "id": "g3",
+      "label": "报告发布",
+      "kind": "output",
+      "container": "gamma"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a1",
+      "target": "a2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a2",
+      "target": "a3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a3",
+      "target": "a4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a4",
+      "target": "a5",
+      "kind": "flow",
+      "label": "",
+      "evidence": "双向协作"
+    },
+    {
+      "source": "a4",
+      "target": "a6",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "a3",
+      "target": "b1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "b1",
+      "target": "b2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b2",
+      "target": "b3",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "b3",
+      "target": "b2",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "b4",
+      "target": "b2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "b5",
+      "target": "b2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "b3",
+      "target": "b6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b6",
+      "target": "g1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "g1",
+      "target": "g2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g2",
+      "target": "g3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g3",
+      "target": "a4",
+      "kind": "feedback",
+      "label": ""
+    }
+  ],
+  "layout_profile": "compound_swimlane",
+  "layout": {
+    "groups": [
+      {
+        "id": "ga",
+        "label": "智能体协作",
+        "container": "alpha",
+        "box": [
+          36,
+          250,
+          360,
+          150
+        ],
+        "nodes": [
+          "a4",
+          "a5",
+          "a6"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      },
+      {
+        "id": "gb",
+        "label": "推演闭环",
+        "container": "beta",
+        "box": [
+          36,
+          210,
+          360,
+          180
+        ],
+        "nodes": [
+          "b2",
+          "b3",
+          "b4",
+          "b5"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      }
+    ],
+    "nodes": {
+      "a1": [
+        40,
+        86,
+        100,
+        38
+      ],
+      "a2": [
+        170,
+        86,
+        100,
+        38
+      ],
+      "a3": [
+        300,
+        86,
+        100,
+        38
+      ],
+      "a4": [
+        70,
+        290,
+        120,
+        38
+      ],
+      "a5": [
+        230,
+        290,
+        120,
+        38
+      ],
+      "a6": [
+        150,
+        340,
+        150,
+        42
+      ],
+      "b1": [
+        40,
+        92,
+        110,
+        38
+      ],
+      "b2": [
+        150,
+        250,
+        130,
+        42
+      ],
+      "b3": [
+        300,
+        250,
+        100,
+        38
+      ],
+      "b4": [
+        70,
+        320,
+        100,
+        38
+      ],
+      "b5": [
+        230,
+        320,
+        120,
+        38
+      ],
+      "b6": [
+        170,
+        420,
+        120,
+        38
+      ],
+      "g1": [
+        70,
+        130,
+        120,
+        38
+      ],
+      "g2": [
+        70,
+        230,
+        120,
+        38
+      ],
+      "g3": [
+        70,
+        330,
+        130,
+        38
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "time_ir/v1",
+  "diagram_type": "甘特图",
+  "title": "Mock 甘特图 07",
+  "date_range": {
+    "start": "2026-06-01",
+    "end": "2026-08-24"
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "label": "阶段1任务",
+      "owner": "责任组1",
+      "start": "2026-06-01",
+      "end": "2026-06-20",
+      "status": "done"
+    },
+    {
+      "id": "t2",
+      "label": "阶段2任务",
+      "owner": "责任组2",
+      "start": "2026-06-10",
+      "end": "2026-07-04",
+      "status": "active"
+    },
+    {
+      "id": "t3",
+      "label": "阶段3任务",
+      "owner": "责任组3",
+      "start": "2026-06-19",
+      "end": "2026-07-18",
+      "status": "planned"
+    },
+    {
+      "id": "t4",
+      "label": "阶段4任务",
+      "owner": "责任组4",
+      "start": "2026-06-28",
+      "end": "2026-07-12",
+      "status": "planned"
+    },
+    {
+      "id": "t5",
+      "label": "阶段5任务",
+      "owner": "责任组1",
+      "start": "2026-07-07",
+      "end": "2026-07-26",
+      "status": "risk"
+    },
+    {
+      "id": "t6",
+      "label": "阶段6任务",
+      "owner": "责任组2",
+      "start": "2026-07-16",
+      "end": "2026-08-09",
+      "status": "done"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "t1",
+      "target": "t2"
+    },
+    {
+      "source": "t2",
+      "target": "t3"
+    },
+    {
+      "source": "t3",
+      "target": "t4"
+    },
+    {
+      "source": "t4",
+      "target": "t5"
+    },
+    {
+      "source": "t5",
+      "target": "t6"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "2026-06-26",
+      "label": "评审"
+    },
+    {
+      "date": "2026-08-18",
+      "label": "交付"
+    }
+  ]
+}

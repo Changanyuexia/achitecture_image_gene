@@ -1,0 +1,278 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 08 Compound 重复边压力图",
+  "containers": [
+    {
+      "id": "alpha",
+      "label": "模型系统",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "beta",
+      "label": "控制系统",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "gamma",
+      "label": "分析系统",
+      "kind": "swimlane",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a1",
+      "label": "配置",
+      "kind": "process",
+      "container": "alpha"
+    },
+    {
+      "id": "a2",
+      "label": "发布",
+      "kind": "process",
+      "container": "alpha"
+    },
+    {
+      "id": "a3",
+      "label": "主智能体",
+      "kind": "component",
+      "container": "alpha"
+    },
+    {
+      "id": "a4",
+      "label": "从智能体",
+      "kind": "component",
+      "container": "alpha"
+    },
+    {
+      "id": "b1",
+      "label": "启动",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "b2",
+      "label": "推演核心",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "b3",
+      "label": "采集",
+      "kind": "process",
+      "container": "beta"
+    },
+    {
+      "id": "b4",
+      "label": "暂停/继续",
+      "kind": "control",
+      "container": "beta"
+    },
+    {
+      "id": "g1",
+      "label": "评估",
+      "kind": "process",
+      "container": "gamma"
+    },
+    {
+      "id": "g2",
+      "label": "报告",
+      "kind": "output",
+      "container": "gamma"
+    }
+  ],
+  "edges": [
+    {
+      "source": "a1",
+      "target": "a2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a2",
+      "target": "a3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a3",
+      "target": "a4",
+      "kind": "flow",
+      "label": "",
+      "evidence": "双向协作"
+    },
+    {
+      "source": "a4",
+      "target": "a3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a2",
+      "target": "b1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "b1",
+      "target": "a2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "b1",
+      "target": "b2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b2",
+      "target": "b3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b3",
+      "target": "b2",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "b4",
+      "target": "b2",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "b2",
+      "target": "b4",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "b3",
+      "target": "g1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "g1",
+      "target": "g2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "g2",
+      "target": "a3",
+      "kind": "feedback",
+      "label": ""
+    }
+  ],
+  "layout_profile": "compound_swimlane",
+  "layout": {
+    "groups": [
+      {
+        "id": "ga",
+        "label": "智能体协作",
+        "container": "alpha",
+        "box": [
+          42,
+          205,
+          350,
+          160
+        ],
+        "nodes": [
+          "a3",
+          "a4"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      },
+      {
+        "id": "gb",
+        "label": "推演闭环",
+        "container": "beta",
+        "box": [
+          42,
+          190,
+          350,
+          210
+        ],
+        "nodes": [
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "color": "#168038",
+        "fill": "#EAF8EA",
+        "dashed": true
+      }
+    ],
+    "nodes": {
+      "a1": [
+        55,
+        88,
+        110,
+        38
+      ],
+      "a2": [
+        205,
+        88,
+        110,
+        38
+      ],
+      "a3": [
+        70,
+        255,
+        125,
+        38
+      ],
+      "a4": [
+        235,
+        255,
+        125,
+        38
+      ],
+      "b1": [
+        55,
+        88,
+        110,
+        38
+      ],
+      "b2": [
+        155,
+        245,
+        130,
+        42
+      ],
+      "b3": [
+        295,
+        245,
+        95,
+        38
+      ],
+      "b4": [
+        80,
+        325,
+        110,
+        38
+      ],
+      "g1": [
+        90,
+        140,
+        120,
+        38
+      ],
+      "g2": [
+        90,
+        300,
+        120,
+        38
+      ]
+    }
+  }
+}

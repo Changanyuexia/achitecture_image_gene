@@ -1,0 +1,176 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "装备巡检登记流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从巡检任务开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_check",
+      "kind": "process",
+      "label": "领取清单并逐项检查装备",
+      "evidence": "保障人员领取当日巡检清单，按照清单逐项检查装备外观、状态指示、附件完整性和基础运行状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_input",
+      "kind": "process",
+      "label": "录入巡检结果",
+      "evidence": "检查完成后，保障人员在装备管理系统中录入巡检结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_decision",
+      "kind": "decision",
+      "label": "判断录入信息是否完整",
+      "evidence": "系统判断录入信息是否完整。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_supplement",
+      "kind": "process",
+      "label": "提示补充缺失字段",
+      "evidence": "若信息不完整，则提示补充缺失字段，并返回巡检结果录入环节；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_generate",
+      "kind": "process",
+      "label": "生成巡检记录",
+      "evidence": "若信息完整，则生成巡检记录。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_save",
+      "kind": "process",
+      "label": "保存巡检记录到数据库",
+      "evidence": "系统将巡检记录保存到装备巡检数据库，",
+      "data_objects": [
+        "装备巡检数据库"
+      ],
+      "visual_hint": "database",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_output",
+      "kind": "output",
+      "label": "输出当日巡检登记结果",
+      "evidence": "并输出当日巡检登记结果。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程在巡检登记完成后结束。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从巡检任务开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_check",
+      "target": "n_input",
+      "kind": "control_flow",
+      "label": "检查完成后",
+      "evidence": "检查完成后，保障人员在装备管理系统中录入巡检结果。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_input",
+      "target": "n_decision",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统判断录入信息是否完整。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e4",
+      "source": "n_decision",
+      "target": "n_supplement",
+      "kind": "branch",
+      "label": "信息不完整",
+      "evidence": "若信息不完整，则提示补充缺失字段，并返回巡检结果录入环节；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_supplement",
+      "target": "n_input",
+      "kind": "feedback",
+      "label": "返回录入环节",
+      "evidence": "若信息不完整，则提示补充缺失字段，并返回巡检结果录入环节；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e6",
+      "source": "n_decision",
+      "target": "n_generate",
+      "kind": "branch",
+      "label": "信息完整",
+      "evidence": "若信息完整，则生成巡检记录。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e7",
+      "source": "n_generate",
+      "target": "n_save",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统将巡检记录保存到装备巡检数据库，",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "n_save",
+      "target": "n_output",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "并输出当日巡检登记结果。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e9",
+      "source": "n_output",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程在巡检登记完成后结束。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

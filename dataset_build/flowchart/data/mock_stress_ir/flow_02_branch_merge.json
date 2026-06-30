@@ -1,0 +1,107 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统功能逻辑流程图",
+  "title": "Mock flow_02_branch_merge",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "import",
+      "label": "数据导入",
+      "kind": "process",
+      "evidence": "数据导入"
+    },
+    {
+      "id": "check",
+      "label": "格式是否正确",
+      "kind": "decision",
+      "evidence": "格式是否正确"
+    },
+    {
+      "id": "fix",
+      "label": "修正格式",
+      "kind": "process",
+      "evidence": "修正格式"
+    },
+    {
+      "id": "parse",
+      "label": "解析任务",
+      "kind": "process",
+      "evidence": "解析任务"
+    },
+    {
+      "id": "merge",
+      "label": "汇聚校验",
+      "kind": "merge",
+      "evidence": "汇聚校验"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "import",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "import",
+      "target": "check",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e2"
+    },
+    {
+      "id": "e3",
+      "source": "check",
+      "target": "parse",
+      "kind": "branch",
+      "label": "是",
+      "evidence": "是"
+    },
+    {
+      "id": "e4",
+      "source": "check",
+      "target": "fix",
+      "kind": "branch",
+      "label": "否",
+      "evidence": "否"
+    },
+    {
+      "id": "e5",
+      "source": "fix",
+      "target": "merge",
+      "kind": "merge",
+      "label": "",
+      "evidence": "e5"
+    },
+    {
+      "id": "e6",
+      "source": "parse",
+      "target": "merge",
+      "kind": "merge",
+      "label": "",
+      "evidence": "e6"
+    },
+    {
+      "id": "e7",
+      "source": "merge",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e7"
+    }
+  ]
+}

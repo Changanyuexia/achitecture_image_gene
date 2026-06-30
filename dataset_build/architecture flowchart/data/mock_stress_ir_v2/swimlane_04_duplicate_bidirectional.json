@@ -1,0 +1,150 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 06 重复双向关系泳道图",
+  "containers": [
+    {
+      "id": "left",
+      "label": "规划域",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "middle",
+      "label": "调度域",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "right",
+      "label": "执行域",
+      "kind": "swimlane",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "l1",
+      "label": "模型配置",
+      "kind": "process",
+      "container": "left"
+    },
+    {
+      "id": "l2",
+      "label": "发布部署",
+      "kind": "process",
+      "container": "left"
+    },
+    {
+      "id": "l3",
+      "label": "AI 助手",
+      "kind": "component",
+      "container": "left"
+    },
+    {
+      "id": "m1",
+      "label": "任务接收",
+      "kind": "process",
+      "container": "middle"
+    },
+    {
+      "id": "m2",
+      "label": "资源编排",
+      "kind": "process",
+      "container": "middle"
+    },
+    {
+      "id": "m3",
+      "label": "状态汇聚",
+      "kind": "process",
+      "container": "middle"
+    },
+    {
+      "id": "r1",
+      "label": "执行代理",
+      "kind": "process",
+      "container": "right"
+    },
+    {
+      "id": "r2",
+      "label": "结果回传",
+      "kind": "output",
+      "container": "right"
+    }
+  ],
+  "edges": [
+    {
+      "source": "l1",
+      "target": "l2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "l2",
+      "target": "l3",
+      "kind": "flow",
+      "label": "",
+      "evidence": "双向协作"
+    },
+    {
+      "source": "l3",
+      "target": "l2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "l2",
+      "target": "m1",
+      "kind": "cross_container",
+      "label": "发布指令"
+    },
+    {
+      "source": "l2",
+      "target": "m1",
+      "kind": "cross_container",
+      "label": "重复发布指令"
+    },
+    {
+      "source": "m1",
+      "target": "l2",
+      "kind": "cross_container",
+      "label": "接收确认"
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m2",
+      "target": "r1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "r1",
+      "target": "m2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "r1",
+      "target": "r2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "r2",
+      "target": "l3",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

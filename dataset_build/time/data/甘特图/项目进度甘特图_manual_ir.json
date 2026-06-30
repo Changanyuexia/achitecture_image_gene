@@ -1,0 +1,157 @@
+{
+  "schema_version": "time_ir/v1",
+  "diagram_type": "项目评审进度甘特图",
+  "title": "项目评审进度甘特图（2026年度）",
+  "date_range": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "today": "2026-05-01",
+  "legend": true,
+  "tasks": [
+    {
+      "id": "technical_review",
+      "label": "技术方案评审",
+      "start": "2026-01-06",
+      "end": "2026-03-06",
+      "type": "方案"
+    },
+    {
+      "id": "requirement_review",
+      "label": "需求规格说明评审",
+      "start": "2026-02-05",
+      "end": "2026-05-05",
+      "type": "需求"
+    },
+    {
+      "id": "design_review",
+      "label": "软件设计说明评审",
+      "start": "2026-03-05",
+      "end": "2026-05-31",
+      "type": "设计"
+    },
+    {
+      "id": "test_outline_review",
+      "label": "测试大纲评审",
+      "start": "2026-05-01",
+      "end": "2026-06-30",
+      "type": "测试"
+    },
+    {
+      "id": "mid_check_review",
+      "label": "中期检查评审",
+      "start": "2026-06-01",
+      "end": "2026-08-08",
+      "type": "检查"
+    },
+    {
+      "id": "test_report_review",
+      "label": "测试报告评审",
+      "start": "2026-08-09",
+      "end": "2026-10-08",
+      "type": "测试"
+    },
+    {
+      "id": "document_acceptance",
+      "label": "文档验收评审",
+      "start": "2026-09-08",
+      "end": "2026-11-06",
+      "type": "文档"
+    },
+    {
+      "id": "project_acceptance",
+      "label": "项目验收评审",
+      "start": "2026-11-07",
+      "end": "2026-12-31",
+      "type": "验收"
+    }
+  ],
+  "phases": [
+    {
+      "id": "early",
+      "label": "前期阶段",
+      "start": "2026-01-01",
+      "end": "2026-06-01",
+      "task_ids": [
+        "technical_review",
+        "requirement_review",
+        "design_review",
+        "test_outline_review"
+      ]
+    },
+    {
+      "id": "middle",
+      "label": "中期阶段",
+      "start": "2026-05-01",
+      "end": "2026-08-12",
+      "task_ids": [
+        "mid_check_review",
+        "test_report_review"
+      ]
+    },
+    {
+      "id": "late",
+      "label": "后期阶段",
+      "start": "2026-08-01",
+      "end": "2026-12-31",
+      "task_ids": [
+        "document_acceptance",
+        "project_acceptance"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m1",
+      "label": "方案通过",
+      "date": "2026-03-06",
+      "task_id": "technical_review"
+    },
+    {
+      "id": "m2",
+      "label": "需求确认",
+      "date": "2026-05-05",
+      "task_id": "requirement_review"
+    },
+    {
+      "id": "m3",
+      "label": "设计冻结",
+      "date": "2026-05-31",
+      "task_id": "design_review"
+    },
+    {
+      "id": "m4",
+      "label": "测试启动",
+      "date": "2026-08-08",
+      "task_id": "mid_check_review"
+    },
+    {
+      "id": "m5",
+      "label": "项目验收",
+      "date": "2026-12-31",
+      "task_id": "project_acceptance"
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "technical_review",
+      "target": "requirement_review"
+    },
+    {
+      "source": "requirement_review",
+      "target": "design_review"
+    },
+    {
+      "source": "design_review",
+      "target": "test_outline_review"
+    },
+    {
+      "source": "mid_check_review",
+      "target": "test_report_review"
+    },
+    {
+      "source": "test_report_review",
+      "target": "project_acceptance"
+    }
+  ]
+}

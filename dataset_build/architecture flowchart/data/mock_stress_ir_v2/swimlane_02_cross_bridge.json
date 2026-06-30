@@ -1,0 +1,359 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 02 跨模块桥接压力图",
+  "containers": [
+    {
+      "id": "l1",
+      "label": "用户层",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "l2",
+      "label": "编排层",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "l3",
+      "label": "执行层",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "l4",
+      "label": "监控层",
+      "kind": "swimlane",
+      "color": "purple"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "u1",
+      "label": "U-1",
+      "kind": "process",
+      "container": "l1"
+    },
+    {
+      "id": "u2",
+      "label": "U-2",
+      "kind": "process",
+      "container": "l1"
+    },
+    {
+      "id": "u3",
+      "label": "U-3",
+      "kind": "process",
+      "container": "l1"
+    },
+    {
+      "id": "u4",
+      "label": "U-4",
+      "kind": "process",
+      "container": "l1"
+    },
+    {
+      "id": "u5",
+      "label": "U-5",
+      "kind": "process",
+      "container": "l1"
+    },
+    {
+      "id": "u6",
+      "label": "U-6",
+      "kind": "process",
+      "container": "l1"
+    },
+    {
+      "id": "o1",
+      "label": "O-1",
+      "kind": "process",
+      "container": "l2"
+    },
+    {
+      "id": "o2",
+      "label": "O-2",
+      "kind": "process",
+      "container": "l2"
+    },
+    {
+      "id": "o3",
+      "label": "O-3",
+      "kind": "process",
+      "container": "l2"
+    },
+    {
+      "id": "o4",
+      "label": "O-4",
+      "kind": "process",
+      "container": "l2"
+    },
+    {
+      "id": "o5",
+      "label": "O-5",
+      "kind": "process",
+      "container": "l2"
+    },
+    {
+      "id": "o6",
+      "label": "O-6",
+      "kind": "process",
+      "container": "l2"
+    },
+    {
+      "id": "e1",
+      "label": "E-1",
+      "kind": "process",
+      "container": "l3"
+    },
+    {
+      "id": "e2",
+      "label": "E-2",
+      "kind": "process",
+      "container": "l3"
+    },
+    {
+      "id": "e3",
+      "label": "E-3",
+      "kind": "process",
+      "container": "l3"
+    },
+    {
+      "id": "e4",
+      "label": "E-4",
+      "kind": "process",
+      "container": "l3"
+    },
+    {
+      "id": "e5",
+      "label": "E-5",
+      "kind": "process",
+      "container": "l3"
+    },
+    {
+      "id": "e6",
+      "label": "E-6",
+      "kind": "process",
+      "container": "l3"
+    },
+    {
+      "id": "m1",
+      "label": "M-1",
+      "kind": "process",
+      "container": "l4"
+    },
+    {
+      "id": "m2",
+      "label": "M-2",
+      "kind": "process",
+      "container": "l4"
+    },
+    {
+      "id": "m3",
+      "label": "M-3",
+      "kind": "process",
+      "container": "l4"
+    },
+    {
+      "id": "m4",
+      "label": "M-4",
+      "kind": "process",
+      "container": "l4"
+    },
+    {
+      "id": "m5",
+      "label": "M-5",
+      "kind": "process",
+      "container": "l4"
+    },
+    {
+      "id": "m6",
+      "label": "M-6",
+      "kind": "process",
+      "container": "l4"
+    }
+  ],
+  "edges": [
+    {
+      "source": "u1",
+      "target": "u2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "u2",
+      "target": "u3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "u3",
+      "target": "u4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "u4",
+      "target": "u5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "u5",
+      "target": "u6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "o1",
+      "target": "o2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "o2",
+      "target": "o3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "o3",
+      "target": "o4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "o4",
+      "target": "o5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "o5",
+      "target": "o6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "e1",
+      "target": "e2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "e2",
+      "target": "e3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "e3",
+      "target": "e4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "e4",
+      "target": "e5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "e5",
+      "target": "e6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m1",
+      "target": "m2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m2",
+      "target": "m3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m3",
+      "target": "m4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m4",
+      "target": "m5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "m5",
+      "target": "m6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "u2",
+      "target": "o2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "o3",
+      "target": "u3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "u4",
+      "target": "o5",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "o5",
+      "target": "u4",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "o2",
+      "target": "e2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "o4",
+      "target": "e5",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "e5",
+      "target": "o4",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "e3",
+      "target": "m2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "m4",
+      "target": "e4",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "m6",
+      "target": "u1",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

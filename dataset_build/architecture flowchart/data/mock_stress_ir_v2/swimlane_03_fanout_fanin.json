@@ -1,0 +1,174 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 03 Fan-out Fan-in 菱形图",
+  "containers": [
+    {
+      "id": "source",
+      "label": "任务入口",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "service",
+      "label": "服务编排",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "sink",
+      "label": "结果汇聚",
+      "kind": "swimlane",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s1",
+      "label": "任务请求",
+      "kind": "process",
+      "container": "source"
+    },
+    {
+      "id": "s2",
+      "label": "策略选择",
+      "kind": "process",
+      "container": "source"
+    },
+    {
+      "id": "a",
+      "label": "分发中心",
+      "kind": "process",
+      "container": "service"
+    },
+    {
+      "id": "b1",
+      "label": "校验服务",
+      "kind": "process",
+      "container": "service"
+    },
+    {
+      "id": "b2",
+      "label": "资源服务",
+      "kind": "process",
+      "container": "service"
+    },
+    {
+      "id": "b3",
+      "label": "推理服务",
+      "kind": "process",
+      "container": "service"
+    },
+    {
+      "id": "b4",
+      "label": "审计服务",
+      "kind": "process",
+      "container": "service"
+    },
+    {
+      "id": "c",
+      "label": "汇聚归一",
+      "kind": "process",
+      "container": "service"
+    },
+    {
+      "id": "d1",
+      "label": "报告",
+      "kind": "output",
+      "container": "sink"
+    },
+    {
+      "id": "d2",
+      "label": "告警",
+      "kind": "output",
+      "container": "sink"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s1",
+      "target": "s2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s2",
+      "target": "a",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "a",
+      "target": "b1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a",
+      "target": "b2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a",
+      "target": "b3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a",
+      "target": "b4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b1",
+      "target": "c",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b2",
+      "target": "c",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b3",
+      "target": "c",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b4",
+      "target": "c",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "b3",
+      "target": "a",
+      "kind": "flow",
+      "label": "",
+      "evidence": "双向同步"
+    },
+    {
+      "source": "c",
+      "target": "d1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "c",
+      "target": "d2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "d2",
+      "target": "s1",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

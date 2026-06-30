@@ -1,0 +1,443 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "联合演训复盘评估流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从演训结束信号触发开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_read_data",
+      "kind": "process",
+      "label": "读取训练过程数据",
+      "evidence": "复盘评估系统读取训练计划库、过程记录库、装备状态库、通信保障记录和人工观察记录。",
+      "data_objects": [
+        "训练计划库",
+        "过程记录库",
+        "装备状态库",
+        "通信保障记录",
+        "人工观察记录"
+      ],
+      "visual_hint": "data_read",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_data_complete",
+      "kind": "decision",
+      "label": "判断数据是否全部到齐",
+      "evidence": "系统判断数据是否全部到齐。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_send_supplement",
+      "kind": "process",
+      "label": "发送补报通知并等待",
+      "evidence": "若数据未到齐，则向缺失数据来源发送补报通知，并等待补报；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_mark_missing_manual",
+      "kind": "process",
+      "label": "标记数据缺失并人工确认",
+      "evidence": "若超过补报时限仍未到齐，则标记数据缺失并进入人工确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_clean_align",
+      "kind": "process",
+      "label": "数据清洗和时间轴对齐",
+      "evidence": "数据到齐或人工确认后，系统进行数据清洗和时间轴对齐。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_abnormal",
+      "kind": "decision",
+      "label": "判断是否存在异常数据",
+      "evidence": "清洗过程中判断是否存在异常数据。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_submit_expert_confirm",
+      "kind": "process",
+      "label": "提交评估人员确认异常数据",
+      "evidence": "若存在异常数据，则将异常数据提交评估人员确认；确认有效的数据保留，确认无效的数据剔除并记录原因。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_gen_dimensions",
+      "kind": "process",
+      "label": "生成多个评估维度",
+      "evidence": "评估模型组件按训练目标生成多个评估维度，包括任务完成度、协同效率、装备保障状态、通信保障质量和安全管理情况。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_expert_review",
+      "kind": "decision",
+      "label": "判断是否需要专家评议",
+      "evidence": "系统判断是否需要专家评议。若评估结果存在较大分歧或关键指标低于阈值，则进入专家评议；否则进入自动生成复盘报告。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_expert_review",
+      "kind": "process",
+      "label": "专家评议并汇总意见",
+      "evidence": "专家评议环节由指挥、训练、保障和安全管理人员分别给出意见。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_consensus",
+      "kind": "decision",
+      "label": "判断是否形成一致结论",
+      "evidence": "系统汇总专家意见后，判断是否形成一致结论。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_second_review",
+      "kind": "process",
+      "label": "组织二次评议",
+      "evidence": "若未形成一致结论，则组织二次评议；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_gen_conclusion",
+      "kind": "process",
+      "label": "生成复盘结论",
+      "evidence": "若形成一致结论，则生成复盘结论。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_auto_gen_report",
+      "kind": "process",
+      "label": "自动生成复盘报告",
+      "evidence": "否则进入自动生成复盘报告。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_rectification",
+      "kind": "decision",
+      "label": "判断是否存在整改问题",
+      "evidence": "系统根据复盘结论判断是否存在整改问题。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_archive_output",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若不存在整改问题，则归档复盘报告并输出评估完成结果；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    },
+    {
+      "id": "n_gen_rectify_list",
+      "kind": "process",
+      "label": "生成整改清单并分发",
+      "evidence": "若存在整改问题，则生成整改清单并分发给责任单位。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_check_rectify_closed",
+      "kind": "decision",
+      "label": "判断整改是否闭环",
+      "evidence": "责任单位提交整改反馈后，系统判断整改是否闭环。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_track_remind",
+      "kind": "process",
+      "label": "继续跟踪并提醒责任单位",
+      "evidence": "若未闭环，则继续跟踪并提醒责任单位；",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_update_db_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "若已闭环，则更新整改状态，将复盘报告、评估指标和整改记录写入演训评估数据库。流程结束。",
+      "data_objects": [
+        "演训评估数据库"
+      ],
+      "visual_hint": "data_write",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_read_data",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从演训结束信号触发开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_read_data",
+      "target": "n_check_data_complete",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "复盘评估系统读取训练计划库、过程记录库、装备状态库、通信保障记录和人工观察记录。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_check_data_complete",
+      "target": "n_send_supplement",
+      "kind": "branch",
+      "label": "数据未到齐",
+      "evidence": "若数据未到齐，则向缺失数据来源发送补报通知，并等待补报；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e4",
+      "source": "n_check_data_complete",
+      "target": "n_mark_missing_manual",
+      "kind": "branch",
+      "label": "超过补报时限",
+      "evidence": "若超过补报时限仍未到齐，则标记数据缺失并进入人工确认。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_send_supplement",
+      "target": "n_check_data_complete",
+      "kind": "feedback",
+      "label": "等待补报",
+      "evidence": "若数据未到齐，则向缺失数据来源发送补报通知，并等待补报；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e6",
+      "source": "n_mark_missing_manual",
+      "target": "n_clean_align",
+      "kind": "control_flow",
+      "label": "人工确认",
+      "evidence": "数据到齐或人工确认后，系统进行数据清洗和时间轴对齐。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e7",
+      "source": "n_check_data_complete",
+      "target": "n_clean_align",
+      "kind": "control_flow",
+      "label": "数据到齐",
+      "evidence": "数据到齐或人工确认后，系统进行数据清洗和时间轴对齐。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e8",
+      "source": "n_clean_align",
+      "target": "n_check_abnormal",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "清洗过程中判断是否存在异常数据。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e9",
+      "source": "n_check_abnormal",
+      "target": "n_submit_expert_confirm",
+      "kind": "branch",
+      "label": "存在异常数据",
+      "evidence": "若存在异常数据，则将异常数据提交评估人员确认；确认有效的数据保留，确认无效的数据剔除并记录原因。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e10",
+      "source": "n_check_abnormal",
+      "target": "n_gen_dimensions",
+      "kind": "control_flow",
+      "label": "无异常数据",
+      "evidence": "清洗过程中判断是否存在异常数据。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e11",
+      "source": "n_submit_expert_confirm",
+      "target": "n_gen_dimensions",
+      "kind": "control_flow",
+      "label": "确认处理完成",
+      "evidence": "若存在异常数据，则将异常数据提交评估人员确认；确认有效的数据保留，确认无效的数据剔除并记录原因。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e12",
+      "source": "n_gen_dimensions",
+      "target": "n_check_expert_review",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "评估模型组件按训练目标生成多个评估维度，包括任务完成度、协同效率、装备保障状态、通信保障质量和安全管理情况。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e13",
+      "source": "n_check_expert_review",
+      "target": "n_expert_review",
+      "kind": "branch",
+      "label": "需要专家评议",
+      "evidence": "系统判断是否需要专家评议。若评估结果存在较大分歧或关键指标低于阈值，则进入专家评议；否则进入自动生成复盘报告。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e14",
+      "source": "n_check_expert_review",
+      "target": "n_auto_gen_report",
+      "kind": "branch",
+      "label": "不需要专家评议",
+      "evidence": "系统判断是否需要专家评议。若评估结果存在较大分歧或关键指标低于阈值，则进入专家评议；否则进入自动生成复盘报告。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e15",
+      "source": "n_expert_review",
+      "target": "n_check_consensus",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统汇总专家意见后，判断是否形成一致结论。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e16",
+      "source": "n_check_consensus",
+      "target": "n_second_review",
+      "kind": "branch",
+      "label": "未形成一致结论",
+      "evidence": "若未形成一致结论，则组织二次评议；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e17",
+      "source": "n_second_review",
+      "target": "n_expert_review",
+      "kind": "feedback",
+      "label": "二次评议",
+      "evidence": "若未形成一致结论，则组织二次评议；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e18",
+      "source": "n_check_consensus",
+      "target": "n_gen_conclusion",
+      "kind": "branch",
+      "label": "形成一致结论",
+      "evidence": "若形成一致结论，则生成复盘结论。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e19",
+      "source": "n_gen_conclusion",
+      "target": "n_check_rectification",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统根据复盘结论判断是否存在整改问题。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e20",
+      "source": "n_auto_gen_report",
+      "target": "n_check_rectification",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "否则进入自动生成复盘报告。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e21",
+      "source": "n_check_rectification",
+      "target": "n_archive_output",
+      "kind": "branch",
+      "label": "不存在整改问题",
+      "evidence": "若不存在整改问题，则归档复盘报告并输出评估完成结果；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e22",
+      "source": "n_check_rectification",
+      "target": "n_gen_rectify_list",
+      "kind": "branch",
+      "label": "存在整改问题",
+      "evidence": "若存在整改问题，则生成整改清单并分发给责任单位。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e23",
+      "source": "n_gen_rectify_list",
+      "target": "n_check_rectify_closed",
+      "kind": "control_flow",
+      "label": "提交整改反馈",
+      "evidence": "责任单位提交整改反馈后，系统判断整改是否闭环。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e24",
+      "source": "n_check_rectify_closed",
+      "target": "n_track_remind",
+      "kind": "branch",
+      "label": "未闭环",
+      "evidence": "若未闭环，则继续跟踪并提醒责任单位；",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e25",
+      "source": "n_track_remind",
+      "target": "n_check_rectify_closed",
+      "kind": "feedback",
+      "label": "继续跟踪",
+      "evidence": "若未闭环，则继续跟踪并提醒责任单位；",
+      "relation_type": "feedback"
+    },
+    {
+      "id": "e26",
+      "source": "n_check_rectify_closed",
+      "target": "n_update_db_end",
+      "kind": "branch",
+      "label": "已闭环",
+      "evidence": "若已闭环，则更新整改状态，将复盘报告、评估指标和整改记录写入演训评估数据库。流程结束。",
+      "relation_type": "branch"
+    }
+  ],
+  "layout_constraints": {}
+}

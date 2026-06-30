@@ -1,0 +1,275 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock Swimlane 9",
+  "containers": [
+    {
+      "id": "s9_l0",
+      "label": "泳道1模块",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "s9_l1",
+      "label": "泳道2模块",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "s9_l2",
+      "label": "泳道3模块",
+      "kind": "swimlane",
+      "color": "orange"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s9_0_0",
+      "label": "L1-1",
+      "kind": "process",
+      "container": "s9_l0"
+    },
+    {
+      "id": "s9_0_1",
+      "label": "L1-2",
+      "kind": "data_store",
+      "container": "s9_l0"
+    },
+    {
+      "id": "s9_0_2",
+      "label": "L1-3",
+      "kind": "process",
+      "container": "s9_l0"
+    },
+    {
+      "id": "s9_0_3",
+      "label": "L1-4",
+      "kind": "process",
+      "container": "s9_l0"
+    },
+    {
+      "id": "s9_0_4",
+      "label": "L1-5",
+      "kind": "process",
+      "container": "s9_l0"
+    },
+    {
+      "id": "s9_1_0",
+      "label": "L2-1",
+      "kind": "process",
+      "container": "s9_l1"
+    },
+    {
+      "id": "s9_1_1",
+      "label": "L2-2",
+      "kind": "process",
+      "container": "s9_l1"
+    },
+    {
+      "id": "s9_1_2",
+      "label": "L2-3",
+      "kind": "process",
+      "container": "s9_l1"
+    },
+    {
+      "id": "s9_1_3",
+      "label": "L2-4",
+      "kind": "process",
+      "container": "s9_l1"
+    },
+    {
+      "id": "s9_1_4",
+      "label": "L2-5",
+      "kind": "control",
+      "container": "s9_l1"
+    },
+    {
+      "id": "s9_1_5",
+      "label": "L2-6",
+      "kind": "control",
+      "container": "s9_l1"
+    },
+    {
+      "id": "s9_2_0",
+      "label": "L3-1",
+      "kind": "process",
+      "container": "s9_l2"
+    },
+    {
+      "id": "s9_2_1",
+      "label": "L3-2",
+      "kind": "process",
+      "container": "s9_l2"
+    },
+    {
+      "id": "s9_2_2",
+      "label": "L3-3",
+      "kind": "process",
+      "container": "s9_l2"
+    },
+    {
+      "id": "s9_2_3",
+      "label": "L3-4",
+      "kind": "process",
+      "container": "s9_l2"
+    },
+    {
+      "id": "s9_2_4",
+      "label": "L3-5",
+      "kind": "process",
+      "container": "s9_l2"
+    },
+    {
+      "id": "s9_2_5",
+      "label": "L3-6",
+      "kind": "process",
+      "container": "s9_l2"
+    },
+    {
+      "id": "s9_2_6",
+      "label": "L3-7",
+      "kind": "output",
+      "container": "s9_l2"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s9_0_0",
+      "target": "s9_0_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_0_1",
+      "target": "s9_0_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_0_2",
+      "target": "s9_0_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_0_3",
+      "target": "s9_0_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_0_3",
+      "target": "s9_0_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s9_1_0",
+      "target": "s9_1_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_1_1",
+      "target": "s9_1_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_1_2",
+      "target": "s9_1_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_1_3",
+      "target": "s9_1_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_1_4",
+      "target": "s9_1_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_1_3",
+      "target": "s9_1_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s9_2_0",
+      "target": "s9_2_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_2_1",
+      "target": "s9_2_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_2_2",
+      "target": "s9_2_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_2_3",
+      "target": "s9_2_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_2_4",
+      "target": "s9_2_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_2_5",
+      "target": "s9_2_6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s9_2_3",
+      "target": "s9_2_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s9_0_1",
+      "target": "s9_1_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s9_1_2",
+      "target": "s9_0_2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s9_1_1",
+      "target": "s9_2_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s9_2_2",
+      "target": "s9_1_2",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s9_2_3",
+      "target": "s9_0_0",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

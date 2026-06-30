@@ -1,0 +1,306 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock 01 密集循环控制泳道图",
+  "containers": [
+    {
+      "id": "planning",
+      "label": "规划模型库",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "control",
+      "label": "实验控制",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "analysis",
+      "label": "分析评估",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "bus",
+      "label": "Kafka 消息总线",
+      "kind": "bus",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p1",
+      "label": "模型导入",
+      "kind": "process",
+      "container": "planning"
+    },
+    {
+      "id": "p2",
+      "label": "格式校验",
+      "kind": "process",
+      "container": "planning"
+    },
+    {
+      "id": "p3",
+      "label": "发布部署",
+      "kind": "process",
+      "container": "planning"
+    },
+    {
+      "id": "p4",
+      "label": "AI 助手",
+      "kind": "component",
+      "container": "planning"
+    },
+    {
+      "id": "c1",
+      "label": "创建实验",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c2",
+      "label": "资源配置",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c3",
+      "label": "实验启动",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c4",
+      "label": "自检/加载",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c5",
+      "label": "态势更新",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c6",
+      "label": "推演引擎核心",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c7",
+      "label": "数据采集",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c8",
+      "label": "暂停/继续",
+      "kind": "control",
+      "container": "control"
+    },
+    {
+      "id": "c9",
+      "label": "倍速/跳转",
+      "kind": "control",
+      "container": "control"
+    },
+    {
+      "id": "c10",
+      "label": "人工干预",
+      "kind": "control",
+      "container": "control"
+    },
+    {
+      "id": "c11",
+      "label": "终止归档",
+      "kind": "process",
+      "container": "control"
+    },
+    {
+      "id": "c12",
+      "label": "运行态势数据流",
+      "kind": "output",
+      "container": "control"
+    },
+    {
+      "id": "a1",
+      "label": "评估任务",
+      "kind": "process",
+      "container": "analysis"
+    },
+    {
+      "id": "a2",
+      "label": "指标映射",
+      "kind": "data_store",
+      "container": "analysis"
+    },
+    {
+      "id": "a3",
+      "label": "报告生成",
+      "kind": "process",
+      "container": "analysis"
+    },
+    {
+      "id": "a4",
+      "label": "优化反馈",
+      "kind": "output",
+      "container": "analysis"
+    },
+    {
+      "id": "bus",
+      "label": "Kafka 消息总线",
+      "kind": "bus",
+      "container": "bus"
+    }
+  ],
+  "edges": [
+    {
+      "source": "p1",
+      "target": "p2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "p2",
+      "target": "p3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "p3",
+      "target": "p4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "p4",
+      "target": "p3",
+      "kind": "flow",
+      "label": "",
+      "evidence": "双向协作"
+    },
+    {
+      "source": "p3",
+      "target": "c1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "c6",
+      "target": "p4",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "c1",
+      "target": "c2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c2",
+      "target": "c3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c3",
+      "target": "c4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c4",
+      "target": "c7",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c5",
+      "target": "c6",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "c6",
+      "target": "c7",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "c7",
+      "target": "c5",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "c8",
+      "target": "c6",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "c9",
+      "target": "c6",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "c10",
+      "target": "c6",
+      "kind": "control",
+      "label": ""
+    },
+    {
+      "source": "c7",
+      "target": "c11",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c11",
+      "target": "c12",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "c12",
+      "target": "a1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "c12",
+      "target": "bus",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "a1",
+      "target": "a2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a2",
+      "target": "a3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a3",
+      "target": "a4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "a4",
+      "target": "p4",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

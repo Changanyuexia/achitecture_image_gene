@@ -1,0 +1,185 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock DFD 9",
+  "containers": [
+    {
+      "id": "d9_external",
+      "label": "外部任务系统",
+      "kind": "external_group",
+      "color": "blue",
+      "layout": {
+        "role": "vertical_external"
+      }
+    },
+    {
+      "id": "d9_model",
+      "label": "模型数据域",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "d9_control",
+      "label": "控制数据域",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "d9_analysis",
+      "label": "分析数据域",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "d9_resource",
+      "label": "共享数据资源",
+      "kind": "external_group",
+      "color": "purple",
+      "layout": {
+        "role": "bottom_resource"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "d9_m_store",
+      "label": "模型库",
+      "kind": "data_store",
+      "container": "d9_model"
+    },
+    {
+      "id": "d9_m_train",
+      "label": "模型训练",
+      "kind": "process",
+      "container": "d9_model"
+    },
+    {
+      "id": "d9_m_agent",
+      "label": "AI 助手",
+      "kind": "component",
+      "container": "d9_model"
+    },
+    {
+      "id": "d9_c_console",
+      "label": "实验控制台",
+      "kind": "process",
+      "container": "d9_control"
+    },
+    {
+      "id": "d9_c_resource",
+      "label": "资源监控",
+      "kind": "process",
+      "container": "d9_control"
+    },
+    {
+      "id": "d9_c_runner",
+      "label": "运行规划",
+      "kind": "process",
+      "container": "d9_control"
+    },
+    {
+      "id": "d9_a_collect",
+      "label": "实验数据采集",
+      "kind": "process",
+      "container": "d9_analysis"
+    },
+    {
+      "id": "d9_a_metric",
+      "label": "指标体系库",
+      "kind": "data_store",
+      "container": "d9_analysis"
+    },
+    {
+      "id": "d9_a_eval",
+      "label": "实验分析评估",
+      "kind": "process",
+      "container": "d9_analysis"
+    },
+    {
+      "id": "d9_resource_node",
+      "label": "基础数据",
+      "kind": "data_store",
+      "container": "d9_resource"
+    },
+    {
+      "id": "d9_external_node",
+      "label": "任务系统",
+      "kind": "external",
+      "container": "d9_external"
+    }
+  ],
+  "edges": [
+    {
+      "source": "d9_m_store",
+      "target": "d9_m_train",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_m_train",
+      "target": "d9_m_agent",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_m_agent",
+      "target": "d9_c_console",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "d9_c_console",
+      "target": "d9_c_resource",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "d9_c_resource",
+      "target": "d9_c_runner",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "d9_c_runner",
+      "target": "d9_a_collect",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "d9_a_collect",
+      "target": "d9_a_metric",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_a_metric",
+      "target": "d9_a_eval",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_resource_node",
+      "target": "d9_m_store",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_resource_node",
+      "target": "d9_c_console",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_resource_node",
+      "target": "d9_a_eval",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d9_external_node",
+      "target": "d9_m_store",
+      "kind": "data",
+      "label": ""
+    }
+  ]
+}

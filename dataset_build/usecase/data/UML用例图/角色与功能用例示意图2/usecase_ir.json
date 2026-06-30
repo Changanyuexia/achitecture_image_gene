@@ -1,0 +1,111 @@
+{
+  "schema_version": "use_case_ir/v1",
+  "diagram_type": "UML用例图",
+  "title": "图2 角色与功能用例示意图2",
+  "system": {
+    "id": "dataset_manage_system",
+    "label": "数据集管理功能"
+  },
+  "actors": [
+    {
+      "id": "user",
+      "label": "用户",
+      "side": "left"
+    }
+  ],
+  "use_cases": [
+    {
+      "id": "dataset_basic_manage",
+      "label": "数据集基本信息管理",
+      "group": "dataset_manage_system",
+      "evidence": "预览、新增、编辑、删除和查询"
+    },
+    {
+      "id": "add_dataset",
+      "label": "新增",
+      "group": "dataset_manage_system"
+    },
+    {
+      "id": "delete_dataset",
+      "label": "删除",
+      "group": "dataset_manage_system"
+    },
+    {
+      "id": "edit_dataset",
+      "label": "编辑",
+      "group": "dataset_manage_system"
+    },
+    {
+      "id": "query_dataset",
+      "label": "查询",
+      "group": "dataset_manage_system"
+    },
+    {
+      "id": "preview_dataset",
+      "label": "预览",
+      "group": "dataset_manage_system"
+    },
+    {
+      "id": "preprocess",
+      "label": "数据预处理",
+      "group": "dataset_manage_system",
+      "evidence": "脏数据检测、数据缺失值填充、野值剔除、正态分析、平滑滤波等"
+    },
+    {
+      "id": "correlation",
+      "label": "相关性分析",
+      "group": "dataset_manage_system",
+      "evidence": "对数据进行相关性分析"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "source": "user",
+      "target": "dataset_basic_manage",
+      "kind": "association"
+    },
+    {
+      "id": "r2",
+      "source": "user",
+      "target": "preprocess",
+      "kind": "association"
+    },
+    {
+      "id": "r3",
+      "source": "user",
+      "target": "correlation",
+      "kind": "association"
+    },
+    {
+      "id": "r4",
+      "source": "dataset_basic_manage",
+      "target": "add_dataset",
+      "kind": "include"
+    },
+    {
+      "id": "r5",
+      "source": "dataset_basic_manage",
+      "target": "delete_dataset",
+      "kind": "include"
+    },
+    {
+      "id": "r6",
+      "source": "dataset_basic_manage",
+      "target": "edit_dataset",
+      "kind": "include"
+    },
+    {
+      "id": "r7",
+      "source": "dataset_basic_manage",
+      "target": "query_dataset",
+      "kind": "include"
+    },
+    {
+      "id": "r8",
+      "source": "dataset_basic_manage",
+      "target": "preview_dataset",
+      "kind": "include"
+    }
+  ]
+}

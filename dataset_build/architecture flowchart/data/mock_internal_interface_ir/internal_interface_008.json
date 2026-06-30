@@ -1,0 +1,111 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "内部接口通信拓扑图",
+  "layout_profile": "internal_interface",
+  "title": "Mock 内部接口通信拓扑图 008",
+  "system_label": "系统边界",
+  "nodes": [
+    {
+      "id": "external",
+      "label": "外部环境",
+      "kind": "external"
+    },
+    {
+      "id": "entry",
+      "label": "数据接入模块1",
+      "kind": "process"
+    },
+    {
+      "id": "hub",
+      "label": "核心处理模块4",
+      "kind": "process"
+    },
+    {
+      "id": "side",
+      "label": "资源管理模块3",
+      "kind": "process"
+    },
+    {
+      "id": "report",
+      "label": "报告输出模块3",
+      "kind": "process"
+    },
+    {
+      "id": "up1",
+      "label": "建模服务1",
+      "kind": "process"
+    },
+    {
+      "id": "up2",
+      "label": "建模服务2",
+      "kind": "process"
+    },
+    {
+      "id": "result",
+      "label": "结果分析模块2",
+      "kind": "process"
+    }
+  ],
+  "edges": [
+    {
+      "source": "external",
+      "target": "entry",
+      "kind": "flow"
+    },
+    {
+      "source": "entry",
+      "target": "up1",
+      "kind": "flow"
+    },
+    {
+      "source": "hub",
+      "target": "report",
+      "kind": "flow"
+    },
+    {
+      "source": "hub",
+      "target": "side",
+      "kind": "flow"
+    },
+    {
+      "source": "report",
+      "target": "side",
+      "kind": "flow"
+    },
+    {
+      "source": "entry",
+      "target": "hub",
+      "kind": "flow"
+    },
+    {
+      "source": "up1",
+      "target": "hub",
+      "kind": "flow"
+    },
+    {
+      "source": "up2",
+      "target": "hub",
+      "kind": "flow"
+    },
+    {
+      "source": "up2",
+      "target": "side",
+      "kind": "flow"
+    },
+    {
+      "source": "up1",
+      "target": "up2",
+      "kind": "flow"
+    },
+    {
+      "source": "hub",
+      "target": "result",
+      "kind": "flow"
+    },
+    {
+      "source": "result",
+      "target": "report",
+      "kind": "flow"
+    }
+  ]
+}

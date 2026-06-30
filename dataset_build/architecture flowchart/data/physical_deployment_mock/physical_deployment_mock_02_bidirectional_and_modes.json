@@ -1,0 +1,39 @@
+{
+  "schema_version": "physical_deployment_ir/v1",
+  "diagram_type": "物理部署架构图",
+  "title": "Mock 02 双向与部署模式图",
+  "zones": [
+    {"id": "edge", "label": "边缘接入", "color": "blue", "order": 1, "placement": "top"},
+    {"id": "compute", "label": "计算服务", "color": "green", "order": 2, "placement": "top"},
+    {"id": "model", "label": "模型推理", "color": "orange", "order": 3, "placement": "top"},
+    {"id": "resource", "label": "资源存储", "color": "purple", "order": 4, "placement": "top"},
+    {"id": "mode", "label": "部署规模", "color": "gray", "order": 5, "placement": "bottom"}
+  ],
+  "nodes": [
+    {"id": "cdn", "label": "边缘代理", "kind": "network", "zone": "edge"},
+    {"id": "firewall", "label": "防火墙", "kind": "network", "zone": "edge"},
+    {"id": "scheduler", "label": "调度服务", "kind": "server", "zone": "compute"},
+    {"id": "worker", "label": "任务工作节点", "kind": "server", "zone": "compute"},
+    {"id": "inference", "label": "推理服务", "kind": "compute", "zone": "model"},
+    {"id": "embedding", "label": "向量服务", "kind": "compute", "zone": "model"},
+    {"id": "vector_db", "label": "向量数据库", "kind": "database", "zone": "resource"},
+    {"id": "object_store", "label": "对象存储", "kind": "storage", "zone": "resource"},
+    {"id": "single", "label": "单机模式", "kind": "ops", "zone": "mode"},
+    {"id": "small", "label": "小集群模式", "kind": "ops", "zone": "mode"},
+    {"id": "large", "label": "大集群模式", "kind": "ops", "zone": "mode"}
+  ],
+  "edges": [
+    {"source": "cdn", "target": "firewall", "kind": "network", "label": ""},
+    {"source": "firewall", "target": "scheduler", "kind": "network", "label": ""},
+    {"source": "scheduler", "target": "worker", "kind": "service", "label": ""},
+    {"source": "worker", "target": "scheduler", "kind": "service", "label": ""},
+    {"source": "worker", "target": "inference", "kind": "service", "label": ""},
+    {"source": "worker", "target": "embedding", "kind": "service", "label": ""},
+    {"source": "inference", "target": "vector_db", "kind": "data", "label": ""},
+    {"source": "embedding", "target": "vector_db", "kind": "data", "label": ""},
+    {"source": "inference", "target": "object_store", "kind": "data", "label": ""},
+    {"source": "single", "target": "scheduler", "kind": "management", "label": ""},
+    {"source": "small", "target": "worker", "kind": "management", "label": ""},
+    {"source": "large", "target": "inference", "kind": "management", "label": ""}
+  ]
+}

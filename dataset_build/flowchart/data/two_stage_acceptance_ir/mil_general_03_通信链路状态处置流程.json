@@ -1,0 +1,446 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统/功能逻辑流程图",
+  "visual_profile": "flowchart",
+  "title": "通信链路状态处置流程",
+  "containers": [],
+  "nodes": [
+    {
+      "id": "n_start",
+      "kind": "start",
+      "label": "开始",
+      "evidence": "流程从链路状态监测开始。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "start"
+    },
+    {
+      "id": "n_monitor",
+      "kind": "process",
+      "label": "周期性采集链路状态数据",
+      "evidence": "通信监控组件周期性采集链路时延、丢包率、在线状态和备用链路状态",
+      "data_objects": [
+        "链路时延",
+        "丢包率",
+        "在线状态",
+        "备用链路状态"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_write_db",
+      "kind": "process",
+      "label": "写入链路状态数据库",
+      "evidence": "并将采集数据写入链路状态数据库。",
+      "data_objects": [
+        "链路状态数据库"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_main",
+      "kind": "decision",
+      "label": "判断主链路是否正常",
+      "evidence": "系统判断主链路是否正常。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_update_health",
+      "kind": "process",
+      "label": "更新链路健康状态",
+      "evidence": "若主链路正常，则更新链路健康状态",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_out_normal",
+      "kind": "output",
+      "label": "输出链路正常报告",
+      "evidence": "输出链路正常报告",
+      "data_objects": [
+        "链路正常报告"
+      ],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_dec_backup",
+      "kind": "decision",
+      "label": "判断是否存在可用备用链路",
+      "evidence": "系统继续判断是否存在可用备用链路。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_switch_backup",
+      "kind": "process",
+      "label": "切换到备用链路",
+      "evidence": "若存在备用链路，则切换到备用链路",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_recover",
+      "kind": "decision",
+      "label": "验证切换后通信是否恢复",
+      "evidence": "并验证切换后通信是否恢复。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_log_switch",
+      "kind": "process",
+      "label": "记录切换事件",
+      "evidence": "若通信恢复，则记录切换事件",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_out_recover",
+      "kind": "output",
+      "label": "输出链路恢复结果",
+      "evidence": "输出链路恢复结果",
+      "data_objects": [
+        "链路恢复结果"
+      ],
+      "visual_hint": "",
+      "semantic_type": "output"
+    },
+    {
+      "id": "n_gen_alert",
+      "kind": "process",
+      "label": "生成通信告警单",
+      "evidence": "若不存在可用备用链路，或备用链路切换后仍未恢复，系统生成通信告警单。",
+      "data_objects": [
+        "通信告警单"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_manual_confirm",
+      "kind": "process",
+      "label": "人工确认告警",
+      "evidence": "通信值班员接收告警单后进行人工确认。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_confirm",
+      "kind": "decision",
+      "label": "判断确认结果",
+      "evidence": "若确认为误报，则关闭告警并记录误报原因；若确认为故障，则派发维修任务并持续跟踪处置状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_close_false",
+      "kind": "process",
+      "label": "关闭告警并记录误报原因",
+      "evidence": "若确认为误报，则关闭告警并记录误报原因",
+      "data_objects": [
+        "误报原因"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dispatch_repair",
+      "kind": "process",
+      "label": "派发维修任务并持续跟踪处置状态",
+      "evidence": "若确认为故障，则派发维修任务并持续跟踪处置状态。",
+      "data_objects": [
+        "维修任务",
+        "处置状态"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_recollect",
+      "kind": "process",
+      "label": "再次采集链路状态",
+      "evidence": "维修完成后，系统再次采集链路状态。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_dec_final",
+      "kind": "decision",
+      "label": "判断状态是否恢复正常",
+      "evidence": "若状态恢复正常，则关闭告警；若仍异常，则升级告警等级并通知上级通信保障席位。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "decision"
+    },
+    {
+      "id": "n_close_alert",
+      "kind": "process",
+      "label": "关闭告警",
+      "evidence": "若状态恢复正常，则关闭告警",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_upgrade_alert",
+      "kind": "process",
+      "label": "升级告警等级并通知上级通信保障席位",
+      "evidence": "若仍异常，则升级告警等级并通知上级通信保障席位。",
+      "data_objects": [
+        "告警等级"
+      ],
+      "visual_hint": "",
+      "semantic_type": "process"
+    },
+    {
+      "id": "n_end",
+      "kind": "end",
+      "label": "结束",
+      "evidence": "流程结束于告警关闭或升级处置。",
+      "data_objects": [],
+      "visual_hint": "",
+      "semantic_type": "end"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "n_start",
+      "target": "n_monitor",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程从链路状态监测开始。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e2",
+      "source": "n_monitor",
+      "target": "n_write_db",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "并将采集数据写入链路状态数据库。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e3",
+      "source": "n_write_db",
+      "target": "n_dec_main",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "系统判断主链路是否正常。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e4",
+      "source": "n_dec_main",
+      "target": "n_update_health",
+      "kind": "branch",
+      "label": "主链路正常",
+      "evidence": "若主链路正常，则更新链路健康状态",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e5",
+      "source": "n_update_health",
+      "target": "n_out_normal",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "输出链路正常报告",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e6",
+      "source": "n_out_normal",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e7",
+      "source": "n_dec_main",
+      "target": "n_dec_backup",
+      "kind": "branch",
+      "label": "主链路异常",
+      "evidence": "若主链路异常，系统继续判断是否存在可用备用链路。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e8",
+      "source": "n_dec_backup",
+      "target": "n_switch_backup",
+      "kind": "branch",
+      "label": "存在备用链路",
+      "evidence": "若存在备用链路，则切换到备用链路",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e9",
+      "source": "n_switch_backup",
+      "target": "n_dec_recover",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "并验证切换后通信是否恢复。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e10",
+      "source": "n_dec_recover",
+      "target": "n_log_switch",
+      "kind": "branch",
+      "label": "通信恢复",
+      "evidence": "若通信恢复，则记录切换事件",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e11",
+      "source": "n_log_switch",
+      "target": "n_out_recover",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "输出链路恢复结果",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e12",
+      "source": "n_out_recover",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e13",
+      "source": "n_dec_backup",
+      "target": "n_gen_alert",
+      "kind": "branch",
+      "label": "不存在备用链路",
+      "evidence": "若不存在可用备用链路，或备用链路切换后仍未恢复，系统生成通信告警单。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e14",
+      "source": "n_dec_recover",
+      "target": "n_gen_alert",
+      "kind": "branch",
+      "label": "未恢复",
+      "evidence": "若不存在可用备用链路，或备用链路切换后仍未恢复，系统生成通信告警单。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e15",
+      "source": "n_gen_alert",
+      "target": "n_manual_confirm",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "通信值班员接收告警单后进行人工确认。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e16",
+      "source": "n_manual_confirm",
+      "target": "n_dec_confirm",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若确认为误报，则关闭告警并记录误报原因；若确认为故障，则派发维修任务并持续跟踪处置状态。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e17",
+      "source": "n_dec_confirm",
+      "target": "n_close_false",
+      "kind": "branch",
+      "label": "确认为误报",
+      "evidence": "若确认为误报，则关闭告警并记录误报原因",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e18",
+      "source": "n_close_false",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束于告警关闭或升级处置。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e19",
+      "source": "n_dec_confirm",
+      "target": "n_dispatch_repair",
+      "kind": "branch",
+      "label": "确认为故障",
+      "evidence": "若确认为故障，则派发维修任务并持续跟踪处置状态。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e20",
+      "source": "n_dispatch_repair",
+      "target": "n_recollect",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "维修完成后，系统再次采集链路状态。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e21",
+      "source": "n_recollect",
+      "target": "n_dec_final",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "若状态恢复正常，则关闭告警；若仍异常，则升级告警等级并通知上级通信保障席位。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e22",
+      "source": "n_dec_final",
+      "target": "n_close_alert",
+      "kind": "branch",
+      "label": "状态恢复正常",
+      "evidence": "若状态恢复正常，则关闭告警",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e23",
+      "source": "n_close_alert",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束于告警关闭或升级处置。",
+      "relation_type": "control_flow"
+    },
+    {
+      "id": "e24",
+      "source": "n_dec_final",
+      "target": "n_upgrade_alert",
+      "kind": "branch",
+      "label": "仍异常",
+      "evidence": "若仍异常，则升级告警等级并通知上级通信保障席位。",
+      "relation_type": "branch"
+    },
+    {
+      "id": "e25",
+      "source": "n_upgrade_alert",
+      "target": "n_end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "流程结束于告警关闭或升级处置。",
+      "relation_type": "control_flow"
+    }
+  ],
+  "layout_constraints": {}
+}

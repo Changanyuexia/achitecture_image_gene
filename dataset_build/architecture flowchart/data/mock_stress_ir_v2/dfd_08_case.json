@@ -1,0 +1,170 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock DFD 8",
+  "containers": [
+    {
+      "id": "d8_model",
+      "label": "模型数据域",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "d8_control",
+      "label": "控制数据域",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "d8_analysis",
+      "label": "分析数据域",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "d8_resource",
+      "label": "共享数据资源",
+      "kind": "external_group",
+      "color": "purple",
+      "layout": {
+        "role": "bottom_resource"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "d8_m_store",
+      "label": "模型库",
+      "kind": "data_store",
+      "container": "d8_model"
+    },
+    {
+      "id": "d8_m_train",
+      "label": "模型训练",
+      "kind": "process",
+      "container": "d8_model"
+    },
+    {
+      "id": "d8_m_agent",
+      "label": "AI 助手",
+      "kind": "component",
+      "container": "d8_model"
+    },
+    {
+      "id": "d8_c_console",
+      "label": "实验控制台",
+      "kind": "process",
+      "container": "d8_control"
+    },
+    {
+      "id": "d8_c_resource",
+      "label": "资源监控",
+      "kind": "process",
+      "container": "d8_control"
+    },
+    {
+      "id": "d8_c_runner",
+      "label": "运行规划",
+      "kind": "process",
+      "container": "d8_control"
+    },
+    {
+      "id": "d8_a_collect",
+      "label": "实验数据采集",
+      "kind": "process",
+      "container": "d8_analysis"
+    },
+    {
+      "id": "d8_a_metric",
+      "label": "指标体系库",
+      "kind": "data_store",
+      "container": "d8_analysis"
+    },
+    {
+      "id": "d8_a_eval",
+      "label": "实验分析评估",
+      "kind": "process",
+      "container": "d8_analysis"
+    },
+    {
+      "id": "d8_resource_node",
+      "label": "基础数据",
+      "kind": "data_store",
+      "container": "d8_resource"
+    }
+  ],
+  "edges": [
+    {
+      "source": "d8_m_store",
+      "target": "d8_m_train",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_m_train",
+      "target": "d8_m_agent",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_m_agent",
+      "target": "d8_c_console",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "d8_c_console",
+      "target": "d8_c_resource",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "d8_c_resource",
+      "target": "d8_c_runner",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "d8_c_runner",
+      "target": "d8_a_collect",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "d8_a_collect",
+      "target": "d8_a_metric",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_a_metric",
+      "target": "d8_a_eval",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_resource_node",
+      "target": "d8_m_store",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_resource_node",
+      "target": "d8_c_console",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_resource_node",
+      "target": "d8_a_eval",
+      "kind": "data",
+      "label": ""
+    },
+    {
+      "source": "d8_a_eval",
+      "target": "d8_c_resource",
+      "kind": "feedback",
+      "label": ""
+    }
+  ]
+}

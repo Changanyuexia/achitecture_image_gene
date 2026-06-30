@@ -1,0 +1,66 @@
+[
+  {
+    "index": 2,
+    "caption": "图 3-2 系统总体架构图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/02_图_3-2_系统总体架构图.md",
+    "media": [
+      "media/image2.png"
+    ]
+  },
+  {
+    "index": 3,
+    "caption": "图 3-3 功能架构设计图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/03_图_3-3_功能架构设计图.md",
+    "media": [
+      "media/image3.png"
+    ]
+  },
+  {
+    "index": 4,
+    "caption": "图 3-4 数据架构设计图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/04_图_3-4_数据架构设计图.md",
+    "media": [
+      "media/image4.png"
+    ]
+  },
+  {
+    "index": 5,
+    "caption": "图 3-5 技术架构设计图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/05_图_3-5_技术架构设计图.md",
+    "media": [
+      "media/image5.png"
+    ]
+  },
+  {
+    "index": 8,
+    "caption": "图 3-8 系统部署架构图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/08_图_3-8_系统部署架构图.md",
+    "media": [
+      "media/image8.png"
+    ]
+  },
+  {
+    "index": 11,
+    "caption": "图 3-11 功能/性能指标实现路径图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/11_图_3-11_功能_性能指标实现路径图.md",
+    "media": [
+      "media/image11.png"
+    ]
+  },
+  {
+    "index": 12,
+    "caption": "图 3-12 技术路线总览图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/12_图_3-12_技术路线总览图.md",
+    "media": [
+      "media/image12.png"
+    ]
+  },
+  {
+    "index": 18,
+    "caption": "图 4-2 项目关键路径分析图",
+    "path": "dataset_build/docx_20260626_investigation/architecture_md_short/18_图_4-2_项目关键路径分析图.md",
+    "media": [
+      "media/image18.png"
+    ]
+  }
+]

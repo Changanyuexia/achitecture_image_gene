@@ -1,0 +1,353 @@
+{
+  "schema_version": "architecture_flowchart_ir/v1",
+  "diagram_type": "架构流程图",
+  "title": "Mock Swimlane 10",
+  "containers": [
+    {
+      "id": "s10_l0",
+      "label": "泳道1模块",
+      "kind": "swimlane",
+      "color": "blue"
+    },
+    {
+      "id": "s10_l1",
+      "label": "泳道2模块",
+      "kind": "swimlane",
+      "color": "green"
+    },
+    {
+      "id": "s10_l2",
+      "label": "泳道3模块",
+      "kind": "swimlane",
+      "color": "orange"
+    },
+    {
+      "id": "s10_l3",
+      "label": "泳道4模块",
+      "kind": "swimlane",
+      "color": "purple"
+    },
+    {
+      "id": "s10_bus",
+      "label": "事件总线",
+      "kind": "bus",
+      "color": "dark"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s10_0_0",
+      "label": "L1-1",
+      "kind": "process",
+      "container": "s10_l0"
+    },
+    {
+      "id": "s10_0_1",
+      "label": "L1-2",
+      "kind": "process",
+      "container": "s10_l0"
+    },
+    {
+      "id": "s10_0_2",
+      "label": "L1-3",
+      "kind": "process",
+      "container": "s10_l0"
+    },
+    {
+      "id": "s10_0_3",
+      "label": "L1-4",
+      "kind": "process",
+      "container": "s10_l0"
+    },
+    {
+      "id": "s10_0_4",
+      "label": "L1-5",
+      "kind": "process",
+      "container": "s10_l0"
+    },
+    {
+      "id": "s10_0_5",
+      "label": "L1-6",
+      "kind": "process",
+      "container": "s10_l0"
+    },
+    {
+      "id": "s10_1_0",
+      "label": "L2-1",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_1_1",
+      "label": "L2-2",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_1_2",
+      "label": "L2-3",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_1_3",
+      "label": "L2-4",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_1_4",
+      "label": "L2-5",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_1_5",
+      "label": "L2-6",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_1_6",
+      "label": "L2-7",
+      "kind": "process",
+      "container": "s10_l1"
+    },
+    {
+      "id": "s10_2_0",
+      "label": "L3-1",
+      "kind": "process",
+      "container": "s10_l2"
+    },
+    {
+      "id": "s10_2_1",
+      "label": "L3-2",
+      "kind": "data_store",
+      "container": "s10_l2"
+    },
+    {
+      "id": "s10_2_2",
+      "label": "L3-3",
+      "kind": "process",
+      "container": "s10_l2"
+    },
+    {
+      "id": "s10_2_3",
+      "label": "L3-4",
+      "kind": "process",
+      "container": "s10_l2"
+    },
+    {
+      "id": "s10_3_0",
+      "label": "L4-1",
+      "kind": "process",
+      "container": "s10_l3"
+    },
+    {
+      "id": "s10_3_1",
+      "label": "L4-2",
+      "kind": "process",
+      "container": "s10_l3"
+    },
+    {
+      "id": "s10_3_2",
+      "label": "L4-3",
+      "kind": "process",
+      "container": "s10_l3"
+    },
+    {
+      "id": "s10_3_3",
+      "label": "L4-4",
+      "kind": "process",
+      "container": "s10_l3"
+    },
+    {
+      "id": "s10_3_4",
+      "label": "L4-5",
+      "kind": "output",
+      "container": "s10_l3"
+    },
+    {
+      "id": "s10_bus_node",
+      "label": "事件总线",
+      "kind": "bus",
+      "container": "s10_bus"
+    }
+  ],
+  "edges": [
+    {
+      "source": "s10_0_0",
+      "target": "s10_0_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_0_1",
+      "target": "s10_0_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_0_2",
+      "target": "s10_0_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_0_3",
+      "target": "s10_0_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_0_4",
+      "target": "s10_0_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_0_3",
+      "target": "s10_0_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s10_1_0",
+      "target": "s10_1_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_1_1",
+      "target": "s10_1_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_1_2",
+      "target": "s10_1_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_1_3",
+      "target": "s10_1_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_1_4",
+      "target": "s10_1_5",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_1_5",
+      "target": "s10_1_6",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_1_3",
+      "target": "s10_1_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s10_2_0",
+      "target": "s10_2_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_2_1",
+      "target": "s10_2_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_2_2",
+      "target": "s10_2_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_3_0",
+      "target": "s10_3_1",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_3_1",
+      "target": "s10_3_2",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_3_2",
+      "target": "s10_3_3",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_3_3",
+      "target": "s10_3_4",
+      "kind": "flow",
+      "label": ""
+    },
+    {
+      "source": "s10_3_3",
+      "target": "s10_3_1",
+      "kind": "loop",
+      "label": ""
+    },
+    {
+      "source": "s10_0_1",
+      "target": "s10_1_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s10_0_2",
+      "target": "s10_1_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s10_1_1",
+      "target": "s10_2_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s10_1_2",
+      "target": "s10_2_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s10_2_1",
+      "target": "s10_3_1",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s10_2_2",
+      "target": "s10_3_3",
+      "kind": "cross_container",
+      "label": ""
+    },
+    {
+      "source": "s10_3_3",
+      "target": "s10_0_0",
+      "kind": "feedback",
+      "label": ""
+    },
+    {
+      "source": "s10_1_2",
+      "target": "s10_bus_node",
+      "kind": "cross_container",
+      "label": ""
+    }
+  ]
+}

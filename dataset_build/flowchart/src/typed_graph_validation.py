@@ -117,7 +117,7 @@ def _flow_graph_checks(ir: dict[str, Any]) -> list[dict[str, Any]]:
         kind = _node_kind(node)
         if kind == "decision" and len(outgoing[node_id]) < 2:
             checks.append(warning("decision_out_degree", f"decision node {node_id} should have at least two outgoing branches"))
-        if kind not in {"end", "output"} and not outgoing[node_id]:
+        if kind not in {"end", "output", "data_store"} and not outgoing[node_id]:
             checks.append(warning("dead_end", f"node {node_id} has no outgoing edge"))
         if kind not in {"start"} and not incoming[node_id]:
             checks.append(warning("unreachable_entry", f"node {node_id} has no incoming edge"))
@@ -132,6 +132,8 @@ def _flow_graph_checks(ir: dict[str, Any]) -> list[dict[str, Any]]:
                 checks.append(warning("node_unreachable_from_start", f"node {node_id} is not reachable from start"))
         reverse = _reverse_graph_reachable([node["id"] for node in end_nodes], incoming)
         for node_id in node_ids:
+            if _node_kind(node_by_id.get(node_id, {})) in {"data_store", "output"}:
+                continue
             if node_id not in reverse:
                 checks.append(warning("node_cannot_reach_end", f"node {node_id} cannot reach an end node"))
 

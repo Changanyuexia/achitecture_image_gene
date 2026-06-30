@@ -1,0 +1,71 @@
+{
+  "schema_version": "typed_graph_ir/v1",
+  "diagram_type": "系统功能逻辑流程图",
+  "title": "Mock flow_09_data_store",
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": "开始"
+    },
+    {
+      "id": "extract",
+      "label": "抽取数据",
+      "kind": "process",
+      "evidence": "抽取数据"
+    },
+    {
+      "id": "store",
+      "label": "知识库",
+      "kind": "data_store",
+      "evidence": "知识库"
+    },
+    {
+      "id": "query",
+      "label": "检索匹配",
+      "kind": "process",
+      "evidence": "检索匹配"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "extract",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e1"
+    },
+    {
+      "id": "e2",
+      "source": "extract",
+      "target": "store",
+      "kind": "data_flow",
+      "label": "",
+      "evidence": "e2"
+    },
+    {
+      "id": "e3",
+      "source": "store",
+      "target": "query",
+      "kind": "data_flow",
+      "label": "",
+      "evidence": "e3"
+    },
+    {
+      "id": "e4",
+      "source": "query",
+      "target": "end",
+      "kind": "control_flow",
+      "label": "",
+      "evidence": "e4"
+    }
+  ]
+}

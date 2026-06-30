@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "errors": [
+    "node_container_not_found:app_access_layer",
+    "node_container_not_found:orchestration_engine",
+    "node_container_not_found:planning_agent",
+    "node_container_not_found:red_agent",
+    "node_container_not_found:blue_agent",
+    "node_container_not_found:consensus_module"
+  ],
+  "node_count": 7,
+  "edge_count": 13
+}
