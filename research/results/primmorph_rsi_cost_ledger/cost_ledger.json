@@ -1,5 +1,5 @@
 {
- "total_a100_hours": 52.091,
+ "total_a100_hours": 58.039,
  "by_round_stage": {
   "r0/eval": 0.617,
   "r0/sample": 3.66,
@@ -8,18 +8,19 @@
   "aux/train": 0.158,
   "r1/train+eval": 0.604,
   "r2/sample": 14.322,
-  "baseline/train+eval": 9.563,
+  "baseline/train+eval": 11.023,
   "r2/train+eval": 0.866,
   "r3dpo/train+eval": 0.637,
   "r3/sample": 13.899,
   "holdout/eval": 0.654,
-  "branch_eval/eval": 4.242
+  "branch_eval/eval": 6.288,
+  "transfer_eval/eval": 2.442
  },
  "api_usd": {
   "equivalence/requirement API (2026-12-05)": 3.6,
-  "zero-shot API baselines (2026-12-06)": 36.4247
+  "zero-shot API baselines (2026-12-06)": 53.5213
  },
- "api_usd_total": 40.0247,
+ "api_usd_total": 57.1213,
  "jobs": [
   {
    "job": "30219941",
@@ -252,8 +253,8 @@
    "stage": "train+eval",
    "description": "gold-reference LoRA SFT full train 63,795 rows 1 epoch (12h cap) + dev40 eval",
    "state": "RUNNING",
-   "elapsed": "06:01:16",
-   "a100_hours": 6.021
+   "elapsed": "07:28:51",
+   "a100_hours": 7.481
   },
   {
    "job": "30246675",
@@ -404,54 +405,54 @@
    "round": "branch_eval",
    "stage": "eval",
    "description": "holdout ext400 greedy r0+r1",
-   "state": "RUNNING",
-   "elapsed": "01:24:49",
-   "a100_hours": 1.414
+   "state": "COMPLETED",
+   "elapsed": "01:26:22",
+   "a100_hours": 1.439
   },
   {
    "job": "30267634",
    "round": "branch_eval",
    "stage": "eval",
    "description": "holdout ext400 greedy r2+g2000",
-   "state": "RUNNING",
-   "elapsed": "01:24:49",
-   "a100_hours": 1.414
+   "state": "COMPLETED",
+   "elapsed": "02:03:39",
+   "a100_hours": 2.061
   },
   {
    "job": "30267640",
    "round": "branch_eval",
    "stage": "eval",
    "description": "holdout ext400 greedy g208+g879",
-   "state": "RUNNING",
-   "elapsed": "01:24:49",
-   "a100_hours": 1.414
+   "state": "TIMEOUT",
+   "elapsed": "02:15:20",
+   "a100_hours": 2.256
   },
   {
    "job": "30274867",
    "round": "branch_eval",
    "stage": "eval",
    "description": "ext400 resume r1",
-   "state": "PENDING",
-   "elapsed": "00:00:00",
-   "a100_hours": 0.0
+   "state": "COMPLETED",
+   "elapsed": "00:00:29",
+   "a100_hours": 0.008
   },
   {
    "job": "30274868",
    "round": "branch_eval",
    "stage": "eval",
    "description": "ext400 resume g2000",
-   "state": "PENDING",
-   "elapsed": "00:00:00",
-   "a100_hours": 0.0
+   "state": "COMPLETED",
+   "elapsed": "00:00:43",
+   "a100_hours": 0.012
   },
   {
    "job": "30274870",
    "round": "branch_eval",
    "stage": "eval",
    "description": "ext400 resume g879",
-   "state": "PENDING",
-   "elapsed": "00:00:00",
-   "a100_hours": 0.0
+   "state": "COMPLETED",
+   "elapsed": "00:12:05",
+   "a100_hours": 0.201
   },
   {
    "job": "30274872",
@@ -470,6 +471,51 @@
    "state": "PENDING",
    "elapsed": "00:00:00",
    "a100_hours": 0.0
+  },
+  {
+   "job": "30275005",
+   "round": "transfer_eval",
+   "stage": "eval",
+   "description": "DiagramGen transfer greedy r0",
+   "state": "COMPLETED",
+   "elapsed": "00:48:08",
+   "a100_hours": 0.802
+  },
+  {
+   "job": "30275007",
+   "round": "transfer_eval",
+   "stage": "eval",
+   "description": "DiagramGen transfer greedy r2",
+   "state": "COMPLETED",
+   "elapsed": "00:46:46",
+   "a100_hours": 0.779
+  },
+  {
+   "job": "30275008",
+   "round": "transfer_eval",
+   "stage": "eval",
+   "description": "DiagramGen transfer greedy g2000",
+   "state": "COMPLETED",
+   "elapsed": "00:50:12",
+   "a100_hours": 0.837
+  },
+  {
+   "job": "30275438",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "v2 decode-guard check dev40[:20] r0+g2000 x4 configs",
+   "state": "COMPLETED",
+   "elapsed": "00:18:41",
+   "a100_hours": 0.311
+  },
+  {
+   "job": "30278012",
+   "round": "transfer_eval",
+   "stage": "eval",
+   "description": "DiagramGen LaTeX compile pass (gpu_mig, CPU work; no CPU budget on rome/genoa)",
+   "state": "COMPLETED",
+   "elapsed": "00:01:27",
+   "a100_hours": 0.024
   }
  ],
  "note": "1 A100 per job; elapsed wall = A100-hours. CPU labelling on the local Mac is not counted in GPU hours."

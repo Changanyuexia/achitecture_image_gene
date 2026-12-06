@@ -1,0 +1,20 @@
+{
+ "purpose": "DiagramGen (DiagramAgent, CVPR 2025) test-only zero-shot transfer, 2026-12-06. Training split is not public; nothing here was trained on.",
+ "source": "research/external_benchmarks/diagramgen/pilot_raw/DiagramGeneration.json (270 test items)",
+ "subsets": {
+  "dot44": "44 items whose reference is DOT; prompt = RSI DOT PREFIX + expanded_query; scored with canonical strict graph F1 (+ uniform post-processing) and code metrics",
+  "native270": "all 270 items; prompt = expanded_query alone (it names the target language: DOT or LaTeX/TikZ); scored with code metrics and compile pass"
+ },
+ "arms": [
+  "qwen3-8b r0 (base)",
+  "r2",
+  "g2000",
+  "openai/gpt-4o (API)"
+ ],
+ "prompt_note": "expanded_query is the benchmark-provided expanded instruction; DiagramAgent itself derives it with its own agent. Not the full DiagramAgent pipeline.",
+ "metrics_note": "code metrics are our pure-python re-implementations of the metric families DiagramAgent reports (ROUGE-L F1, chrF, normalized edit similarity, Pass@1 compile), not the official evaluation script; CodeBLEU omitted (no TikZ grammar).",
+ "counts": {
+  "dot": 44,
+  "latex": 226
+ }
+}

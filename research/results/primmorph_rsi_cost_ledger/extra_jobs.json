@@ -148,5 +148,35 @@
   "branch_eval",
   "eval",
   "ext400 greedy gold-full SFT"
+ ],
+ [
+  "30275005",
+  "transfer_eval",
+  "eval",
+  "DiagramGen transfer greedy r0"
+ ],
+ [
+  "30275007",
+  "transfer_eval",
+  "eval",
+  "DiagramGen transfer greedy r2"
+ ],
+ [
+  "30275008",
+  "transfer_eval",
+  "eval",
+  "DiagramGen transfer greedy g2000"
+ ],
+ [
+  "30275438",
+  "branch_eval",
+  "eval",
+  "v2 decode-guard check dev40[:20] r0+g2000 x4 configs"
+ ],
+ [
+  "30278012",
+  "transfer_eval",
+  "eval",
+  "DiagramGen LaTeX compile pass (gpu_mig, CPU work; no CPU budget on rome/genoa)"
  ]
 ]
