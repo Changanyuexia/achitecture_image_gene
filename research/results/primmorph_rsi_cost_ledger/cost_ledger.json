@@ -1,23 +1,25 @@
 {
- "total_a100_hours": 44.633,
+ "total_a100_hours": 52.091,
  "by_round_stage": {
   "r0/eval": 0.617,
   "r0/sample": 3.66,
   "aux/eval": 1.087,
-  "baseline/eval": 0.241,
+  "baseline/eval": 1.781,
   "aux/train": 0.158,
   "r1/train+eval": 0.604,
   "r2/sample": 14.322,
-  "baseline/train+eval": 7.887,
+  "baseline/train+eval": 9.563,
   "r2/train+eval": 0.866,
   "r3dpo/train+eval": 0.637,
   "r3/sample": 13.899,
-  "holdout/eval": 0.654
+  "holdout/eval": 0.654,
+  "branch_eval/eval": 4.242
  },
  "api_usd": {
-  "equivalence/requirement API (2026-12-05)": 3.6
+  "equivalence/requirement API (2026-12-05)": 3.6,
+  "zero-shot API baselines (2026-12-06)": 36.4247
  },
- "api_usd_total": 3.6,
+ "api_usd_total": 40.0247,
  "jobs": [
   {
    "job": "30219941",
@@ -250,8 +252,8 @@
    "stage": "train+eval",
    "description": "gold-reference LoRA SFT full train 63,795 rows 1 epoch (12h cap) + dev40 eval",
    "state": "RUNNING",
-   "elapsed": "04:20:42",
-   "a100_hours": 4.345
+   "elapsed": "06:01:16",
+   "a100_hours": 6.021
   },
   {
    "job": "30246675",
@@ -375,9 +377,99 @@
    "round": "baseline",
    "stage": "eval",
    "description": "holdout100 greedy gold SFT ladder 2000/208/879",
+   "state": "COMPLETED",
+   "elapsed": "00:59:04",
+   "a100_hours": 0.984
+  },
+  {
+   "job": "30266431",
+   "round": "baseline",
+   "stage": "eval",
+   "description": "Text2Arch official ckpt test200 training_prefix official_sample",
+   "state": "COMPLETED",
+   "elapsed": "00:22:49",
+   "a100_hours": 0.38
+  },
+  {
+   "job": "30266435",
+   "round": "baseline",
+   "stage": "eval",
+   "description": "Text2Arch official ckpt holdout100 greedy",
+   "state": "COMPLETED",
+   "elapsed": "00:12:24",
+   "a100_hours": 0.207
+  },
+  {
+   "job": "30267627",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "holdout ext400 greedy r0+r1",
    "state": "RUNNING",
-   "elapsed": "00:01:52",
-   "a100_hours": 0.031
+   "elapsed": "01:24:49",
+   "a100_hours": 1.414
+  },
+  {
+   "job": "30267634",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "holdout ext400 greedy r2+g2000",
+   "state": "RUNNING",
+   "elapsed": "01:24:49",
+   "a100_hours": 1.414
+  },
+  {
+   "job": "30267640",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "holdout ext400 greedy g208+g879",
+   "state": "RUNNING",
+   "elapsed": "01:24:49",
+   "a100_hours": 1.414
+  },
+  {
+   "job": "30274867",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "ext400 resume r1",
+   "state": "PENDING",
+   "elapsed": "00:00:00",
+   "a100_hours": 0.0
+  },
+  {
+   "job": "30274868",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "ext400 resume g2000",
+   "state": "PENDING",
+   "elapsed": "00:00:00",
+   "a100_hours": 0.0
+  },
+  {
+   "job": "30274870",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "ext400 resume g879",
+   "state": "PENDING",
+   "elapsed": "00:00:00",
+   "a100_hours": 0.0
+  },
+  {
+   "job": "30274872",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "holdout100 greedy gold-full SFT",
+   "state": "PENDING",
+   "elapsed": "00:00:00",
+   "a100_hours": 0.0
+  },
+  {
+   "job": "30274873",
+   "round": "branch_eval",
+   "stage": "eval",
+   "description": "ext400 greedy gold-full SFT",
+   "state": "PENDING",
+   "elapsed": "00:00:00",
+   "a100_hours": 0.0
   }
  ],
  "note": "1 A100 per job; elapsed wall = A100-hours. CPU labelling on the local Mac is not counted in GPU hours."

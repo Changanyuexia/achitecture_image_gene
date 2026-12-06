@@ -31,6 +31,9 @@ JOBS = [  # (job, round, stage, description)
 ]
 EXTRA = json.loads((R / 'primmorph_rsi_cost_ledger/extra_jobs.json').read_text()) if (R / 'primmorph_rsi_cost_ledger/extra_jobs.json').exists() else []
 API_USD = {'equivalence/requirement API (2026-12-05)': 3.60}
+_SPEND = Path(__file__).resolve().parents[2] / 'research/results/primmorph_zeroshot_api_20261206_v1/spend_ledger.jsonl'
+if _SPEND.exists():  # zero-shot OpenRouter baselines (2026-12-06), summed from the per-call ledger
+    API_USD['zero-shot API baselines (2026-12-06)'] = round(sum(json.loads(x).get('usd', 0.0) for x in _SPEND.read_text().splitlines() if x.strip()), 4)
 
 
 def hours(t):

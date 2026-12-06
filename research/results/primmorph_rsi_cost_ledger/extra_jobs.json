@@ -103,20 +103,50 @@
  ],
  [
   "30267627",
-  "v2s1",
+  "branch_eval",
   "eval",
   "holdout ext400 greedy r0+r1"
  ],
  [
   "30267634",
-  "v2s1",
+  "branch_eval",
   "eval",
   "holdout ext400 greedy r2+g2000"
  ],
  [
   "30267640",
-  "v2s1",
+  "branch_eval",
   "eval",
   "holdout ext400 greedy g208+g879"
+ ],
+ [
+  "30274867",
+  "branch_eval",
+  "eval",
+  "ext400 resume r1"
+ ],
+ [
+  "30274868",
+  "branch_eval",
+  "eval",
+  "ext400 resume g2000"
+ ],
+ [
+  "30274870",
+  "branch_eval",
+  "eval",
+  "ext400 resume g879"
+ ],
+ [
+  "30274872",
+  "branch_eval",
+  "eval",
+  "holdout100 greedy gold-full SFT"
+ ],
+ [
+  "30274873",
+  "branch_eval",
+  "eval",
+  "ext400 greedy gold-full SFT"
  ]
 ]
