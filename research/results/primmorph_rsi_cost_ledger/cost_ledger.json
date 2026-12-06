@@ -1,0 +1,384 @@
+{
+ "total_a100_hours": 44.633,
+ "by_round_stage": {
+  "r0/eval": 0.617,
+  "r0/sample": 3.66,
+  "aux/eval": 1.087,
+  "baseline/eval": 0.241,
+  "aux/train": 0.158,
+  "r1/train+eval": 0.604,
+  "r2/sample": 14.322,
+  "baseline/train+eval": 7.887,
+  "r2/train+eval": 0.866,
+  "r3dpo/train+eval": 0.637,
+  "r3/sample": 13.899,
+  "holdout/eval": 0.654
+ },
+ "api_usd": {
+  "equivalence/requirement API (2026-12-05)": 3.6
+ },
+ "api_usd_total": 3.6,
+ "jobs": [
+  {
+   "job": "30219941",
+   "round": "r0",
+   "stage": "eval",
+   "description": "Qwen3-8B dev40 greedy + best-of-8",
+   "state": "COMPLETED",
+   "elapsed": "00:37:02",
+   "a100_hours": 0.617
+  },
+  {
+   "job": "30224108",
+   "round": "r0",
+   "stage": "sample",
+   "description": "Qwen3-8B pool, 800 train sources shard0",
+   "state": "COMPLETED",
+   "elapsed": "01:49:05",
+   "a100_hours": 1.818
+  },
+  {
+   "job": "30224109",
+   "round": "r0",
+   "stage": "sample",
+   "description": "Qwen3-8B pool, 800 train sources shard1",
+   "state": "COMPLETED",
+   "elapsed": "01:50:31",
+   "a100_hours": 1.842
+  },
+  {
+   "job": "30224432",
+   "round": "aux",
+   "stage": "eval",
+   "description": "entity-first v1 dev40",
+   "state": "COMPLETED",
+   "elapsed": "00:30:02",
+   "a100_hours": 0.501
+  },
+  {
+   "job": "30226412",
+   "round": "aux",
+   "stage": "eval",
+   "description": "union rescore dev40",
+   "state": "COMPLETED",
+   "elapsed": "00:01:39",
+   "a100_hours": 0.028
+  },
+  {
+   "job": "30226484",
+   "round": "aux",
+   "stage": "eval",
+   "description": "entity-first v2 dev40",
+   "state": "COMPLETED",
+   "elapsed": "00:31:54",
+   "a100_hours": 0.532
+  },
+  {
+   "job": "30227745",
+   "round": "baseline",
+   "stage": "eval",
+   "description": "Text2Arch checkpoint dev40 greedy + best-of-8",
+   "state": "COMPLETED",
+   "elapsed": "00:12:35",
+   "a100_hours": 0.21
+  },
+  {
+   "job": "30227897",
+   "round": "aux",
+   "stage": "eval",
+   "description": "Jev zero-training score dev40",
+   "state": "COMPLETED",
+   "elapsed": "00:01:38",
+   "a100_hours": 0.027
+  },
+  {
+   "job": "30229485",
+   "round": "aux",
+   "stage": "train",
+   "description": "pairwise selector 0.6B",
+   "state": "COMPLETED",
+   "elapsed": "00:09:28",
+   "a100_hours": 0.158
+  },
+  {
+   "job": "30229482",
+   "round": "r1",
+   "stage": "train+eval",
+   "description": "ReST-EM r1 LoRA SFT + dev40 eval",
+   "state": "COMPLETED",
+   "elapsed": "00:36:14",
+   "a100_hours": 0.604
+  },
+  {
+   "job": "30231402",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool 800 shard0",
+   "state": "COMPLETED",
+   "elapsed": "01:29:04",
+   "a100_hours": 1.484
+  },
+  {
+   "job": "30231403",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool 800 shard1",
+   "state": "COMPLETED",
+   "elapsed": "01:21:39",
+   "a100_hours": 1.361
+  },
+  {
+   "job": "30231404",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool 800 shard2",
+   "state": "COMPLETED",
+   "elapsed": "01:31:12",
+   "a100_hours": 1.52
+  },
+  {
+   "job": "30231405",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool 800 shard3",
+   "state": "COMPLETED",
+   "elapsed": "01:28:54",
+   "a100_hours": 1.482
+  },
+  {
+   "job": "30231419",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool ext1200 shard0",
+   "state": "COMPLETED",
+   "elapsed": "01:19:56",
+   "a100_hours": 1.332
+  },
+  {
+   "job": "30231420",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool ext1200 shard1",
+   "state": "COMPLETED",
+   "elapsed": "01:23:41",
+   "a100_hours": 1.395
+  },
+  {
+   "job": "30231421",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool ext1200 shard2",
+   "state": "COMPLETED",
+   "elapsed": "01:24:55",
+   "a100_hours": 1.415
+  },
+  {
+   "job": "30231422",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool ext1200 shard3",
+   "state": "COMPLETED",
+   "elapsed": "01:30:06",
+   "a100_hours": 1.502
+  },
+  {
+   "job": "30231423",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool ext1200 shard4",
+   "state": "COMPLETED",
+   "elapsed": "01:27:24",
+   "a100_hours": 1.457
+  },
+  {
+   "job": "30231424",
+   "round": "r2",
+   "stage": "sample",
+   "description": "r1 model pool ext1200 shard5",
+   "state": "COMPLETED",
+   "elapsed": "01:22:25",
+   "a100_hours": 1.374
+  },
+  {
+   "job": "30246366",
+   "round": "baseline",
+   "stage": "train+eval",
+   "description": "gold-reference LoRA SFT (2000 sources) + dev40 eval",
+   "state": "COMPLETED",
+   "elapsed": "01:23:54",
+   "a100_hours": 1.398
+  },
+  {
+   "job": "30246661",
+   "round": "baseline",
+   "stage": "train+eval",
+   "description": "gold-reference LoRA SFT (208 random sources) + dev40 eval",
+   "state": "COMPLETED",
+   "elapsed": "01:06:59",
+   "a100_hours": 1.116
+  },
+  {
+   "job": "30246662",
+   "round": "baseline",
+   "stage": "train+eval",
+   "description": "gold-reference LoRA SFT (879 sources matched to r2) + dev40 eval",
+   "state": "COMPLETED",
+   "elapsed": "01:01:42",
+   "a100_hours": 1.028
+  },
+  {
+   "job": "30246650",
+   "round": "r2",
+   "stage": "train+eval",
+   "description": "ReST-EM r2 LoRA SFT (879, from base) + dev40 eval",
+   "state": "COMPLETED",
+   "elapsed": "00:51:59",
+   "a100_hours": 0.866
+  },
+  {
+   "job": "30246651",
+   "round": "r3dpo",
+   "stage": "train+eval",
+   "description": "DPO on r2 policy (473 pairs) + dev40 eval",
+   "state": "COMPLETED",
+   "elapsed": "00:38:14",
+   "a100_hours": 0.637
+  },
+  {
+   "job": "30246706",
+   "round": "baseline",
+   "stage": "train+eval",
+   "description": "gold-reference LoRA SFT full train 63,795 rows 1 epoch (12h cap) + dev40 eval",
+   "state": "RUNNING",
+   "elapsed": "04:20:42",
+   "a100_hours": 4.345
+  },
+  {
+   "job": "30246675",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard0",
+   "state": "COMPLETED",
+   "elapsed": "01:20:08",
+   "a100_hours": 1.336
+  },
+  {
+   "job": "30246676",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard1",
+   "state": "COMPLETED",
+   "elapsed": "01:13:36",
+   "a100_hours": 1.227
+  },
+  {
+   "job": "30246677",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard2",
+   "state": "COMPLETED",
+   "elapsed": "01:29:06",
+   "a100_hours": 1.485
+  },
+  {
+   "job": "30246678",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard3",
+   "state": "COMPLETED",
+   "elapsed": "01:17:16",
+   "a100_hours": 1.288
+  },
+  {
+   "job": "30246679",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard4",
+   "state": "COMPLETED",
+   "elapsed": "01:27:13",
+   "a100_hours": 1.454
+  },
+  {
+   "job": "30246680",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard5",
+   "state": "COMPLETED",
+   "elapsed": "01:24:05",
+   "a100_hours": 1.401
+  },
+  {
+   "job": "30246681",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard6",
+   "state": "COMPLETED",
+   "elapsed": "01:25:24",
+   "a100_hours": 1.423
+  },
+  {
+   "job": "30246682",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard7",
+   "state": "COMPLETED",
+   "elapsed": "01:30:02",
+   "a100_hours": 1.501
+  },
+  {
+   "job": "30246683",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard8",
+   "state": "COMPLETED",
+   "elapsed": "01:21:17",
+   "a100_hours": 1.355
+  },
+  {
+   "job": "30246684",
+   "round": "r3",
+   "stage": "sample",
+   "description": "r2 model pool 2000 shard9",
+   "state": "COMPLETED",
+   "elapsed": "01:25:45",
+   "a100_hours": 1.429
+  },
+  {
+   "job": "30246730",
+   "round": "holdout",
+   "stage": "eval",
+   "description": "holdout100 greedy r0+r1",
+   "state": "COMPLETED",
+   "elapsed": "00:20:09",
+   "a100_hours": 0.336
+  },
+  {
+   "job": "30246731",
+   "round": "holdout",
+   "stage": "eval",
+   "description": "holdout100 greedy r2",
+   "state": "COMPLETED",
+   "elapsed": "00:09:47",
+   "a100_hours": 0.163
+  },
+  {
+   "job": "30246732",
+   "round": "holdout",
+   "stage": "eval",
+   "description": "holdout100 greedy dpo",
+   "state": "COMPLETED",
+   "elapsed": "00:09:19",
+   "a100_hours": 0.155
+  },
+  {
+   "job": "30266257",
+   "round": "baseline",
+   "stage": "eval",
+   "description": "holdout100 greedy gold SFT ladder 2000/208/879",
+   "state": "RUNNING",
+   "elapsed": "00:01:52",
+   "a100_hours": 0.031
+  }
+ ],
+ "note": "1 A100 per job; elapsed wall = A100-hours. CPU labelling on the local Mac is not counted in GPU hours."
+}

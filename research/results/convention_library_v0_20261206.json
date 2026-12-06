@@ -1,0 +1,50 @@
+{
+ "version": "v0",
+ "date": "2026-12-06",
+ "status": "prototype; induced by hand from training-split evidence; NOT validated by any generation run",
+ "data": {
+  "sources": "primmorph_selector_train_20261205_v1 (800 Text2Arch training-split sources = round-1 training pool, 8 r0 Qwen3-8B drafts each)",
+  "usable": "484 sources with >=2 parsable drafts (309 too few parsable, 3 reference unparsable, 4 reparse failures)",
+  "contrast_subset": "252 sources whose best-vs-worst draft Edge F1 gap >= .2",
+  "excluded": "asserted zero id overlap with dev40 and holdout100; neither set was read",
+  "scoring": "official strict scorer, tau .5, canonical node order (edge_f1_canonical_20261206)",
+  "evidence_files": ["research/results/convention_mining_20261206_v1/evidence.json", "research/results/convention_mining_20261206_v1/contrast_gap02.json"],
+  "scripts": ["research/diagnostics/convention_mining_20261206.py"],
+  "headline": "best draft Edge F1 mean .448 vs worst .194; reference mean 13.9 nodes / 14.1 edges / 2.26 words per label; best 14.8 / 18.8 / 2.96; worst 15.2 / 18.4 / 3.18"
+ },
+ "conventions": [
+  {"id": "C01", "kind": "label", "rule": "Use the component name as written in the description as the node label (short noun phrase, ~2 words); do not append hyper-parameters, tensor shapes or explanatory text to the label.",
+   "evidence": "mean words/label: reference 2.26, best 2.96, worst 3.18; top spurious labels include 'conv 64 filters, 3x3, stride=1, pad=1' (18x), 'selu + maxpool 8 filters' (5x)."},
+  {"id": "C02", "kind": "label", "rule": "Copy the description's exact surface form for named modules and symbols (e.g. 'Bi-GRU', 'AdaIN', 'Add & Norm', 'h1', 'x_t'); do not paraphrase into generic types ('Encoder', 'Residual Block').",
+   "evidence": "frequent missed reference labels: 'bi-gru', 'adain', 'add & norm', 'h1/h2/h3', 'x1/x2/xn', 'resblock', 'modified resblock'; spurious generic paraphrases 'residual block', 'res-block', 'conv-block', 'decoder'."},
+  {"id": "C03", "kind": "granularity", "rule": "Represent arithmetic/merge operators that the description mentions (+, ×, ⊕, σ, concat) as their own nodes on the data path, labelled with the symbol.",
+   "evidence": "missed reference labels '+' 16x, '×' 12x, 'σ' 10x, '⊕' 4x, 'cat' 4x; in the contrast subset 23/252 references contain an operator node but only 7 best / 9 worst drafts do."},
+  {"id": "C04", "kind": "granularity", "rule": "When the description lists activations or normalisation (ReLU, Softmax, Reshape) as steps, keep them as separate nodes rather than folding them into the preceding layer label.",
+   "evidence": "missed 'relu' 15x, 'softmax' 7x, 'reshape' 7x, 'conv-relu' 4x; spurious fused labels 'conv → batchnorm → relu → maxpool' 4x."},
+  {"id": "C05", "kind": "granularity", "rule": "Do not invent generic Input/Output/Final-prediction nodes unless the description names them; if it names a concrete input (e.g. 'RGB image 32×512×512'), use that wording.",
+   "evidence": "spurious 'output' 18x, 'input image' 15x, 'input' 11x, 'output layer' 6x, 'final prediction' 6x, 'final output' 5x, 'input layer' 5x; missed tensor-shape inputs such as '32×512×512' 5x, '128×128×128' 4x."},
+  {"id": "C06", "kind": "instances", "rule": "When the description enumerates repeated instances (Conv1..Conv3, three FC-7 branches, f_l1..f_l4), create one node per instance with the description's index, not a single collapsed node.",
+   "evidence": "duplicate-label fraction reference .093 vs best .063 / worst .065; in the contrast subset 92/252 references have repeated labels and drafts have fewer repeats than the reference in 60 (best) / 73 (worst) of them; example missed 'fc-7' x3, 'f_p1..f_p4'."},
+  {"id": "C07", "kind": "instances", "rule": "Keep the node count close to the number of components the description names; do not add explanatory or intermediate nodes.",
+   "evidence": "contrast subset: drafts with < 0.8x reference nodes 30 best vs 53 worst; drafts with > 1.25x reference nodes 92 best vs 93 worst (over-generation common in both)."},
+  {"id": "C08", "kind": "structure", "rule": "Cluster/subgraph names are not nodes: never use 'cluster_*' identifiers as edge endpoints; connect edges to member nodes.",
+   "evidence": "spurious 'cluster_a' 6x, 'cluster_b' 6x, 'cluster_atoms/modules/keywords/services'; drafts with a cluster-named node: best 8 vs worst 13 of 252."},
+  {"id": "C09", "kind": "structure", "rule": "No self-loops unless the description states a recurrence on that exact component.",
+   "evidence": "self-loops per graph: reference .023, best .103, worst .186."},
+  {"id": "C10", "kind": "structure", "rule": "Draw one edge per stated data/control flow; do not duplicate edges or add edges for implied ordering.",
+   "evidence": "edges/reference edges median ratio 1.23 for both best and worst; mean edges reference 14.1 vs drafts 18.4-18.8."},
+  {"id": "C11", "kind": "label", "rule": "Put edge semantics (e.g. 'belongs to', 'determines') on edge labels only when the description uses them as relations; when the reference-style description names them as concepts, make them nodes.",
+   "evidence": "missed relation-word nodes 'determines', 'used in the context of', 'belongs to', 'seq. order' in concept-map figures; edge labels per graph: reference .88 vs drafts 5.3-6.0 (drafts over-label edges)."},
+  {"id": "C12", "kind": "label", "rule": "Keep subscripts/superscripts as plain text in the description's spelling (e.g. 'a^ad_t', 'p_t^rec'); do not add LaTeX braces or $...$.",
+   "evidence": "spurious word '$' 113x across best-draft unmatched labels; near-miss pairs like 'p^ad_t' vs 'p_t^{ad}'."},
+  {"id": "C13", "kind": "granularity", "rule": "For multi-stage pipelines whose description names stages ('Stage one', 'Search Phase'), include the stage as a node only if the description treats it as a component; otherwise use it as a cluster label.",
+   "evidence": "missed 'stage one', 'stage two' while spurious merged module names; ambiguous, low support (handful of sources) -> lowest confidence rule."},
+  {"id": "C14", "kind": "structure", "rule": "Prefer a connected graph: every named component should be linked by at least one stated relation; isolated nodes are rare in references except legends.",
+   "evidence": "isolated nodes per graph: reference .62, best .23, worst .29 (weak; references keep some isolated legend nodes)."}
+ ],
+ "caveats": [
+  "Counts are over unmatched labels of the BEST draft per source against its training reference (tau .5); they show where drafts and references disagree, not that the reference convention is semantically better.",
+  "Rules C11, C13, C14 have weak or mixed support; C01-C06 and C08-C09 have the clearest support.",
+  "No rule has been tested for effect on generation; the planned test is a convention-conditioned sampling arm vs plain ReST under equal budget (v2 stage 1)."
+ ]
+}

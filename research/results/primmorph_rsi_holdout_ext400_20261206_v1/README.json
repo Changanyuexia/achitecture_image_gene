@@ -1,0 +1,20 @@
+{
+ "seed": "rsi-holdout-ext400-20261206",
+ "n": 400,
+ "rows_total": 75127,
+ "excluded_papers": 5145,
+ "skipped_before_fill": {
+  "excluded_paper": 47,
+  "dup_paper": 15,
+  "ref_unparsable": 1,
+  "empty_desc": 0
+ },
+ "difficulty": {
+  "Easy": 218,
+  "Medium": 123,
+  "Hard": 59
+ },
+ "primary_metric": "canonical strict Edge F1, tau .5; paired bootstrap 10k + sign-flip permutation vs r0, n=500 (holdout100+ext400)",
+ "dot3_sha256": "038961a317c9bd34146c1182a8ea48491fd4c9dc0f77d2a187b8430aaa41d5b6",
+ "inputs_sha256": "51494578b84bcd22ec99ebfbac297ddb79e50bc7d0ab52be52381e8165c2844e"
+}

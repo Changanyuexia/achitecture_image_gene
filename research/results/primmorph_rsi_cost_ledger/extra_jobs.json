@@ -1,0 +1,122 @@
+[
+ [
+  "30246706",
+  "baseline",
+  "train+eval",
+  "gold-reference LoRA SFT full train 63,795 rows 1 epoch (12h cap) + dev40 eval"
+ ],
+ [
+  "30246675",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard0"
+ ],
+ [
+  "30246676",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard1"
+ ],
+ [
+  "30246677",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard2"
+ ],
+ [
+  "30246678",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard3"
+ ],
+ [
+  "30246679",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard4"
+ ],
+ [
+  "30246680",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard5"
+ ],
+ [
+  "30246681",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard6"
+ ],
+ [
+  "30246682",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard7"
+ ],
+ [
+  "30246683",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard8"
+ ],
+ [
+  "30246684",
+  "r3",
+  "sample",
+  "r2 model pool 2000 shard9"
+ ],
+ [
+  "30246730",
+  "holdout",
+  "eval",
+  "holdout100 greedy r0+r1"
+ ],
+ [
+  "30246731",
+  "holdout",
+  "eval",
+  "holdout100 greedy r2"
+ ],
+ [
+  "30246732",
+  "holdout",
+  "eval",
+  "holdout100 greedy dpo"
+ ],
+ [
+  "30266257",
+  "baseline",
+  "eval",
+  "holdout100 greedy gold SFT ladder 2000/208/879"
+ ],
+ [
+  "30266431",
+  "baseline",
+  "eval",
+  "Text2Arch official ckpt test200 training_prefix official_sample"
+ ],
+ [
+  "30266435",
+  "baseline",
+  "eval",
+  "Text2Arch official ckpt holdout100 greedy"
+ ],
+ [
+  "30267627",
+  "v2s1",
+  "eval",
+  "holdout ext400 greedy r0+r1"
+ ],
+ [
+  "30267634",
+  "v2s1",
+  "eval",
+  "holdout ext400 greedy r2+g2000"
+ ],
+ [
+  "30267640",
+  "v2s1",
+  "eval",
+  "holdout ext400 greedy g208+g879"
+ ]
+]

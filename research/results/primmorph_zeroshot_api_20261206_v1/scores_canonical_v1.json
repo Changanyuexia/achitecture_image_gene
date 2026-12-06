@@ -1,0 +1,428 @@
+{
+ "sets": {
+  "holdout100": {
+   "anthropic_claude-fable-5.2": {
+    "n": 100,
+    "n_ok": 97,
+    "format_fail_rate": 0.030000000000000027,
+    "node_f1": 0.51144439356744,
+    "node_f1_parsable_only": 0.527262261409732,
+    "edge_f1": 0.28589028462589355,
+    "edge_f1_parsable_only": 0.29473225219164284,
+    "written": 100
+   },
+   "anthropic_claude-opus-5.5": {
+    "n": 100,
+    "n_ok": 95,
+    "format_fail_rate": 0.050000000000000044,
+    "node_f1": 0.47707675675085753,
+    "node_f1_parsable_only": 0.5021860597377448,
+    "edge_f1": 0.2712165973863477,
+    "edge_f1_parsable_only": 0.28549115514352386,
+    "written": 100
+   },
+   "anthropic_claude-sonnet-5.5": {
+    "n": 100,
+    "n_ok": 99,
+    "format_fail_rate": 0.010000000000000009,
+    "node_f1": 0.5336975719222324,
+    "node_f1_parsable_only": 0.5390884564871035,
+    "edge_f1": 0.29167924374351034,
+    "edge_f1_parsable_only": 0.29462549873081856,
+    "written": 100
+   },
+   "deepseek_deepseek-v4-pro-0813": {
+    "n": 100,
+    "n_ok": 93,
+    "format_fail_rate": 0.06999999999999995,
+    "node_f1": 0.4858769902519403,
+    "node_f1_parsable_only": 0.5224483766149896,
+    "edge_f1": 0.2914852665989355,
+    "edge_f1_parsable_only": 0.31342501784831767,
+    "written": 100
+   },
+   "google_gemini-3.1-pro-preview": {
+    "n": 100,
+    "n_ok": 83,
+    "format_fail_rate": 0.17000000000000004,
+    "node_f1": 0.461667946359008,
+    "node_f1_parsable_only": 0.5562264413963952,
+    "edge_f1": 0.2945254044230203,
+    "edge_f1_parsable_only": 0.3548498848470124,
+    "written": 100
+   },
+   "google_gemini-4-carbon": {
+    "n": 100,
+    "n_ok": 90,
+    "format_fail_rate": 0.09999999999999998,
+    "node_f1": 0.4212477121603637,
+    "node_f1_parsable_only": 0.4680530135115153,
+    "edge_f1": 0.2743738914804525,
+    "edge_f1_parsable_only": 0.304859879422725,
+    "written": 100
+   },
+   "openai_gpt-4o": {
+    "n": 100,
+    "n_ok": 99,
+    "format_fail_rate": 0.010000000000000009,
+    "node_f1": 0.5617527398439207,
+    "node_f1_parsable_only": 0.5674270099433543,
+    "edge_f1": 0.3305718503657245,
+    "edge_f1_parsable_only": 0.33391095996537834,
+    "written": 100
+   },
+   "openai_gpt-5.6-terra": {
+    "n": 100,
+    "n_ok": 69,
+    "format_fail_rate": 0.31000000000000005,
+    "node_f1": 0.29776483883013427,
+    "node_f1_parsable_only": 0.431543244681354,
+    "edge_f1": 0.17079514218936126,
+    "edge_f1_parsable_only": 0.24752919157878442,
+    "written": 100
+   },
+   "openai_gpt-6.2-astra": {
+    "n": 100,
+    "n_ok": 94,
+    "format_fail_rate": 0.06000000000000005,
+    "node_f1": 0.4638174450848471,
+    "node_f1_parsable_only": 0.4934228139200501,
+    "edge_f1": 0.29215175786886777,
+    "edge_f1_parsable_only": 0.31079974241368913,
+    "written": 100
+   },
+   "qwen_qwen4-35b-a3b": {
+    "n": 100,
+    "n_ok": 92,
+    "format_fail_rate": 0.07999999999999996,
+    "node_f1": 0.4674524878751007,
+    "node_f1_parsable_only": 0.5081005302990225,
+    "edge_f1": 0.28096665756311706,
+    "edge_f1_parsable_only": 0.30539854082947504,
+    "written": 100
+   },
+   "qwen_qwen4-max": {
+    "n": 100,
+    "n_ok": 95,
+    "format_fail_rate": 0.050000000000000044,
+    "node_f1": 0.4832192277600317,
+    "node_f1_parsable_only": 0.5086518186947702,
+    "edge_f1": 0.2879301162205605,
+    "edge_f1_parsable_only": 0.30308433286374786,
+    "written": 100
+   },
+   "qwen3-8b_r0": {
+    "n": 100,
+    "n_ok": 94,
+    "format_fail_rate": 0.06000000000000005,
+    "node_f1": 0.5173272630895521,
+    "node_f1_parsable_only": 0.5503481522229279,
+    "edge_f1": 0.2982073500378417,
+    "edge_f1_parsable_only": 0.3172418617423848,
+    "written": 100
+   },
+   "qwen3-8b_r2": {
+    "n": 100,
+    "n_ok": 94,
+    "format_fail_rate": 0.06000000000000005,
+    "node_f1": 0.5091856368550796,
+    "node_f1_parsable_only": 0.5416868477181698,
+    "edge_f1": 0.31943861220779346,
+    "edge_f1_parsable_only": 0.3398283108593548,
+    "written": 100
+   }
+  },
+  "dev40": {
+   "anthropic_claude-fable-5.2": {
+    "n": 40,
+    "n_ok": 0,
+    "format_fail_rate": 1.0,
+    "node_f1": 0.0,
+    "node_f1_parsable_only": null,
+    "edge_f1": 0.0,
+    "edge_f1_parsable_only": null,
+    "written": 0
+   },
+   "anthropic_claude-opus-5.5": {
+    "n": 40,
+    "n_ok": 40,
+    "format_fail_rate": 0.0,
+    "node_f1": 0.4713279829159831,
+    "node_f1_parsable_only": 0.4713279829159831,
+    "edge_f1": 0.2348242655307017,
+    "edge_f1_parsable_only": 0.2348242655307017,
+    "written": 40
+   },
+   "anthropic_claude-sonnet-5.5": {
+    "n": 40,
+    "n_ok": 40,
+    "format_fail_rate": 0.0,
+    "node_f1": 0.5167716151828535,
+    "node_f1_parsable_only": 0.5167716151828535,
+    "edge_f1": 0.2480317018051577,
+    "edge_f1_parsable_only": 0.2480317018051577,
+    "written": 40
+   },
+   "deepseek_deepseek-v4-pro-0813": {
+    "n": 40,
+    "n_ok": 39,
+    "format_fail_rate": 0.025000000000000022,
+    "node_f1": 0.49326733335409384,
+    "node_f1_parsable_only": 0.5059152136965065,
+    "edge_f1": 0.23031176192667968,
+    "edge_f1_parsable_only": 0.23621719171967145,
+    "written": 40
+   },
+   "google_gemini-3.1-pro-preview": {
+    "n": 40,
+    "n_ok": 0,
+    "format_fail_rate": 1.0,
+    "node_f1": 0.0,
+    "node_f1_parsable_only": null,
+    "edge_f1": 0.0,
+    "edge_f1_parsable_only": null,
+    "written": 0
+   },
+   "google_gemini-4-carbon": {
+    "n": 40,
+    "n_ok": 0,
+    "format_fail_rate": 1.0,
+    "node_f1": 0.0,
+    "node_f1_parsable_only": null,
+    "edge_f1": 0.0,
+    "edge_f1_parsable_only": null,
+    "written": 0
+   },
+   "openai_gpt-4o": {
+    "n": 40,
+    "n_ok": 39,
+    "format_fail_rate": 0.025000000000000022,
+    "node_f1": 0.5479276152185308,
+    "node_f1_parsable_only": 0.5619770412497752,
+    "edge_f1": 0.2807534030623067,
+    "edge_f1_parsable_only": 0.28795220826903245,
+    "written": 40
+   },
+   "openai_gpt-5.6-terra": {
+    "n": 40,
+    "n_ok": 36,
+    "format_fail_rate": 0.09999999999999998,
+    "node_f1": 0.40459859355748384,
+    "node_f1_parsable_only": 0.4495539928416487,
+    "edge_f1": 0.2048738788049243,
+    "edge_f1_parsable_only": 0.22763764311658258,
+    "written": 40
+   },
+   "openai_gpt-6.2-astra": {
+    "n": 40,
+    "n_ok": 39,
+    "format_fail_rate": 0.025000000000000022,
+    "node_f1": 0.43287959412283294,
+    "node_f1_parsable_only": 0.44397907089521327,
+    "edge_f1": 0.21155515506948108,
+    "edge_f1_parsable_only": 0.21697964622510882,
+    "written": 40
+   },
+   "qwen_qwen4-max": {
+    "n": 40,
+    "n_ok": 38,
+    "format_fail_rate": 0.050000000000000044,
+    "node_f1": 0.4878704053687782,
+    "node_f1_parsable_only": 0.5135477951250297,
+    "edge_f1": 0.262873280314815,
+    "edge_f1_parsable_only": 0.2767087161208579,
+    "written": 40
+   }
+  }
+ },
+ "cost": {
+  "anthropic/claude-fable-5.2": {
+   "calls": 100,
+   "usd": 9.032744,
+   "usd_per_1000": 90.32743999999998,
+   "mean_completion_tokens": 2153.57
+  },
+  "anthropic/claude-opus-5.5": {
+   "calls": 140,
+   "usd": 5.172316,
+   "usd_per_1000": 36.94511428571429,
+   "mean_completion_tokens": 1744.4928571428572
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "calls": 140,
+   "usd": 1.850308,
+   "usd_per_1000": 13.216485714285714,
+   "mean_completion_tokens": 1218.8857142857144
+  },
+  "deepseek/deepseek-v4-pro-0813": {
+   "calls": 140,
+   "usd": 0.5882850984,
+   "usd_per_1000": 4.202036417142858,
+   "mean_completion_tokens": 1187.3285714285714
+  },
+  "google/gemini-3.1-pro-preview": {
+   "calls": 100,
+   "usd": 5.505982,
+   "usd_per_1000": 55.05982,
+   "mean_completion_tokens": 4535.71
+  },
+  "google/gemini-4-carbon": {
+   "calls": 100,
+   "usd": 5.435008,
+   "usd_per_1000": 54.35008,
+   "mean_completion_tokens": 2648.73
+  },
+  "openai/gpt-4o": {
+   "calls": 140,
+   "usd": 0.6894875,
+   "usd_per_1000": 4.924910714285715,
+   "mean_completion_tokens": 413.57142857142856
+  },
+  "openai/gpt-5.6-terra": {
+   "calls": 140,
+   "usd": 2.425362,
+   "usd_per_1000": 17.324014285714284,
+   "mean_completion_tokens": 1391.2214285714285
+  },
+  "openai/gpt-6.2-astra": {
+   "calls": 140,
+   "usd": 5.0618,
+   "usd_per_1000": 36.15571428571429,
+   "mean_completion_tokens": 840.9571428571429
+  },
+  "qwen/qwen4-35b-a3b": {
+   "calls": 100,
+   "usd": 0.03728912,
+   "usd_per_1000": 0.37289120000000003,
+   "mean_completion_tokens": 983.95
+  },
+  "qwen/qwen4-max": {
+   "calls": 140,
+   "usd": 0.6260766,
+   "usd_per_1000": 4.471975714285715,
+   "mean_completion_tokens": 933.9928571428571
+  }
+ },
+ "vs_r0_holdout100": {
+  "anthropic_claude-fable-5.2": {
+   "mean": -0.012317065411948153,
+   "ci95": [
+    -0.07382237461723598,
+    0.04762660778331004
+   ],
+   "wins": 39,
+   "losses": 42,
+   "ties": 19
+  },
+  "anthropic_claude-opus-5.5": {
+   "mean": -0.02699075265149404,
+   "ci95": [
+    -0.0969150773074855,
+    0.03861038603480191
+   ],
+   "wins": 41,
+   "losses": 46,
+   "ties": 13
+  },
+  "anthropic_claude-sonnet-5.5": {
+   "mean": -0.006528106294331344,
+   "ci95": [
+    -0.06897038767439603,
+    0.0530867447441821
+   ],
+   "wins": 47,
+   "losses": 40,
+   "ties": 13
+  },
+  "deepseek_deepseek-v4-pro-0813": {
+   "mean": -0.00672208343890626,
+   "ci95": [
+    -0.07012066049118079,
+    0.05238625704369846
+   ],
+   "wins": 42,
+   "losses": 44,
+   "ties": 14
+  },
+  "google_gemini-3.1-pro-preview": {
+   "mean": -0.0036819456148214154,
+   "ci95": [
+    -0.05795286530391927,
+    0.04938757626126545
+   ],
+   "wins": 34,
+   "losses": 42,
+   "ties": 24
+  },
+  "google_gemini-4-carbon": {
+   "mean": -0.023833458557389192,
+   "ci95": [
+    -0.08376686004634382,
+    0.034807668014375424
+   ],
+   "wins": 38,
+   "losses": 44,
+   "ties": 18
+  },
+  "openai_gpt-4o": {
+   "mean": 0.03236450032788282,
+   "ci95": [
+    -0.01498532404171812,
+    0.0790815344695762
+   ],
+   "wins": 45,
+   "losses": 34,
+   "ties": 21
+  },
+  "openai_gpt-5.6-terra": {
+   "mean": -0.12741220784848045,
+   "ci95": [
+    -0.18576028074015027,
+    -0.06976166275221816
+   ],
+   "wins": 22,
+   "losses": 60,
+   "ties": 18
+  },
+  "openai_gpt-6.2-astra": {
+   "mean": -0.006055592168973937,
+   "ci95": [
+    -0.05900043255100489,
+    0.045984430028248285
+   ],
+   "wins": 37,
+   "losses": 46,
+   "ties": 17
+  },
+  "qwen_qwen4-35b-a3b": {
+   "mean": -0.01724069247472466,
+   "ci95": [
+    -0.07936653713321513,
+    0.04225343828435726
+   ],
+   "wins": 45,
+   "losses": 40,
+   "ties": 15
+  },
+  "qwen_qwen4-max": {
+   "mean": -0.010277233817281232,
+   "ci95": [
+    -0.06655947186524035,
+    0.044333036831495705
+   ],
+   "wins": 42,
+   "losses": 42,
+   "ties": 16
+  },
+  "qwen3-8b_r2": {
+   "mean": 0.02123126216995177,
+   "ci95": [
+    -0.009587863673486274,
+    0.052863738631577305
+   ],
+   "wins": 35,
+   "losses": 24,
+   "ties": 41
+  }
+ }
+}

@@ -1,0 +1,3001 @@
+{
+ "n_sources": 800,
+ "status": {
+  "gt_unparsable": 3,
+  "ok": 484,
+  "reparse_failed": 4,
+  "too_few_parsable": 309
+ },
+ "overlap_dev40": 0,
+ "overlap_holdout100": 0,
+ "mean_features": {
+  "ref": {
+   "nodes": 13.865702479338843,
+   "edges": 14.09297520661157,
+   "mean_label_words": 2.260947027100807,
+   "frac_numbered": 0.27836634709870406,
+   "dup_label_frac": 0.09323697497736114,
+   "self_loops": 0.022727272727272728,
+   "isolated": 0.6198347107438017,
+   "edge_labels": 0.8822314049586777
+  },
+  "best": {
+   "nodes": 14.799586776859504,
+   "edges": 18.799586776859503,
+   "mean_label_words": 2.957708752783053,
+   "frac_numbered": 0.30829247022346584,
+   "dup_label_frac": 0.06337848736046112,
+   "self_loops": 0.10330578512396695,
+   "isolated": 0.22520661157024793,
+   "edge_labels": 5.268595041322314
+  },
+  "worst": {
+   "nodes": 15.181818181818182,
+   "edges": 18.361570247933884,
+   "mean_label_words": 3.1836472940018625,
+   "frac_numbered": 0.32131129785338575,
+   "dup_label_frac": 0.06548298032440446,
+   "self_loops": 0.1859504132231405,
+   "isolated": 0.28512396694214875,
+   "edge_labels": 5.981404958677686
+  }
+ },
+ "median_count_ratio_vs_ref": {
+  "best": {
+   "nodes": 1.0454545454545454,
+   "edges": 1.2290209790209792
+  },
+  "worst": {
+   "nodes": 1.0,
+   "edges": 1.2264957264957266
+  }
+ },
+ "best_edge_mean": 0.44763283600486875,
+ "worst_edge_mean": 0.193830529145561,
+ "top_missed_labels": [
+  [
+   "+",
+   16
+  ],
+  [
+   "relu",
+   15
+  ],
+  [
+   "\u00d7",
+   12
+  ],
+  [
+   "...",
+   11
+  ],
+  [
+   "\u03c3",
+   10
+  ],
+  [
+   "leninade",
+   8
+  ],
+  [
+   "party",
+   8
+  ],
+  [
+   "conv",
+   8
+  ],
+  [
+   "64",
+   8
+  ],
+  [
+   "softmax",
+   7
+  ],
+  [
+   "concatenation + projection",
+   7
+  ],
+  [
+   "bi-gru",
+   7
+  ],
+  [
+   "h1",
+   7
+  ],
+  [
+   "convolutional layer",
+   7
+  ],
+  [
+   "x",
+   7
+  ],
+  [
+   "output",
+   7
+  ],
+  [
+   "256",
+   7
+  ],
+  [
+   "reshape",
+   7
+  ],
+  [
+   "h2",
+   6
+  ],
+  [
+   "mlp",
+   6
+  ],
+  [
+   "h3",
+   6
+  ],
+  [
+   "add & norm",
+   5
+  ],
+  [
+   "32",
+   5
+  ],
+  [
+   "action",
+   5
+  ],
+  [
+   "adain",
+   5
+  ],
+  [
+   "resblock",
+   5
+  ],
+  [
+   "modified resblock",
+   5
+  ],
+  [
+   "2 layer subnet",
+   5
+  ],
+  [
+   "128",
+   5
+  ],
+  [
+   "32\u00d7512\u00d7512",
+   5
+  ],
+  [
+   "s2",
+   4
+  ],
+  [
+   "x1",
+   4
+  ],
+  [
+   "x2",
+   4
+  ],
+  [
+   "o",
+   4
+  ],
+  [
+   "wxh x256",
+   4
+  ],
+  [
+   "conv-relu",
+   4
+  ],
+  [
+   "party leninade",
+   4
+  ],
+  [
+   "fb",
+   4
+  ],
+  [
+   "ff",
+   4
+  ],
+  [
+   "xn",
+   4
+  ],
+  [
+   "sig",
+   4
+  ],
+  [
+   "cat",
+   4
+  ],
+  [
+   "\u2295",
+   4
+  ],
+  [
+   "pllib training workflow",
+   4
+  ],
+  [
+   "128\u00d7128\u00d7128",
+   4
+  ],
+  [
+   "64\u00d7256\u00d7256",
+   4
+  ],
+  [
+   "c_t",
+   3
+  ],
+  [
+   "fc-7",
+   3
+  ],
+  [
+   "smooth l1*",
+   3
+  ],
+  [
+   "fc1",
+   3
+  ],
+  [
+   "sample feature",
+   3
+  ],
+  [
+   "y2",
+   3
+  ],
+  [
+   "\u03b8",
+   3
+  ],
+  [
+   "x3",
+   3
+  ],
+  [
+   "training data",
+   3
+  ],
+  [
+   "convolution layer",
+   3
+  ],
+  [
+   "lstm cell",
+   3
+  ],
+  [
+   "shift/no shift",
+   3
+  ],
+  [
+   "input",
+   3
+  ],
+  [
+   "tanh",
+   3
+  ]
+ ],
+ "top_spurious_labels": [
+  [
+   "fc",
+   19
+  ],
+  [
+   "output",
+   18
+  ],
+  [
+   "conv 64 filters, 3x3, stride=1, pad=1",
+   18
+  ],
+  [
+   "input image",
+   15
+  ],
+  [
+   "conv 2d",
+   12
+  ],
+  [
+   "input",
+   11
+  ],
+  [
+   "relu",
+   10
+  ],
+  [
+   "conv",
+   10
+  ],
+  [
+   "conv2",
+   9
+  ],
+  [
+   "conv3\u00d73",
+   8
+  ],
+  [
+   "batchnorm",
+   7
+  ],
+  [
+   "conv 3d",
+   7
+  ],
+  [
+   "output layer",
+   6
+  ],
+  [
+   "final prediction",
+   6
+  ],
+  [
+   "0",
+   6
+  ],
+  [
+   "cluster_b",
+   6
+  ],
+  [
+   "cluster_a",
+   6
+  ],
+  [
+   "2d convolution",
+   6
+  ],
+  [
+   "2d deconvolution",
+   6
+  ],
+  [
+   "pointwise add",
+   6
+  ],
+  [
+   "leakyrelu",
+   5
+  ],
+  [
+   "input layer",
+   5
+  ],
+  [
+   "conv3x3",
+   5
+  ],
+  [
+   "final output",
+   5
+  ],
+  [
+   "steering action",
+   5
+  ],
+  [
+   "\u2192",
+   5
+  ],
+  [
+   "skip connection",
+   5
+  ],
+  [
+   "skip conn",
+   5
+  ],
+  [
+   "sum displacement",
+   5
+  ],
+  [
+   "selu + maxpool 8 filters",
+   5
+  ],
+  [
+   "residual",
+   4
+  ],
+  [
+   "f",
+   4
+  ],
+  [
+   "decoder",
+   4
+  ],
+  [
+   "fully connected layer 2",
+   4
+  ],
+  [
+   "instancenorm3d",
+   4
+  ],
+  [
+   "w1",
+   4
+  ],
+  [
+   "residual block",
+   4
+  ],
+  [
+   "1",
+   4
+  ],
+  [
+   "fully connected",
+   4
+  ],
+  [
+   "conv \u2192 batchnorm \u2192 relu \u2192 maxpool",
+   4
+  ],
+  [
+   "input images",
+   4
+  ],
+  [
+   "patch size",
+   4
+  ],
+  [
+   "res-block",
+   4
+  ],
+  [
+   "conv-block",
+   4
+  ],
+  [
+   "input 2n/2m",
+   4
+  ],
+  [
+   "hidden 16n/16m + bn",
+   4
+  ],
+  [
+   "deviation",
+   4
+  ],
+  [
+   "skip",
+   4
+  ],
+  [
+   "fully-connected",
+   4
+  ],
+  [
+   "c",
+   4
+  ],
+  [
+   "add",
+   4
+  ],
+  [
+   "3x3 conv",
+   4
+  ],
+  [
+   "lstm cell forward 256 units",
+   3
+  ],
+  [
+   "fc k-dim",
+   3
+  ],
+  [
+   "fully connected layer 1",
+   3
+  ],
+  [
+   "kl loss",
+   3
+  ],
+  [
+   "conv3d",
+   3
+  ],
+  [
+   "conv3",
+   3
+  ],
+  [
+   "regressor 2",
+   3
+  ],
+  [
+   "regressor 3",
+   3
+  ]
+ ],
+ "top_missed_words": [
+  [
+   "layer",
+   55
+  ],
+  [
+   "x",
+   52
+  ],
+  [
+   "1",
+   40
+  ],
+  [
+   "conv",
+   40
+  ],
+  [
+   "+",
+   39
+  ],
+  [
+   "2",
+   35
+  ],
+  [
+   "output",
+   28
+  ],
+  [
+   "of",
+   28
+  ],
+  [
+   "data",
+   27
+  ],
+  [
+   "...",
+   25
+  ],
+  [
+   "=",
+   25
+  ],
+  [
+   "input",
+   24
+  ],
+  [
+   "feature",
+   22
+  ],
+  [
+   "the",
+   21
+  ],
+  [
+   "node",
+   21
+  ],
+  [
+   "image",
+   20
+  ],
+  [
+   "relu",
+   20
+  ],
+  [
+   "for",
+   20
+  ],
+  [
+   "\u2208",
+   18
+  ],
+  [
+   "32",
+   17
+  ],
+  [
+   "training",
+   17
+  ],
+  [
+   "a",
+   17
+  ],
+  [
+   "and",
+   17
+  ],
+  [
+   "with",
+   16
+  ],
+  [
+   "n",
+   15
+  ],
+  [
+   "intermediate",
+   15
+  ],
+  [
+   "&",
+   14
+  ],
+  [
+   "encoder",
+   14
+  ],
+  [
+   "leninade",
+   14
+  ],
+  [
+   "party",
+   14
+  ],
+  [
+   "128",
+   13
+  ],
+  [
+   "c",
+   13
+  ],
+  [
+   "in",
+   12
+  ],
+  [
+   "model",
+   12
+  ],
+  [
+   "\u00d7",
+   12
+  ],
+  [
+   "pooling",
+   12
+  ],
+  [
+   "fc",
+   12
+  ],
+  [
+   "block",
+   11
+  ],
+  [
+   "softmax",
+   11
+  ],
+  [
+   "4",
+   11
+  ],
+  [
+   "\u03c3",
+   11
+  ],
+  [
+   "action",
+   11
+  ],
+  [
+   "label",
+   11
+  ],
+  [
+   "space",
+   11
+  ],
+  [
+   "3",
+   11
+  ],
+  [
+   "wd",
+   11
+  ],
+  [
+   "to",
+   10
+  ],
+  [
+   "features",
+   10
+  ],
+  [
+   "lstm",
+   10
+  ],
+  [
+   "cnn",
+   10
+  ],
+  [
+   "256",
+   10
+  ],
+  [
+   "3x3,",
+   10
+  ],
+  [
+   "resblock",
+   10
+  ],
+  [
+   "network",
+   10
+  ],
+  [
+   "64",
+   10
+  ],
+  [
+   "type",
+   10
+  ],
+  [
+   "concatenation",
+   9
+  ],
+  [
+   "projection",
+   9
+  ],
+  [
+   "at",
+   9
+  ],
+  [
+   "3d",
+   9
+  ]
+ ],
+ "top_spurious_words": [
+  [
+   "conv",
+   120
+  ],
+  [
+   "layer",
+   114
+  ],
+  [
+   "$",
+   113
+  ],
+  [
+   "input",
+   104
+  ],
+  [
+   "output",
+   86
+  ],
+  [
+   "2",
+   70
+  ],
+  [
+   "loss",
+   63
+  ],
+  [
+   "image",
+   59
+  ],
+  [
+   "1",
+   56
+  ],
+  [
+   "+",
+   56
+  ],
+  [
+   "\u2192",
+   48
+  ],
+  [
+   "feature",
+   45
+  ],
+  [
+   "3",
+   44
+  ],
+  [
+   "block",
+   43
+  ],
+  [
+   "module",
+   43
+  ],
+  [
+   "3x3,",
+   40
+  ],
+  [
+   "filters",
+   36
+  ],
+  [
+   "2d",
+   33
+  ],
+  [
+   "network",
+   30
+  ],
+  [
+   "relu",
+   28
+  ],
+  [
+   "fully",
+   28
+  ],
+  [
+   "final",
+   28
+  ],
+  [
+   "4",
+   28
+  ],
+  [
+   "connected",
+   27
+  ],
+  [
+   "features",
+   27
+  ],
+  [
+   "encoder",
+   27
+  ],
+  [
+   "64",
+   27
+  ],
+  [
+   "\u00d7",
+   25
+  ],
+  [
+   "residual",
+   24
+  ],
+  [
+   "fc",
+   24
+  ],
+  [
+   "prediction",
+   24
+  ],
+  [
+   "node",
+   22
+  ],
+  [
+   "bn",
+   21
+  ],
+  [
+   "images",
+   21
+  ],
+  [
+   "of",
+   20
+  ],
+  [
+   "map",
+   19
+  ],
+  [
+   "model",
+   19
+  ],
+  [
+   "conv2",
+   19
+  ],
+  [
+   "stage",
+   19
+  ],
+  [
+   "filters,",
+   19
+  ],
+  [
+   "stride=1,",
+   19
+  ],
+  [
+   "32",
+   18
+  ],
+  [
+   "skip",
+   18
+  ],
+  [
+   "pad=1",
+   18
+  ],
+  [
+   "lstm",
+   17
+  ],
+  [
+   "embeddings",
+   17
+  ],
+  [
+   "rnn",
+   17
+  ],
+  [
+   "decoder",
+   17
+  ],
+  [
+   "hidden",
+   17
+  ],
+  [
+   "sequence",
+   16
+  ],
+  [
+   "parameters",
+   16
+  ],
+  [
+   "data",
+   16
+  ],
+  [
+   "embedding",
+   16
+  ],
+  [
+   "&",
+   16
+  ],
+  [
+   "matrix",
+   16
+  ],
+  [
+   "z",
+   16
+  ],
+  [
+   "conv1",
+   16
+  ],
+  [
+   "agent",
+   16
+  ],
+  [
+   "representation",
+   16
+  ],
+  [
+   "target",
+   15
+  ]
+ ],
+ "examples": [
+  {
+   "id": "1908.01837v1-Figure4-1.png",
+   "missed": [
+    "concepts",
+    "concept transitions"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "active concept graph",
+     "active concept graph"
+    ],
+    [
+     "concept encoder",
+     "concept encoder"
+    ],
+    [
+     "embedding",
+     "pos embeddings"
+    ],
+    [
+     "embedding",
+     "word embeddings"
+    ],
+    [
+     "pos tag",
+     "pos tagger"
+    ],
+    [
+     "query",
+     "query input"
+    ],
+    [
+     "rnn",
+     "word rnn"
+    ],
+    [
+     "rnn",
+     "pos rnn"
+    ],
+    [
+     "transition encoder",
+     "transition encoder"
+    ],
+    [
+     "word",
+     "word splitter"
+    ]
+   ]
+  },
+  {
+   "id": "2010.10334v1-Figure4-1.png",
+   "missed": [
+    "output w_i* 32 x 32 x 1",
+    "*convolution block x 1",
+    "n fully-connected",
+    "t_i 128 x 128 x n"
+   ],
+   "spurious": [
+    "conv block 1 128x128x3 \u2192 ...",
+    "embedded_image_mi",
+    "extracted_wi_f_star",
+    "encoded_wi_f",
+    "transformed_image_t",
+    "fully-connected network m 3-ch \u2192 t n-ch, n \u2265 3",
+    "reconstructed_wi_star"
+   ],
+   "matched": [
+    [
+     "concatenation 128 x 128 x 6",
+     "concatenate 128x128x3 + 128x128x3 \u2192 128x128x6"
+    ],
+    [
+     "convolution block x 1",
+     "conv block 2 ... \u2192 128x128x3"
+    ],
+    [
+     "convolution block x 2 32 x 32 x 24",
+     "conv block 2 32x32x24 \u2192 32x32x1"
+    ],
+    [
+     "convolution block x 2 32 x 32 x 24",
+     "conv block 1 32x32x1 \u2192 32x32x24"
+    ],
+    [
+     "convolution block x 2 32 x 32 x 48",
+     "conv block 2 32x32x24 \u2192 32x32x48"
+    ],
+    [
+     "convolution block x 2 32 x 32 x 48",
+     "conv block 1 32x32x48 \u2192 32x32x24"
+    ],
+    [
+     "decoder \u03b3_\u03b84",
+     "decoder \u03b3\u03b84"
+    ],
+    [
+     "embedder \u03c3_\u03b82",
+     "embedder \u03c3\u03b82"
+    ],
+    [
+     "encoder \u03bc_\u03b81",
+     "encoder \u03bc\u03b81"
+    ],
+    [
+     "extractor \u03c6_\u03b83",
+     "extractor \u03c6\u03b83"
+    ],
+    [
+     "input c_i 128 x 128 x 3",
+     "conv block 128x128x6 \u2192 128x128x3"
+    ],
+    [
+     "input w_i 32 x 32 x 1",
+     "input watermark wi 32x32x1"
+    ]
+   ]
+  },
+  {
+   "id": "1909.03602v3-Figure3-1.png",
+   "missed": [
+    "c_t",
+    "qst, a^ad_t_l+1",
+    "state st",
+    "rec_t",
+    "a^ad_t"
+   ],
+   "spurious": [
+    "neural network vs_t",
+    "s_t browsing history, contextual info, recommendation quality",
+    "neural network as_t, a_t^{ad}"
+   ],
+   "matched": [
+    [
+     "ast, a^ad_t",
+     "as_t, a_t^{ad}"
+    ],
+    [
+     "p^ad_t",
+     "p_t^{ad}"
+    ],
+    [
+     "p^rec_t",
+     "p_t^{rec}"
+    ],
+    [
+     "qst, a^ad_t_0",
+     "qs_t, a_t"
+    ],
+    [
+     "qst, a^ad_t_1",
+     "qs_t, a_t^{ad}"
+    ],
+    [
+     "vst",
+     "vs_t"
+    ]
+   ]
+  },
+  {
+   "id": "2104.13773v1-Figure5-1.png",
+   "missed": [
+    "f_p2",
+    "f_p3",
+    "f_p1",
+    "f_l2",
+    "f_l3",
+    "f_l1",
+    "f_l4",
+    "f_p4"
+   ],
+   "spurious": [
+    "relu",
+    "relu",
+    "batchnorm",
+    "relu",
+    "residual",
+    "conv128, 3, 2, 1",
+    "batchnorm",
+    "output m3",
+    "output m1",
+    "residual",
+    "output m2",
+    "batchnorm"
+   ],
+   "matched": [
+    [
+     "a1",
+     "a1"
+    ],
+    [
+     "a2",
+     "a2"
+    ],
+    [
+     "a3",
+     "a3"
+    ],
+    [
+     "a4",
+     "a4"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ],
+    [
+     "batch norm",
+     "batchnorm"
+    ]
+   ]
+  },
+  {
+   "id": "2203.06396v1-Figure2-1.png",
+   "missed": [
+    "determines",
+    "used in the context of",
+    "seq. order",
+    "active?",
+    "belongs to"
+   ],
+   "spurious": [
+    "cluster_atoms",
+    "cluster_modules",
+    "cluster_keywords",
+    "cluster_services"
+   ],
+   "matched": [
+    [
+     "atom",
+     "atom mnemonic: <mnem> stt service: <stt> description: <desc>"
+    ],
+    [
+     "code",
+     "code"
+    ],
+    [
+     "description",
+     "description"
+    ],
+    [
+     "keyword",
+     "keyword code: <code> description: <desc>"
+    ],
+    [
+     "list of parameters",
+     "parameters"
+    ],
+    [
+     "list of predictors",
+     "predictors"
+    ],
+    [
+     "ml atom",
+     "ml atom predictors: <preds> model reference: <model> parameters: <params> description: <desc>"
+    ],
+    [
+     "mnemonic",
+     "mnemonic"
+    ],
+    [
+     "model reference",
+     "model reference"
+    ],
+    [
+     "module",
+     "module mnemonic: <mnem> stt service: <stt> description: <desc>"
+    ],
+    [
+     "regex atom",
+     "regex atom regular expression: <regex> description: <desc>"
+    ],
+    [
+     "regular expression",
+     "regular expression"
+    ]
+   ]
+  },
+  {
+   "id": "2107.09869v1-Figure2-1.png",
+   "missed": [
+    "fc-7",
+    "fc-7",
+    "fc-7"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "alexnet",
+     "alexnet rp"
+    ],
+    [
+     "alexnet",
+     "alexnet mtf"
+    ],
+    [
+     "alexnet",
+     "alexnet gaf"
+    ],
+    [
+     "class labels",
+     "class labels"
+    ],
+    [
+     "ecg heartbeat",
+     "raw ecg heartbeat signals"
+    ],
+    [
+     "f1",
+     "f1"
+    ],
+    [
+     "f2",
+     "f2"
+    ],
+    [
+     "f3",
+     "f3"
+    ],
+    [
+     "gaf image",
+     "gaf image"
+    ],
+    [
+     "gated fusion network",
+     "gated fusion network gfn"
+    ],
+    [
+     "mtf image",
+     "mtf image"
+    ],
+    [
+     "rp image",
+     "rp image"
+    ]
+   ]
+  },
+  {
+   "id": "1812.03500v1-Figure6-1.png",
+   "missed": [
+    "fcn",
+    "softmax",
+    "smooth l1*",
+    "s2",
+    "fc1",
+    "t8",
+    "smooth l1*",
+    "smooth l1*",
+    "fc2",
+    "t7",
+    "sample feature",
+    "fc2"
+   ],
+   "spurious": [
+    "identification loss",
+    "lstm layer 3 bilstm, 256 units",
+    "smooth l1 localization loss",
+    "lstm cell forward 256 units",
+    "lstm cell forward 256 units",
+    "lstm layer 2 bilstm, 256 units",
+    "lstm layer 1 bilstm, 256 units",
+    "lstm cell forward 256 units",
+    "localization loss",
+    "feature sequence fully convolutional network"
+   ],
+   "matched": [
+    [
+     "fc1",
+     "fc1 classification"
+    ],
+    [
+     "fc2",
+     "fc2 regression"
+    ],
+    [
+     "lstm cell",
+     "lstm cell backward 256 units"
+    ],
+    [
+     "lstm cell",
+     "lstm cell backward 256 units"
+    ],
+    [
+     "lstm cell",
+     "lstm cell backward 256 units"
+    ],
+    [
+     "softmax",
+     "softmax identification loss"
+    ]
+   ]
+  },
+  {
+   "id": "2107.04239v1-Figure2-1.png",
+   "missed": [
+    "techniques",
+    "auxiliary data types"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "back & forward translation",
+     "back & forward translation"
+    ],
+    [
+     "data from auxiliary languages",
+     "data from auxiliary languages"
+    ],
+    [
+     "direct speech translation",
+     "direct speech translation"
+    ],
+    [
+     "enhancing with bilingual dictionary",
+     "enhancing with bilingual dictionary"
+    ],
+    [
+     "enhancing with image caption/description task",
+     "enhancing with image caption/description task"
+    ],
+    [
+     "joint training on both translation directions",
+     "joint training on both translation directions"
+    ],
+    [
+     "language model pre-training",
+     "language model pre-training"
+    ],
+    [
+     "mining parallel information from comparable corpus",
+     "mining parallel information from comparable corpus"
+    ],
+    [
+     "monolingual data",
+     "monolingual data"
+    ],
+    [
+     "multi-modal data",
+     "multi-modal data"
+    ],
+    [
+     "multilingual training",
+     "multilingual training"
+    ],
+    [
+     "pivot translation",
+     "pivot translation"
+    ]
+   ]
+  },
+  {
+   "id": "2201.05176v1-Figure1.4-1.png",
+   "missed": [
+    "clarifying question generation",
+    "topic shifting recommendation",
+    "result generation comprehension, summarization, etc.",
+    "query suggestion related search",
+    "knowledge base search",
+    "document search",
+    "dialog state tracker e.g., storing current, past request/response"
+   ],
+   "spurious": [
+    "dialog manager modules"
+   ],
+   "matched": [
+    [
+     "cir engine layer",
+     "cirengine"
+    ],
+    [
+     "data layer",
+     "datalayer"
+    ],
+    [
+     "device-specific result generation",
+     "device-specific result generation"
+    ],
+    [
+     "dialog policy action selection",
+     "dialog action modules"
+    ],
+    [
+     "document collections",
+     "document collections"
+    ],
+    [
+     "knowledge bases",
+     "knowledge bases"
+    ],
+    [
+     "language understanding modules",
+     "language understanding modules"
+    ],
+    [
+     "large screen input/output pc, tablet",
+     "large screen input/output pc, tablet"
+    ],
+    [
+     "responsible ai fairness, privacy, security, etc.",
+     "responsible ai fairness, privacy, security"
+    ],
+    [
+     "search session logs",
+     "search session logs"
+    ],
+    [
+     "small screen input/output phone, watch",
+     "small screen input/output phone, watch"
+    ],
+    [
+     "user experience layer",
+     "userexperience"
+    ]
+   ]
+  },
+  {
+   "id": "2101.03705v1-Figure4-1.png",
+   "missed": [],
+   "spurious": [],
+   "matched": [
+    [
+     "1. capture image samples",
+     "module 1: capture image samples"
+    ],
+    [
+     "10. process initialization with state and federated train data",
+     "module 10: initialize with state and federated train data"
+    ],
+    [
+     "11. output metrics with loss, and accuracy",
+     "module 11: output metrics loss, accuracy"
+    ],
+    [
+     "2. preprocess image samples",
+     "module 2: preprocess images"
+    ],
+    [
+     "3. group image samples into batches",
+     "module 3: group into batches"
+    ],
+    [
+     "4. identify tensorflow variables",
+     "module 4: identify tensorflow variables"
+    ],
+    [
+     "5. forward pass method",
+     "module 5: forward pass method"
+    ],
+    [
+     "6. perform local computation",
+     "module 6: local computation"
+    ],
+    [
+     "7. compute aggregation across clients",
+     "module 7: aggregate across clients"
+    ],
+    [
+     "8. apply keras optimizer",
+     "module 8: apply mnist model with keras optimizer"
+    ],
+    [
+     "9. feed model and optimizer instances",
+     "module 9: feed model and optimizer instances"
+    ]
+   ]
+  },
+  {
+   "id": "2201.01661v1-Figure5-1.png",
+   "missed": [
+    "image processing pipeline"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "bad-pixel replacement",
+     "2. bad-pixel replacement bpr - identifies and replaces bad pixels - uses nearest neighbor method"
+    ],
+    [
+     "gain correction",
+     "1. gain correction automatic gain control - corrects irregular gains - uses gain map from uniform images"
+    ],
+    [
+     "output",
+     "output: corrected thermal image"
+    ],
+    [
+     "shutterless thermal data",
+     "input: shutterless thermal data from thermal camera"
+    ],
+    [
+     "temporal denoising",
+     "3. temporal denoising td - reduces temporal noise - averages multiple frames"
+    ]
+   ]
+  },
+  {
+   "id": "1807.11152v1-Figure1-1.png",
+   "missed": [
+    "stage one",
+    "plausible motion prediction",
+    "pose guiding",
+    "stage two",
+    "coherent appearance generation"
+   ],
+   "spurious": [
+    "semantic consistent generative adversarial network scgan",
+    "pose sequence generative adversarial network psgan"
+   ],
+   "matched": [
+    [
+     "input image",
+     "input image"
+    ],
+    [
+     "pose extraction",
+     "pose extraction"
+    ],
+    [
+     "pose sequences",
+     "pose sequence"
+    ],
+    [
+     "video frames",
+     "video frames"
+    ]
+   ]
+  },
+  {
+   "id": "1807.02480v2-Figure1-1.png",
+   "missed": [
+    "features 1x, 2x, ..., 32x"
+   ],
+   "spurious": [
+    "multi-scale fusion"
+   ],
+   "matched": [
+    [
+     "fcn fusion net",
+     "fcn fusion net"
+    ],
+    [
+     "fcn image stream",
+     "fcn image stream"
+    ],
+    [
+     "fcn interaction stream",
+     "fcn interaction stream"
+    ],
+    [
+     "image",
+     "input image"
+    ],
+    [
+     "msrn",
+     "msrn"
+    ],
+    [
+     "segmentation result full resolution",
+     "final segmentation full resolution"
+    ],
+    [
+     "segmentation result reduced resolution",
+     "preliminary segmentation reduced resolution"
+    ],
+    [
+     "user interaction",
+     "user interactions"
+    ]
+   ]
+  },
+  {
+   "id": "1912.12640v2-Figure2-1.png",
+   "missed": [
+    "i_f"
+   ],
+   "spurious": [
+    "source s",
+    "forged image if",
+    "p1",
+    "p2",
+    "\u03b8\u0302"
+   ],
+   "matched": [
+    [
+     "boundary artifacts analysis",
+     "boundary artifacts analysis"
+    ],
+    [
+     "fusion",
+     "fusion"
+    ],
+    [
+     "interpolation artifacts analysis",
+     "interpolation artifacts analysis"
+    ],
+    [
+     "mask",
+     "binary localization mask"
+    ],
+    [
+     "s",
+     "fused image"
+    ],
+    [
+     "t",
+     "target t"
+    ],
+    [
+     "transformation estimation",
+     "transformation estimation"
+    ]
+   ]
+  },
+  {
+   "id": "2204.04413v1-Figure3-1.png",
+   "missed": [
+    "y2",
+    "\u03b8",
+    "xm",
+    "sent3",
+    "y1",
+    "p3in",
+    "y3",
+    "x1",
+    "pnin",
+    "p2in",
+    "x3",
+    "sent2"
+   ],
+   "spurious": [
+    "input document x",
+    "output summary y",
+    "inner-prompts pin",
+    "tuned parameters red squares",
+    "x token embeddings + pin",
+    "token embeddings"
+   ],
+   "matched": [
+    [
+     "bos",
+     "bos"
+    ],
+    [
+     "decoder",
+     "decoder"
+    ],
+    [
+     "encoder",
+     "encoder"
+    ],
+    [
+     "eos",
+     "eos"
+    ],
+    [
+     "few-shot real data",
+     "few-shot real data"
+    ],
+    [
+     "fine-tune stage",
+     "fine-tune stage"
+    ],
+    [
+     "frozen parameters tuned parameters",
+     "frozen parameters blue squares"
+    ],
+    [
+     "p1in",
+     "pin"
+    ],
+    [
+     "pde",
+     "pde decoder parameters"
+    ],
+    [
+     "pen",
+     "pen encoder output"
+    ],
+    [
+     "pretrain stage",
+     "pretrain stage"
+    ],
+    [
+     "self-supervised pseudo data",
+     "self-supervised pseudo data"
+    ]
+   ]
+  },
+  {
+   "id": "1904.00167v1-Figure4-1.png",
+   "missed": [
+    "fake",
+    "x1 y1 ... xi yi ... x68 y68",
+    "x1, y1 ... xi, yj ... xn, yn"
+   ],
+   "spurious": [
+    "1. detect 68 facial landmarks",
+    "3. flatten into 136d vector 68 x 2",
+    "2. warp landmarks affine transformation",
+    "input image"
+   ],
+   "matched": [
+    [
+     "classification",
+     "4. classification module svm with rbf kernel"
+    ],
+    [
+     "real",
+     "output: real/fake"
+    ]
+   ]
+  },
+  {
+   "id": "1711.00811v2-Figure1-1.png",
+   "missed": [],
+   "spurious": [
+    "x3",
+    "x2",
+    "lyx",
+    "x4",
+    "g4 bilinear",
+    "x1"
+   ],
+   "matched": [
+    [
+     "g1",
+     "g1 linear"
+    ],
+    [
+     "g2",
+     "g2 bilinear"
+    ],
+    [
+     "g3",
+     "g3 bilinear"
+    ],
+    [
+     "gd",
+     "xd"
+    ],
+    [
+     "output",
+     "gd output"
+    ]
+   ]
+  },
+  {
+   "id": "1903.10663v4-Figure1-1.png",
+   "missed": [
+    "fcn",
+    "input image",
+    "stage 2",
+    "no downsampling",
+    "stage 1",
+    "gdn",
+    "fc0+softmax",
+    "gd1",
+    "concatenated",
+    "fc1"
+   ],
+   "spurious": [
+    "fc k-dim",
+    "l2norm",
+    "auxiliary module",
+    "combined descriptor 3k-dim",
+    "gem k-dim",
+    "resnet-50 backbone 224x224 input",
+    "spoc k-dim",
+    "l2norm",
+    "fc k-dim",
+    "main module",
+    "mac k-dim",
+    "bn"
+   ],
+   "matched": [
+    [
+     "auxiliary classification loss",
+     "classification loss ce loss"
+    ],
+    [
+     "bn",
+     "bn"
+    ],
+    [
+     "concat.",
+     "concat 3k-dim"
+    ],
+    [
+     "l2",
+     "l2norm"
+    ],
+    [
+     "ranking loss",
+     "ranking loss batch-hard triplet loss"
+    ],
+    [
+     "stage 3",
+     "stage 3"
+    ],
+    [
+     "stage 4",
+     "stage 4"
+    ]
+   ]
+  },
+  {
+   "id": "1812.07071v1-Figure1-1.png",
+   "missed": [],
+   "spurious": [
+    "hamming sphere radius \u03c1",
+    "input data",
+    "f",
+    "hamming distance < \u03c1"
+   ],
+   "matched": [
+    [
+     "d\u03c6",
+     "discriminator d\u03c6"
+    ],
+    [
+     "g\u03b8",
+     "generator g\u03b8"
+    ],
+    [
+     "hamming sphere of radius \u03c1, achieved by permissible bit substitutions.",
+     "f"
+    ],
+    [
+     "minimax",
+     "minimax module"
+    ]
+   ]
+  },
+  {
+   "id": "1603.07388v1-Figure6-1.png",
+   "missed": [
+    "...",
+    "...",
+    "..."
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "rep similarity",
+     "rep similarity"
+    ],
+    [
+     "rep1x",
+     "rep1x"
+    ],
+    [
+     "rep1y",
+     "rep1y"
+    ],
+    [
+     "rep2x",
+     "rep2x"
+    ],
+    [
+     "rep2y",
+     "rep2y"
+    ],
+    [
+     "repkx",
+     "repkx"
+    ],
+    [
+     "repky",
+     "repky"
+    ],
+    [
+     "s1",
+     "s1"
+    ],
+    [
+     "s2",
+     "s2"
+    ],
+    [
+     "score fusion",
+     "score fusion"
+    ],
+    [
+     "sk",
+     "sk"
+    ],
+    [
+     "sx, y",
+     "sx, y"
+    ]
+   ]
+  },
+  {
+   "id": "1712.01619v4-Figure2-1.png",
+   "missed": [
+    "training data",
+    "test data"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "bias the training data ii",
+     "2. bias the training data ii"
+    ],
+    [
+     "dcnn architectures iii",
+     "3. dcnn architectures iii"
+    ],
+    [
+     "recognition rate as function of nuisance transformation of interest iv",
+     "4. recognition rate as function of nuisance transformation of interest iv"
+    ],
+    [
+     "synthetic faces with nuisance transformation of interest i",
+     "1. synthetic faces with nuisance transformation of interest i"
+    ]
+   ]
+  },
+  {
+   "id": "2105.08837v1-Figure2-1.png",
+   "missed": [
+    "final result",
+    "wifi, gps data",
+    "imu data",
+    "wifi",
+    "aligned trajectory",
+    "iteration 1",
+    "absolute positions",
+    "iteration 2",
+    "relative trajectory"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "cnn",
+     "cnn trajectory refinement"
+    ],
+    [
+     "floor plan",
+     "floor plan"
+    ],
+    [
+     "google api",
+     "google api absolute positions"
+    ],
+    [
+     "imu",
+     "smartphone imu, wifi"
+    ],
+    [
+     "optim.",
+     "optim. non-linear least squares"
+    ],
+    [
+     "refined trajectory",
+     "refined trajectory"
+    ],
+    [
+     "ronin",
+     "ronin data-driven inertial navigation"
+    ]
+   ]
+  },
+  {
+   "id": "2009.07635v1-Figure1-1.png",
+   "missed": [
+    "conv 323x3",
+    "conv 163x3",
+    "arousal",
+    "conv 163x3",
+    "conv 323x3"
+   ],
+   "spurious": [
+    "layer 3: conv 3x3, 16 filters",
+    "layer 7: conv 3x3, 32 filters",
+    "layer 2: conv 3x3, 16 filters",
+    "optimizer: tpe",
+    "layer 1: conv 3x3, 16 filters",
+    "layer 9: conv 3x3, 32 filters",
+    "layer 4: conv 3x3, 16 filters",
+    "loss: categorical cross-entropy",
+    "layer 5: conv 3x3, 32 filters",
+    "layer 8: conv 3x3, 32 filters",
+    "layer 6: conv 3x3, 32 filters"
+   ],
+   "matched": [
+    [
+     "128x128x3",
+     "input image 128x128x3"
+    ],
+    [
+     "fully connected 1x200",
+     "fully connected 200 units, relu"
+    ],
+    [
+     "inhibition 323x3",
+     "inhibition layer: conv 3x3, 32 filters"
+    ],
+    [
+     "pool1 2,2",
+     "pool1: max pool 2x2"
+    ],
+    [
+     "pool2 2,2",
+     "pool2: max pool 2x2"
+    ],
+    [
+     "pool3 2,2",
+     "pool3: max pool 2x2"
+    ],
+    [
+     "pool4 2,2",
+     "pool4: max pool 2x2"
+    ],
+    [
+     "valence",
+     "output: arousal & valence predictions"
+    ]
+   ]
+  },
+  {
+   "id": "1904.11473v2-Figure2-1.png",
+   "missed": [
+    "concatenation + projection",
+    "end",
+    "bi-gru",
+    "concatenation + projection",
+    "until",
+    "bi-gru",
+    "i-drug",
+    "following",
+    "bi-gru",
+    "concatenation + projection",
+    "on",
+    "b-drug"
+   ],
+   "spurious": [
+    "crf layer"
+   ],
+   "matched": [
+    [
+     "bi-gru",
+     "bi-gru layer"
+    ],
+    [
+     "concatenation + projection",
+     "concatenation + projection"
+    ],
+    [
+     "o",
+     "output"
+    ],
+    [
+     "o",
+     "backward gru right to left"
+    ],
+    [
+     "o",
+     "forward gru left to right"
+    ],
+    [
+     "o",
+     "word representation feature vectors"
+    ]
+   ]
+  },
+  {
+   "id": "2005.08797v2-Figure3-1.png",
+   "missed": [
+    "0\u27e9_a 0\u27e9_b u\u03b8* \u03c1_g",
+    "00\u27e9_a3b3 u\u03b8",
+    "\u03b8*",
+    "1. hamiltonian h 2. inverse temperature \u03b2 3. ansatz u\u03b8 4. initial parameters \u03b8 5. convergence tolerance \u03b5 6. constants c1, c2, c3",
+    "compute l3 = tr\u03c1_b4\u03c1_b5\u03c1_b6",
+    "00\u27e9_a2b2 u\u03b8",
+    "compute l2 = tr\u03c1_b2\u03c1_b3",
+    "\u03b8",
+    "compute l1 = trh\u03c1_b1",
+    "00\u27e9_a4b4 u\u03b8",
+    "00\u27e9_a1b1 u\u03b8",
+    "if \u03b4l \u2264 \u03b5"
+   ],
+   "spurious": [
+    "constant $ c_2 $",
+    "initial parameters $ \\theta $",
+    "register $ 00\\rangle_{a_2b_2} $",
+    "optimized parameters $ \\theta^* $",
+    "hamiltonian $ h $",
+    "apply $ u\\theta $",
+    "loss function $ l_3 $",
+    "convergence tolerance $ \\epsilon $",
+    "updated parameters $ \\theta $",
+    "ansatz $ u\\theta $",
+    "loss function $ l\\theta $",
+    "loss function $ l_1 $"
+   ],
+   "matched": [
+    [
+     "min_\u03b8 l\u03b8 = l1 + 1/\u03b2 * \u03c3_{k=2}^3 c_kl_k + c1",
+     "minimize $ \\min_{\\theta} l\\theta = l_1 + \\frac{1}{\\beta} \\left \\sum_{k=2}^{3} c_k l_k + c_1 \\right $"
+    ]
+   ]
+  },
+  {
+   "id": "1909.07876v3-Figure1-1.png",
+   "missed": [
+    "render",
+    "mem_read",
+    "simulator state",
+    "l_full 4"
+   ],
+   "spurious": [
+    "desired goal configuration",
+    "l_full l_state + l_dyn",
+    "learned policy",
+    "\u03c6_g goal embedding",
+    "physical robot"
+   ],
+   "matched": [
+    [
+     "actor \u03c0\u03c6_o, \u03c6_g",
+     "actor"
+    ],
+    [
+     "cnn",
+     "cnn"
+    ],
+    [
+     "critic v\u03c6_s, \u03c6_g",
+     "critic"
+    ],
+    [
+     "gnn",
+     "gnn"
+    ],
+    [
+     "l_dyn 3",
+     "l_dyn"
+    ],
+    [
+     "l_state 2",
+     "l_state"
+    ],
+    [
+     "off-policy rl algorithm",
+     "off-policy rl algorithm"
+    ],
+    [
+     "reward function r\u03c6_s, \u03c6_g",
+     "r\u03c6_s, \u03c6_g"
+    ],
+    [
+     "rgb image o_t",
+     "rgb image"
+    ],
+    [
+     "set of object poses s_t",
+     "object poses"
+    ],
+    [
+     "\u03c6_o",
+     "\u03c6_o cnn latent"
+    ],
+    [
+     "\u03c6_s",
+     "\u03c6_s gnn latent"
+    ]
+   ]
+  },
+  {
+   "id": "2102.09737v1-Figure2-1.png",
+   "missed": [
+    "1,13,20",
+    "3,5,224,224"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "audio signal",
+     "audio signal dimensions: 1, 13, 20"
+    ],
+    [
+     "contrastive loss",
+     "contrastive loss"
+    ],
+    [
+     "input image lower half",
+     "input image lower half dimensions: 3, 5, 224, 224"
+    ],
+    [
+     "p1",
+     "p1"
+    ],
+    [
+     "p2",
+     "p2"
+    ],
+    [
+     "p3",
+     "p3"
+    ],
+    [
+     "p4",
+     "p4"
+    ],
+    [
+     "p5",
+     "p5"
+    ],
+    [
+     "p6",
+     "p6"
+    ],
+    [
+     "syncnet",
+     "syncnet"
+    ]
+   ]
+  },
+  {
+   "id": "2008.01169v2-Figure1-1.png",
+   "missed": [
+    "\u00d7",
+    "qt, at",
+    "exponential decay",
+    "relu",
+    "qi1, ai1",
+    "3d conv",
+    "\u03c3",
+    "qi2, ai2",
+    "yt",
+    "q1, a1",
+    "+",
+    "batchnorm"
+   ],
+   "spurious": [
+    "output y_t integrated knowledge state",
+    "k_most_recent",
+    "embedding layer",
+    "input sequence x q, a",
+    "basicblock 1",
+    "stack",
+    "basicblock 3",
+    "3d-convnets module"
+   ],
+   "matched": [
+    [
+     "basicblock",
+     "basicblock 2"
+    ],
+    [
+     "convnets basicblock x 4",
+     "basicblock 4"
+    ],
+    [
+     "fusion gate",
+     "fusion gate"
+    ],
+    [
+     "global pooling",
+     "global average pooling"
+    ],
+    [
+     "lstm",
+     "right lstm layer"
+    ],
+    [
+     "lstm",
+     "left lstm layer"
+    ],
+    [
+     "reshape",
+     "reshape"
+    ],
+    [
+     "tse",
+     "timely-squeeze-and-excitation tse"
+    ]
+   ]
+  },
+  {
+   "id": "1803.11097v1-Figure2-1.png",
+   "missed": [
+    "node 0",
+    "box 2",
+    "node 1",
+    "box 0",
+    "box 1",
+    "node 2"
+   ],
+   "spurious": [
+    "anti-spoofing output",
+    "depth_estimation_label2",
+    "cnn input",
+    "depth map supervision",
+    "rppg estimation",
+    "rppg supervision",
+    "input image face region",
+    "rnn input",
+    "cnn: depth map supervision",
+    "feature maps",
+    "rppg_estimation_label2",
+    "depth estimation"
+   ],
+   "matched": []
+  },
+  {
+   "id": "2008.13176v1-Figure3-1.png",
+   "missed": [
+    "action a for model: classifiers trained on action a & b gives score - higher score wins for model: 10 random instances of the action per trial",
+    "for model: 16416 trials, all upright videos",
+    "for human: 2 blocks, upright and inverted with 684 trials each",
+    "action b for human: participant choose one action from given action a & b for human: 4 seconds per trial - timelimit, or keypress"
+   ],
+   "spurious": [
+    "actionpresentation",
+    "modelclassifier",
+    "humantrial",
+    "inverted block",
+    "modelstimuli",
+    "modeltrial",
+    "actionb",
+    "resultrecording",
+    "16,416 total",
+    "trialstart",
+    "pointlightdisplay",
+    "modelperformance"
+   ],
+   "matched": [
+    [
+     "for human: 1368 trials x 12 participants = 16416 trials",
+     "1,368 trials/participant"
+    ],
+    [
+     "permutation condition: t=a or t=b and a\u2260b",
+     "t=a or t=b"
+    ],
+    [
+     "same action, a or b?",
+     "actiona"
+    ],
+    [
+     "stimuli used: for model- videos & for human- plds",
+     "video"
+    ],
+    [
+     "target action",
+     "targetaction"
+    ]
+   ]
+  },
+  {
+   "id": "2106.03806v1-Figure1-1.png",
+   "missed": [],
+   "spurious": [
+    "backprop. opinion info",
+    "backprop. aspect info",
+    "pairwise relation discrimination prd rel relation detection",
+    "type-specific masked term discrimination tsmtd masked term classification"
+   ],
+   "matched": [
+    [
+     "add & norm",
+     "add & norm"
+    ],
+    [
+     "aspect representation layer",
+     "aspect representation layer"
+    ],
+    [
+     "cross-attn",
+     "cross-attn"
+    ],
+    [
+     "feed-forward",
+     "feed-forward"
+    ],
+    [
+     "language model",
+     "language model cls, w1, w2, ..., wn, sep"
+    ],
+    [
+     "linear",
+     "linear layer"
+    ],
+    [
+     "opinion representation layer",
+     "opinion representation layer"
+    ],
+    [
+     "self-attn",
+     "self-attn"
+    ]
+   ]
+  },
+  {
+   "id": "2108.11791v3-Figure1-1.png",
+   "missed": [
+    "union v = v1c \u222a v2c",
+    "poll \u2200 l \u2208 vc \u2192 k = l \u2229 v3c + l \u2229 v4c + l \u2229 v5c + l \u2229 v6c",
+    "v5c",
+    "k < 2",
+    "v3c",
+    "v4c",
+    "v6c",
+    "v2c",
+    "v1c"
+   ],
+   "spurious": [
+    "coronal classified volumes",
+    "input 2d mri images axial, coronal, sagittal",
+    "majority vote step 2b coronal & sagittal results \u2192 confirmed classifications",
+    "union fusion step 2a axial results \u2192 combined volume v",
+    "final segmented brain volume",
+    "sagittal classified volumes"
+   ],
+   "matched": [
+    [
+     "axial",
+     "axial classifiers 2 2 u-net models: lesion & contextualization"
+    ],
+    [
+     "coronal",
+     "coronal classifiers 2 2 u-net models: lesion & contextualization"
+    ],
+    [
+     "downgrade l",
+     "downgrade logic lesion \u2192 uncertainty, uncertainty \u2192 background"
+    ],
+    [
+     "final classified volume",
+     "axial classified volumes"
+    ],
+    [
+     "sagittal",
+     "sagittal classifiers 2 2 u-net models: lesion & contextualization"
+    ]
+   ]
+  },
+  {
+   "id": "1207.2426v1-Figure4-1.png",
+   "missed": [],
+   "spurious": [
+    "rewards r"
+   ],
+   "matched": [
+    [
+     "action a",
+     "actions a"
+    ],
+    [
+     "comparaison and evaluation",
+     "comparison"
+    ],
+    [
+     "images",
+     "input images"
+    ],
+    [
+     "manual processing",
+     "expert processing"
+    ],
+    [
+     "op1",
+     "op1"
+    ],
+    [
+     "opi",
+     "opi"
+    ],
+    [
+     "opn",
+     "opn"
+    ],
+    [
+     "r",
+     "ground-truth image"
+    ],
+    [
+     "references features",
+     "reference features"
+    ],
+    [
+     "resulting features",
+     "resulting features"
+    ],
+    [
+     "resulting image",
+     "processed image"
+    ],
+    [
+     "rl agent",
+     "rl agent pa"
+    ]
+   ]
+  },
+  {
+   "id": "1910.08930v1-Figure4-1.png",
+   "missed": [
+    "wxh x4a",
+    "class+box subnet",
+    "fpn",
+    "wxh xka",
+    "wxh x256",
+    "class+box subnet",
+    "wxh x256",
+    "wxh x256",
+    "wxh x256"
+   ],
+   "spurious": [
+    "layer 5 resnet block",
+    "bounding box coordinates",
+    "input 10-class dataset",
+    "lateral connections 1x1 conv",
+    "top-down pathway",
+    "bottom-up pathway",
+    "multi-scale feature maps"
+   ],
+   "matched": [
+    [
+     "box subnet",
+     "box subnet: wxh x 256 \u2192 wxh x 4a"
+    ],
+    [
+     "class subnet",
+     "class subnet: wxh x 256 \u2192 wxh x ka"
+    ],
+    [
+     "class+box subnet",
+     "class scores"
+    ],
+    [
+     "layer 1",
+     "layer 1 resnet block"
+    ],
+    [
+     "layer 2",
+     "layer 2 resnet block"
+    ],
+    [
+     "layer 3",
+     "layer 3 resnet block"
+    ],
+    [
+     "layer 4",
+     "layer 4 resnet block"
+    ],
+    [
+     "resnet",
+     "resnet output feature map"
+    ]
+   ]
+  },
+  {
+   "id": "2105.00695v1-Figure1-1.png",
+   "missed": [
+    "\u03c6z x z^t",
+    "\u03bc 16",
+    "z 16",
+    "\u03c3 16"
+   ],
+   "spurious": [
+    "adjacency matrix a",
+    "std. dev. \u03c3",
+    "gcn layer 3 32d",
+    "decoder",
+    "mean \u03bc",
+    "latent z",
+    "gcn layer 3 32d"
+   ],
+   "matched": [
+    [
+     "a",
+     "gcn layer 2 32d"
+    ],
+    [
+     "a",
+     "feature matrix x"
+    ],
+    [
+     "hidden layer 32",
+     "gcn layer 1 32d"
+    ],
+    [
+     "hidden layer 32",
+     "gcn layer 1 32d"
+    ],
+    [
+     "hidden layer 32",
+     "gcn layer 2 32d"
+    ],
+    [
+     "x",
+     "reconstructed a adjacency matrix"
+    ]
+   ]
+  },
+  {
+   "id": "1912.09528v1-Figure3-1.png",
+   "missed": [
+    "should check for faults?"
+   ],
+   "spurious": [
+    "master",
+    "deterministic protocol",
+    "fault check decision p > 0",
+    "average loss",
+    "g3",
+    "g2",
+    "fault detection",
+    "assign to additional worker",
+    "verification gradients",
+    "g1",
+    "honest workers"
+   ],
+   "matched": [
+    [
+     "data points",
+     "data points"
+    ],
+    [
+     "fault-detection, and identification of byzantine workers if needed",
+     "byzantine workers"
+    ],
+    [
+     "update w^t",
+     "update parameter w_t"
+    ],
+    [
+     "worker 1",
+     "worker 1"
+    ],
+    [
+     "worker 2",
+     "worker 2"
+    ],
+    [
+     "worker 3",
+     "worker 3"
+    ]
+   ]
+  },
+  {
+   "id": "2012.04099v2-Figure1-1.png",
+   "missed": [
+    "ea",
+    "e4",
+    "e5",
+    "easr",
+    "eb",
+    "e8",
+    "summarization layers",
+    "e7",
+    "ecls",
+    "e6",
+    "e2-best",
+    "ea"
+   ],
+   "spurious": [],
+   "matched": [
+    [
+     "bert",
+     "bert model"
+    ],
+    [
+     "e1",
+     "e1"
+    ],
+    [
+     "e1-best",
+     "e1-best"
+    ],
+    [
+     "e2",
+     "e2"
+    ],
+    [
+     "e3",
+     "e3"
+    ],
+    [
+     "ea",
+     "ea"
+    ],
+    [
+     "easr",
+     "easr"
+    ],
+    [
+     "eb",
+     "eb"
+    ],
+    [
+     "ecls",
+     "ecls"
+    ],
+    [
+     "esep",
+     "esep"
+    ],
+    [
+     "mlp",
+     "multi-layer perceptron mlp"
+    ],
+    [
+     "probability per domain",
+     "final probability per domain"
+    ]
+   ]
+  },
+  {
+   "id": "2003.00627v2-Figure2-1.png",
+   "missed": [
+    "evaluate selected users",
+    "tweet mhp, retweet mhp, like mhp",
+    "sec. 4.3 activity processes",
+    "sed with interventions",
+    "expected reward",
+    "sec. 4.4 dynamic cluster-based policy",
+    "sec. 4.5 policy evaluation"
+   ],
+   "spurious": [
+    "activity processes parameter estimation generates events"
+   ],
+   "matched": [
+    [
+     "clusters",
+     "clusters grouping of similar users"
+    ],
+    [
+     "interventions",
+     "interventions actions applied to clusters"
+    ],
+    [
+     "policy",
+     "policy state features and policy functions"
+    ],
+    [
+     "real data",
+     "real data tweet, retweet, like events training and held-out data"
+    ],
+    [
+     "reward",
+     "sed with interventions expected reward and policy refinement"
+    ],
+    [
+     "simulated evaluation data sed",
+     "simulated evaluation data sed"
+    ],
+    [
+     "simulated training data std",
+     "simulated training data std"
+    ]
+   ]
+  },
+  {
+   "id": "2203.10181v1-Figure1-1.png",
+   "missed": [
+    "0.04",
+    "0.11",
+    "0.07",
+    "objective function",
+    "0.14",
+    "0.09",
+    "0.12",
+    "h2",
+    "0.01",
+    "w_ij ~ n0, 1",
+    "wij = 0.01",
+    "0.05"
+   ],
+   "spurious": [
+    "bayesian layer 1",
+    "deterministic layer 2",
+    "bayesian output",
+    "deterministic layer 1",
+    "deterministic input",
+    "bayesian layer 2",
+    "bayesian input"
+   ],
+   "matched": [
+    [
+     "feature extractor",
+     "feature extractor"
+    ],
+    [
+     "gaussian process layer",
+     "gaussian process layer"
+    ],
+    [
+     "i",
+     "deterministic output"
+    ],
+    [
+     "input data",
+     "input data"
+    ],
+    [
+     "j",
+     "objective function"
+    ],
+    [
+     "z",
+     "latent space z"
+    ]
+   ]
+  },
+  {
+   "id": "2007.05216v2-Figure2-1.png",
+   "missed": [],
+   "spurious": [
+    "demand prediction models"
+   ],
+   "matched": [
+    [
+     "arima",
+     "arima autoregressive integrated moving average"
+    ],
+    [
+     "data",
+     "data"
+    ],
+    [
+     "demand value at base discount",
+     "demand value at base discount"
+    ],
+    [
+     "demand values at different discount using elasticity",
+     "table: demand values at different discount rates"
+    ],
+    [
+     "linear programming optimization",
+     "linear programming optimization"
+    ],
+    [
+     "lstm",
+     "lstm long short-term memory"
+    ],
+    [
+     "optimal price for all the products",
+     "optimal price for all the products"
+    ],
+    [
+     "price elasticity of demand",
+     "price elasticity of demand"
+    ],
+    [
+     "regression models",
+     "regression models"
+    ]
+   ]
+  }
+ ]
+}
