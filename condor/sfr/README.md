@@ -8,7 +8,7 @@ SFR measures whether a model adopts the drawing convention (scheme) shown in its
 
 | Part | Prompts | What it contains |
 |---|---|---|
-| Graph-family transforms | 300 | 150 Text2Arch holdout + 150 PAGED test queries, one transform T each: naming, gateway, chain, direction or edge label, 60 per family |
+| Graph-family transforms | 270 scored | 300 drawn (150 Text2Arch holdout + 150 PAGED test), one transform T each; 60 each for naming, gateway, chain, direction, but only 30 for edge label (few golds have edge labels) |
 | Syntax probes | 100 | Shots in Mermaid or PlantUML, while the instruction still asks for DOT |
 | Identity controls | 100 | T = identity |
 
@@ -41,8 +41,8 @@ SFR measures whether a model adopts the drawing convention (scheme) shown in its
 
 An output that does not parse counts as 0 for every graph family.
 
-**SFR** is the mean of `follow` over the 400 transform prompts, identity excluded, so it is the share of outputs that adopt the shown convention. It is not an F1 difference. The script also reports:
-- `SFR_graph`: the same mean without the syntax family;
+**SFR** is the mean of `follow` over the 370 scored transform prompts (270 graph + 100 syntax), identity excluded, so it is the share of outputs that adopt the shown convention. It is not an F1 difference. The script also reports:
+- `SFR_graph`: the same mean without the syntax family (270 prompts). Recommended headline number, because the syntax probes put the shown syntax against an instruction that asks for DOT;
 - `exact`: graph isomorphism to T(gold);
 - per-family `f_target` / `f_gold`: Edge F1 against T(gold) and against gold.
 
